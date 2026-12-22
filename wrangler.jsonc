@@ -1,0 +1,7 @@
+{
+ "name":"deutschpilot",
+ "main":"worker.mjs",
+ "compatibility_date":"2025-06-01",
+ "ai":{"binding":"AI"},
+ "rules":[{"type":"Text","globs":["**/*.html"],"fallthrough":true}]
+}
