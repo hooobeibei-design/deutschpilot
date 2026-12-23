@@ -54,7 +54,31 @@ const Q=sections.flatMap(([name,inst,body,items,pts],s)=>items.map(([q,o,c,de,zh
 const all=Q.map((_,i)=>i),ids=s=>all.filter(i=>Q[i].s===s),sum=list=>list.reduce((v,i)=>v+Q[i].pts,0), name=s=>sections[s][0]
 let exam=read('exam',null),last=read('last',null),wrong=read('wrong',[]),stars=read('stars',[]),perf=read('perf',{}),r,view,topic=0,pro='',pending=false
 function screen(v,html){view=v;A.innerHTML=html;scrollTo(0,0)}
-function home(){screen('home',`<section class=hero><small>B2   /   MODELLTEST 01</small><h1>Lesen & Sprachbausteine</h1><p>Block 1 · 40 Aufgaben · 90 Minuten · 105 Punkte</p><button onclick="start(-1)">${exam?'Test fortsetzen':'Block 1 starten'} →</button> ${exam?'<span id="time"></span>':''}</section>${report()}
+function audioMisses(){return read('audioMisses',hearing?.done?keys.join('').split('').flatMap((x,k)=>hearing.a[k+41]===+x?[]:[41+k]):[])}
+function recordAudio(j,a,complete=false){
+ const missed=new Set(audioMisses())
+ for(let i=41;i<=60;i++){
+ if(j!==null&&j!==(i<46?0:i<56?1:2))continue
+ if(!complete&&a[i]==null)continue
+ if(a[i]===+keys.join('')[i-41])missed.delete(i);else missed.add(i)
+ }
+ save('audioMisses',[...missed])
+}
+function learningStep(){
+ const misses=audioMisses(), n=wrong.length+misses.length
+ const [action,title,why]=exam?['start(-1)','Prüfung fortsetzen','Deine Lesezeit läuft.']:wrong.length?['start(-2)','Lesefehler wiederholen','Übe Lesen und Sprachbausteine erneut.']:misses.length?['hear()','Hörfehler wiederholen','Höre den Abschnitt noch einmal und prüfe die markierten Aussagen.']:!last?['start(0)','Lesen 1 üben','Starte mit den Überschriften oder absolviere unten den Modelltest.']:!hearing?.done?['hear()','Hören starten','Trainiere Nachrichten, Interviews und Durchsagen.']:!paper?.done?['letter()','Brief schreiben','Trainiere eine Beschwerde oder eine Anfrage.']:paper.score==null?['letter()','Brief bewerten','Ergänze deine Bewertung für das Gesamtergebnis.']:['plan()','Lernplan öffnen','Plane deine nächste Übungseinheit.']
+ return `<article><small>B2 · DEIN LERNWEG</small><h2>Dein nächster Schritt</h2><p>${why}</p><button class=primary onclick="${action}">${title} →</button><p>Offene Fehler · Lesen & Grammatik ${wrong.length} · Hören ${misses.length}</p><small>Fortschritt nur in diesem Browser gespeichert.</small></article>`
+}
+function hearingReview(){
+ const m=audioMisses()
+ if(!m.length)return ''
+ return `<article><small>WIEDERHOLUNG</small><h2>Hörfehler · ${m.length}</h2><p>Höre den ganzen Teil. Korrigiere die markierten Aufgaben und wähle „Auswerten“. Dein Prüfungsergebnis bleibt erhalten.</p>${[0,1,2].map(j=>{let ids=m.filter(i=>(i<46?0:i<56?1:2)===j);return ids.length?'<button onclick="practiceAudio('+j+')">Teil '+(j+1)+' · '+ids.join(', ')+'</button> ':''}).join('')}</article>`
+}
+function gradePractice(j){
+ recordAudio(j,trial)
+ $('feedback').innerHTML=feedback(j,trial)+'<p>Offene Hörfehler insgesamt · '+audioMisses().length+'</p><button onclick="hear()">Weiter zur Übersicht</button>'
+}
+function home(){screen('home',`${learningStep()}<section class=hero><small>B2   /   MODELLTEST 01</small><h1>Lesen & Sprachbausteine</h1><p>Block 1 · 40 Aufgaben · 90 Minuten · 105 Punkte</p><button onclick="start(-1)">${exam?'Test fortsetzen':'Block 1 starten'} →</button> ${exam?'<span id="time"></span>':''}</section>${report()}
 <div class=grid><article><small>01 / TRAINING</small><h2>Gezielt üben</h2>${sections.map((s,j)=>`<button class=pick onclick="start(${j})">${s[0]} · ${s[3].length} Aufgaben →</button>`).join('')}</article>
 <article><small>02 / WIEDERHOLUNG</small><h2>Deine Aufgaben</h2><button class=pick onclick="start(-2)" ${wrong.length?'':'disabled'}>Fehler · ${wrong.length}</button><button class=pick onclick="start(-3)" ${stars.length?'':'disabled'}>★ Merkliste · ${stars.length}</button>${last?`<button class=pick onclick="review(last)">Letzte Prüfung · ${score(last)} / 105</button>`:''}<p>Nach der Abgabe findest du Erklärungen auf Deutsch und Chinesisch.</p><button onclick="plan()">Zum Lernplan →</button></article>
 <article><small>03 / SCHREIBEN</small><h2>Brieftraining</h2><p>Beschwerde oder Anfrage? Schreibe einen eigenen Brief und prüfe deine Argumente.</p><button class=primary onclick="writePage()">Brief schreiben</button><p>PRO · KI-Korrektur mit Hinweisen zu deinen Formulierungen</p></article></div>`);tick()}
@@ -173,7 +197,7 @@ function report(){
 function hear(){stopAudio();
  if(exam)return alert('Bitte zuerst Lesen und Sprachbausteine abgeben.')
  if(hearing?.running)return listenScreen()
- screen('hear',`<article><small>41–60 · HÖRVERSTEHEN</small><h2>Nachrichten · Interview · Durchsagen</h2>20 Minuten ab Start. Die Teile wechseln automatisch nach 5, 8 und 7 Minuten. Erst lesen, dann einmal abspielen. Bleibe im Tab. Nach einem Neuladen kann eine laufende Aufnahme nicht fortgesetzt werden.<p>Neue KI-Aufnahmen · Zwei Stimmen im Interview. Teil 3 nutzt für die Aufgaben 57, 59 und 60 die deutsche Systemstimme.</p>
+ screen('hear',`${hearingReview()}<article><small>41–60 · HÖRVERSTEHEN</small><h2>Nachrichten · Interview · Durchsagen</h2>20 Minuten ab Start. Die Teile wechseln automatisch nach 5, 8 und 7 Minuten. Erst lesen, dann einmal abspielen. Bleibe im Tab. Nach einem Neuladen kann eine laufende Aufnahme nicht fortgesetzt werden.<p>Neue KI-Aufnahmen · Zwei Stimmen im Interview. Teil 3 nutzt für die Aufgaben 57, 59 und 60 die deutsche Systemstimme.</p>
  <button onclick="sample()">Ton testen</button> <span id=previewStatus></span> <button class=primary onclick="beginAudio()">Hörtest starten</button><details><summary>Eigene Aufnahme pro Teil (optional)</summary>Passende MP3-Datei ohne Vorlesepause lokal auswählen. Kein Upload. Die Aufgaben bleiben unverändert.${[0,1,2].map(j=>`<p>Teil ${j+1} <input type=file accept="audio/*" onchange="files[${j}]=this.files[0]"></p>`).join('')}</details></article>
  ${[0,1,2].map(j=>`<button onclick="practiceAudio(${j})">Teil ${j+1} üben</button>`).join(' ')}${hearing?.done?audioResult():''}`)
 }
@@ -209,17 +233,17 @@ function play(j,lines=tracks[j]){
  a.onended=()=>{if(token===seq&&$('sound'))$('sound').textContent='Wiedergabe beendet.'}
  a.play().catch(recover)
 }
-function beginAudio(){if(!files[2]&&!window.speechSynthesis)return alert('Teil 3 benötigt eine deutsche Systemstimme oder eine eigene Aufnahme.');if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
+function beginAudio(){save('audioMisses',audioMisses());if(!files[2]&&!window.speechSynthesis)return alert('Teil 3 benötigt eine deutsche Systemstimme oder eine eigene Aufnahme.');if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
 
  stopAudio();hearing={running:true,start:Date.now(),a:{},played:{}};save('hearing',hearing);listenScreen()}
 function part(){let t=Date.now()-hearing.start;return t<300000?0:t<780000?1:2}
-function rows(j,a,practice=false){return listen[j].map((q,k)=>{let i=[41,46,56][j]+k;return `<div class=question><b>${i}</b> ${q}<div>${['Richtig','Falsch'].map((l,n)=>`<label><input type=radio name=h${i} ${a[i]===1-n?'checked':''} onchange="${practice?'trial':'hearing.a'}[${i}]=${1-n};${practice?'':"save('hearing',hearing)"}"> ${l}　</label>`).join('')}</div></div>`}).join('')}
+function rows(j,a,practice=false){return listen[j].map((q,k)=>{let i=[41,46,56][j]+k;return `<div class=question><b>${i}</b> ${practice&&audioMisses().includes(i)?'<mark>Wiederholen</mark> ':''}${q}<div>${['Richtig','Falsch'].map((l,n)=>`<label><input type=radio name=h${i} ${a[i]===1-n?'checked':''} onchange="${practice?'trial':'hearing.a'}[${i}]=${1-n};${practice?'':"save('hearing',hearing)"}"> ${l}　</label>`).join('')}</div></div>`}).join('')}
 let trial={}
-function practiceAudio(j){stopAudio();trial={};screen('practice',`<article><div class="row bar"><button onclick="play(${j})">▶ Abspielen</button><button onclick="stopAudio()">Stopp</button><button onclick="hear()">Zurück</button></div><p id=sound></p>${rows(j,trial,true)}<button onclick="$('feedback').innerHTML=feedback(${j},trial)">Auswerten</button><div id=feedback></div></article>`)}
-function feedback(j,a){return listen[j].map((q,k)=>{let i=[41,46,56][j]+k,c=+keys[j][k];return '<p>'+i+' · '+(a[i]===c?'✓':'✗')+' '+(c?'Richtig':'Falsch')+' · '+reasons[i-41]+'</p>'}).join('')+'<details><summary>Transkript</summary>'+tracks[j].map(x=>'<p>'+x+'</p>').join('')+'</details>'}
+function practiceAudio(j){stopAudio();trial={};screen('practice',`<article><div class="row bar"><button onclick="play(${j})">▶ Abspielen</button><button onclick="stopAudio()">Stopp</button><button onclick="hear()">Zurück</button></div><p id=sound></p>${rows(j,trial,true)}<button onclick="gradePractice(${j})">Auswerten</button><div id=feedback></div></article>`)}
+function feedback(j,a){return listen[j].map((q,k)=>{let i=[41,46,56][j]+k,c=+keys[j][k];if(a===trial&&a[i]==null)return '<p>'+i+' · Offen</p>';return '<p>'+i+' · '+(a[i]===c?'✓':'✗')+' '+(c?'Richtig':'Falsch')+' · '+reasons[i-41]+'</p>'}).join('')+'<details><summary>Transkript</summary>'+tracks[j].map(x=>'<p>'+x+'</p>').join('')+'</details>'}
 function audioResult(){return '<article><h2>'+hearing.score+' / 75 Punkte</h2>'+[0,1,2].map(j=>feedback(j,hearing.a)).join('')+'</article>'}
 function listenScreen(){let j=part();stopAudio();screen('audio',`<article><div class="row bar"><b id=part data-j="${j}">Hören ${j+1}</b><b id=clock></b><button onclick="if(confirm('Alle drei Hörteile jetzt abgeben?'))endAudio()">Abgeben</button></div><p id=sound></p>${rows(j,hearing.a)}</article>`);timers()}
-function endAudio(){stopAudio();hearing.running=false;hearing.done=true;hearing.score=keys.join('').split('').reduce((n,c,k)=>n+(hearing.a[41+k]===+c?(k>=5&&k<15?2.5:5):0),0);save('hearing',hearing);screen('result',report()+audioResult())}
+function endAudio(){recordAudio(null,hearing.a,true);stopAudio();hearing.running=false;hearing.done=true;hearing.score=keys.join('').split('').reduce((n,c,k)=>n+(hearing.a[41+k]===+c?(k>=5&&k<15?2.5:5):0),0);save('hearing',hearing);screen('result',report()+audioResult())}
 function clock(ms){let n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function timers(){
  if(hearing?.running){
