@@ -3,7 +3,7 @@ export default {async fetch(req,env){
  const path=new URL(req.url).pathname
  if(path!='/api/coach'){
  if(!['/','/index.html','/DeutschPilot.html'].includes(path))return new Response('Not found',{status:404})
- return new Response(html,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}})
+ return new Response(html,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'"}})
  }
  const reply=(status,text='')=>Response.json({text},{status,headers:{'Cache-Control':'no-store'}})
  if(req.method!=='POST')return reply(405)

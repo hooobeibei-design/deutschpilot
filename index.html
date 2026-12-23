@@ -173,27 +173,44 @@ function report(){
 function hear(){stopAudio();
  if(exam)return alert('Bitte zuerst Lesen und Sprachbausteine abgeben.')
  if(hearing?.running)return listenScreen()
- screen('hear',`<article><small>41–60 · HÖRVERSTEHEN</small><h2>Nachrichten · Interview · Durchsagen</h2>20 Minuten ab Start. Die Teile wechseln automatisch nach 5, 8 und 7 Minuten. Erst lesen, dann einmal abspielen. Bleibe im Tab. Nach einem Neuladen kann eine laufende Aufnahme nicht fortgesetzt werden.<p>Standard: deutsche Systemstimme. Die Sprechdauer hängt vom Gerät ab.</p>
- <button onclick="sample()">Ton testen</button> <button class=primary onclick="beginAudio()">Hörtest starten</button><details><summary>Eigene Aufnahme pro Teil (optional)</summary>Passende MP3-Datei ohne Vorlesepause lokal auswählen. Kein Upload. Die Aufgaben bleiben unverändert.${[0,1,2].map(j=>`<p>Teil ${j+1} <input type=file accept="audio/*" onchange="files[${j}]=this.files[0]"></p>`).join('')}</details></article>
+ screen('hear',`<article><small>41–60 · HÖRVERSTEHEN</small><h2>Nachrichten · Interview · Durchsagen</h2>20 Minuten ab Start. Die Teile wechseln automatisch nach 5, 8 und 7 Minuten. Erst lesen, dann einmal abspielen. Bleibe im Tab. Nach einem Neuladen kann eine laufende Aufnahme nicht fortgesetzt werden.<p>Neue KI-Aufnahmen · Zwei Stimmen im Interview. Teil 3 nutzt für die Aufgaben 57, 59 und 60 die deutsche Systemstimme.</p>
+ <button onclick="sample()">Ton testen</button> <span id=previewStatus></span> <button class=primary onclick="beginAudio()">Hörtest starten</button><details><summary>Eigene Aufnahme pro Teil (optional)</summary>Passende MP3-Datei ohne Vorlesepause lokal auswählen. Kein Upload. Die Aufgaben bleiben unverändert.${[0,1,2].map(j=>`<p>Teil ${j+1} <input type=file accept="audio/*" onchange="files[${j}]=this.files[0]"></p>`).join('')}</details></article>
  ${[0,1,2].map(j=>`<button onclick="practiceAudio(${j})">Teil ${j+1} üben</button>`).join(' ')}${hearing?.done?audioResult():''}`)
 }
-function stopAudio(){seq++;player?.pause();player=null;window.speechSynthesis?.cancel()}
-function sample(){stopAudio();play(0,['Willkommen zum Hörtraining. Können Sie mich gut verstehen?'])}
+function stopAudio(){seq++;if(player){player.pause();if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);player=null}window.speechSynthesis?.cancel()}
+function sample(){play(0,null)}
 function play(j,lines=tracks[j]){
  stopAudio();let token=seq
- const fail=()=>{if(token===seq){if($('sound'))$('sound').textContent='Audiofehler. Prüfe deine deutsche Systemstimme oder wähle eine Aufnahme.';else alert('Keine deutsche Stimme verfügbar.')}}
- if(files[j]&&lines===tracks[j]){player=new Audio(URL.createObjectURL(files[j]));player.onerror=fail;player.play().catch(fail);return}
- if(!window.speechSynthesis)return fail()
- let voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('de'))
- function next(k){
- if(token!==seq||!lines[k])return
- let u=activeSpeech=new SpeechSynthesisUtterance(lines[k]);u.lang='de-DE';u.rate=1
- if(voices.length)u.voice=voices[j===1?k%Math.min(2,voices.length):0]
- u.onend=()=>setTimeout(()=>next(k+1),j===1?350:2800);u.onerror=()=>{if(token!==seq)return;fail();if($('sound')){let b=document.createElement('button');b.textContent='Audio erneut aktivieren';b.onclick=()=>{b.remove();play(j,lines.slice(k))};$('sound').append(b)}};speechSynthesis.speak(u)}
- next(0)
+ const fail=()=>{if(token!==seq)return;const box=$('sound')||$('previewStatus');if(!box)return alert('Audio nicht verfügbar.');box.textContent='Audio nicht gestartet. ';let b=document.createElement('button');b.textContent='Erneut versuchen';b.onclick=()=>{box.textContent='';play(j,lines)};box.append(b)}
+ if(j===2&&!files[j]){
+  let k=0
+  function next(){
+   if(token!==seq)return
+   if(k===5){if($('sound'))$('sound').textContent='Wiedergabe beendet.';return}
+   const idx=k
+   const done=()=>{if(token===seq&&idx===k){k++;setTimeout(next,2800)}}
+   const error=()=>{if(token!==seq||idx!==k)return;let box=$('sound');if(!box)return;box.textContent='Audio unterbrochen. ';let btn=document.createElement('button');btn.textContent='Fortsetzen';btn.onclick=()=>{box.textContent='';next()};box.append(btn)}
+   if(idx===0||idx===2){
+    let partAudio=player=new Audio('/b2-3-'+idx+'-v1.mp3')
+    partAudio.onended=done;partAudio.onerror=error;partAudio.play().catch(error);return
+   }
+   if(!window.speechSynthesis){error();return}
+   let u=activeSpeech=new SpeechSynthesisUtterance(lines[idx]);u.lang='de-DE'
+   const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='de-DE')
+   if(voice)u.voice=voice
+   u.onend=done;u.onerror=error;speechSynthesis.speak(u)
+  }
+  next();return
+ }
+ const a=player=new Audio(lines&&files[j]?URL.createObjectURL(files[j]):'/b2-'+(lines?j+1:'test')+'-v1.mp3')
+ let failed=false
+ const recover=()=>{if(failed||token!==seq)return;failed=true;fail()}
+ a.onerror=recover
+ a.onended=()=>{if(token===seq&&$('sound'))$('sound').textContent='Wiedergabe beendet.'}
+ a.play().catch(recover)
 }
-function beginAudio(){if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
- if(!window.speechSynthesis&&![0,1,2].every(j=>files[j]))return alert('Keine Sprachausgabe. Bitte Audiodateien auswählen.')
+function beginAudio(){if(!files[2]&&!window.speechSynthesis)return alert('Teil 3 benötigt eine deutsche Systemstimme oder eine eigene Aufnahme.');if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
+
  stopAudio();hearing={running:true,start:Date.now(),a:{},played:{}};save('hearing',hearing);listenScreen()}
 function part(){let t=Date.now()-hearing.start;return t<300000?0:t<780000?1:2}
 function rows(j,a,practice=false){return listen[j].map((q,k)=>{let i=[41,46,56][j]+k;return `<div class=question><b>${i}</b> ${q}<div>${['Richtig','Falsch'].map((l,n)=>`<label><input type=radio name=h${i} ${a[i]===1-n?'checked':''} onchange="${practice?'trial':'hearing.a'}[${i}]=${1-n};${practice?'':"save('hearing',hearing)"}"> ${l}　</label>`).join('')}</div></div>`}).join('')}
