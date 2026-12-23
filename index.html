@@ -234,7 +234,7 @@ function report(){
 function hear(){stopAudio();
  if(exam)return alert('Bitte zuerst Lesen und Sprachbausteine abgeben.')
  if(hearing?.running)return listenScreen()
- screen('hear',`${hearingReview()}<article><small>${readingNames[book]} · HÖRVERSTEHEN ${book?"· 设备德语朗读":""}</small><h2>Nachrichten · Interview · Durchsagen</h2><p>5 · 8 · 7 Minuten pro Teil. Die Aufnahme startet erst mit ▶ Abspielen. Pause hält auch die Uhr an. Am Zeitlimit wechselt der Teil automatisch.</p><details><summary>${book?'Stimme wählen · alle Teile':'Stimme wählen · 57, 59, 60'}</summary><p>${book?'Alle drei Teile nutzen deutsche Systemstimmen.':'Diese drei Ansagen verwenden die Stimmen deines Geräts.'}</p><select id=voiceList style="max-width:100%;padding:10px" onchange="save('germanVoice',this.value)"></select><button onclick="voiceDemo()">Anhören</button></details>
+ screen('hear',`${hearingReview()}<article><small>${readingNames[book]} · HÖRVERSTEHEN ${book?"· 双声访谈 · 德语录音":""}</small><h2>Nachrichten · Interview · Durchsagen</h2><p>5 · 8 · 7 Minuten pro Teil. Die Aufnahme startet erst mit ▶ Abspielen. Pause hält auch die Uhr an. Am Zeitlimit wechselt der Teil automatisch.</p>${book?'<p>Alle drei Teile sind als MP3 verfügbar. Interview mit zwei KI-Stimmen.</p>':'<details><summary>Stimme wählen · 57, 59, 60</summary><select id=voiceList style="max-width:100%" onchange="save(&quot;germanVoice&quot;,this.value)"></select><button onclick="voiceDemo()">Anhören</button></details>'}
  <button onclick="sample()">Ton testen</button> <span id=previewStatus></span> <button class=primary onclick="beginAudio()">Hörtest starten</button><details><summary>Eigene Aufnahme pro Teil (optional)</summary>Passende MP3-Datei ohne Vorlesepause lokal auswählen. Kein Upload. Die Aufgaben bleiben unverändert.${[0,1,2].map(j=>`<p>Teil ${j+1} <input type=file accept="audio/*" onchange="files[${j}]=this.files[0]"></p>`).join('')}</details></article>
  ${[0,1,2].map(j=>`<button onclick="practiceAudio(${j})">Teil ${j+1} üben</button>`).join(' ')}${book?'':`<article><small>VERTIEFUNG 02</small><h2>20 neue Fragen</h2><p>Gleiche Aufnahmen · andere Details. Ohne Zeitlimit und getrennt vom Prüfungsergebnis.</p>${[0,1,2].map(j=>`<button onclick="practiceAudio(${j},1)">Teil ${j+1} →</button>`).join('')}</article>`}${hearing?.done?audioResult():''}`);fillVoices()
 }
@@ -299,9 +299,9 @@ function audioToggle(j){
  }else{releaseTime();play(j)}
  paint()
 }
-function sample(){if(book)return voiceDemo();play(0,null)}
+function sample(){play(0,null)}
 function play(j,lines=tracks[j]){
- stopAudio();const token=seq,multi=lines&&(book>0||j===2)&&!files[j]
+ stopAudio();const token=seq,multi=lines&&!book&&j===2&&!files[j]
  let i=0
  phase='playing';paint()
  function step(){
@@ -319,7 +319,7 @@ function play(j,lines=tracks[j]){
  if(multi&&++i<lines.length){setTimeout(step,j===1?420:book?5500:2800);return}
  phase='ended';releaseTime();paint()
  }
- if(multi&&(book||i!==0&&i!==2)){
+ if(multi&&i!==0&&i!==2){
  if(!window.speechSynthesis)return fail()
  const phrases=lines[i].match(/[^.!?]+[.!?]+[“”»"]?|[^.!?]+$/g)||[lines[i]]
  let chunk=0
@@ -333,7 +333,7 @@ function play(j,lines=tracks[j]){
  }
  speakChunk();return
  }
- const src=lines&&files[j]?URL.createObjectURL(files[j]):'/b2-'+(multi?'3-'+i:lines?j+1:'test')+'-v1.mp3'
+ const src=lines&&files[j]?URL.createObjectURL(files[j]):book&&lines?'/b2-set'+book+'-part'+(j+1)+'.mp3':'/b2-'+(multi?'3-'+i:lines?j+1:'test')+'-v1.mp3'
  let a=player=new Audio(src);a.onended=done;a.onerror=fail;a.play().catch(fail)
  }
  step()
@@ -349,7 +349,7 @@ function listenScreen(){
  const j=part();stopAudio()
  screen('audio',`<article><div class=bar><div class=row><b id=part data-j="${j}">Hören · ${j+1}/3</b><b id=clock></b><button onclick="if(confirm('Alle drei Hörteile jetzt abgeben?'))endAudio()">Abgeben</button></div><div id=sound></div><div class=row><button class=primary id=listenBtn onclick="audioToggle(${j})"></button><button id=holdBtn onclick="pauseClock()">Zeit pausieren</button><button onclick="advanceAudio()">${j<2?'Teil '+(j+2)+' →':'Auswerten'}</button></div></div>${rows(j,hearing.a)}<button class=primary onclick="advanceAudio()">${j<2?'Weiter zu Teil '+(j+2)+' →':'Auswerten'}</button></article>`);timers()
 }
-function beginAudio(){save('audioMisses',audioMisses());if((book?![0,1,2].every(k=>files[k]):!files[2])&&!window.speechSynthesis)return alert('Der Hörtest benötigt eine deutsche Systemstimme oder eine eigene Aufnahme.');if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
+function beginAudio(){save('audioMisses',audioMisses());if(!book&&!files[2]&&!window.speechSynthesis)return alert('Der Hörtest benötigt eine deutsche Systemstimme oder eine eigene Aufnahme.');if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
 
  stopAudio();hearing={running:true,start:Date.now(),a:{},played:{}};save('hearing',hearing);listenScreen()}
 function part(){let t=elapsed();return t<300000?0:t<780000?1:2}
