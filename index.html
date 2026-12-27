@@ -287,6 +287,23 @@ function paint(){
  if(running&&hearing.hold&&phase!=='paused'&&phase!=='error')box.textContent='Pause · Zeit angehalten'
 }
 function pauseClock(){if(hearing.hold)releaseTime();else holdTime();paint()}
+function directSpeech(j){
+ stopAudio();releaseTime();const token=seq;phase='playing';paint()
+ const lines=tracks[j];if(!window.speechSynthesis||!Array.isArray(lines)||!lines.length){phase='error';holdTime();paint();return}
+ const chunks=lines.flatMap(t=>String(t).match(/[^.!?]+[.!?]+[“”»"]?|[^.!?]+$/g)||[String(t)]).filter(t=>t.trim());let k=0
+ function next(){
+ if(token!==seq)return
+ if(phase==='paused'){waiting=next;return}
+ if(k>=chunks.length){activeSpeech=null;phase='ended';releaseTime();paint();return}
+ const u=activeSpeech=new SpeechSynthesisUtterance(chunks[k].trim());setVoice(u)
+ u.onend=()=>{if(token===seq){activeSpeech=null;k++;next()}}
+ u.onerror=e=>{if(token===seq){phase='error';holdTime();paint();const b=$('sound');if(b)b.textContent='Sprachausgabe: '+e.error}}
+ speechSynthesis.speak(u)
+ }
+ speechSynthesis.resume();next()
+}
+function directAudioUrl(j){return './public/'+(book?'b2-set'+book+'-part'+(j+1):'b2-'+(j+1)+'-v1')+'.mp3'}
+function audioAlternatives(j){return '<div style="margin:8px 0"><button onclick="directSpeech('+j+')">▶ Systemstimme direkt starten</button> '+(book&&book<=5||!book&&j<2?'<a target="_blank" rel="noopener" href="'+directAudioUrl(j)+'">MP3 direkt öffnen</a>':'')+' <small>Audio-Fix 3</small></div>'}
 function audioToggle(j){
  if(phase==='playing'){
  phase='paused';holdTime()
@@ -365,7 +382,7 @@ function advanceAudio(){
 }
 function listenScreen(){
  const j=part();stopAudio()
- screen('audio',`<article><div class=bar><div class=row><b id=part data-j="${j}">Hören · ${j+1}/3</b><b id=clock></b><button onclick="if(confirm('Alle drei Hörteile jetzt abgeben?'))endAudio()">Abgeben</button></div><div id=sound></div><div class=row><button class=primary id=listenBtn onclick="audioToggle(${j})"></button><button id=holdBtn onclick="pauseClock()">Zeit pausieren</button><button onclick="advanceAudio()">${j<2?'Teil '+(j+2)+' →':'Auswerten'}</button></div></div>${rows(j,hearing.a)}<button class=primary onclick="advanceAudio()">${j<2?'Weiter zu Teil '+(j+2)+' →':'Auswerten'}</button></article>`);timers()
+ screen('audio',`<article><div class=bar><div class=row><b id=part data-j="${j}">Hören · ${j+1}/3</b><b id=clock></b><button onclick="if(confirm('Alle drei Hörteile jetzt abgeben?'))endAudio()">Abgeben</button></div><div id=sound></div>${audioAlternatives(j)}<div class=row><button class=primary id=listenBtn onclick="audioToggle(${j})"></button><button id=holdBtn onclick="pauseClock()">Zeit pausieren</button><button onclick="advanceAudio()">${j<2?'Teil '+(j+2)+' →':'Auswerten'}</button></div></div>${rows(j,hearing.a)}<button class=primary onclick="advanceAudio()">${j<2?'Weiter zu Teil '+(j+2)+' →':'Auswerten'}</button></article>`);timers()
 }
 function beginAudio(){save('audioMisses',audioMisses());if(!book&&!files[2]&&!window.speechSynthesis)return alert('Der Hörtest benötigt eine deutsche Systemstimme oder eine eigene Aufnahme.');if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
 
@@ -381,7 +398,7 @@ const extraKeys=['01100','1010110010','01100']
 const extraWhy=['Beide Richtungen wechseln sich ab.','Die Quittungen sind am selben Tag vorzulegen.','Der Boden ist belastet.','Die Preise bleiben unverändert.','Bekanntgabe erst am folgenden Sonntagabend.','Geld war kein Hindernis.','Ein Samstag pro Monat.','Die Spenden reichten für die gesamte Einrichtung.','Gelegentliche Besucher brauchen keine Mitgliedschaft.','Nur Fachkräfte führen gefährliche Arbeiten aus.','Donnerstags bis neun Uhr abends.','Bestellt wird nach Bedarf.','Die Geräte werden vor Ort bereitgestellt.','Zwei Werkstätten helfen bei der Schulung.','Der Wagen ist bereits gekauft.','Der Zug endet in Hamm.','Die Praxis bittet bis Dienstagmittag um Rückmeldung.','Die Verzögerung betrifft die Gegenrichtung.','Karten gibt es unten an der Kasse.','Treffpunkt ist das Vereinsheim.']
 function practiceAudio(j,set=0){
  stopAudio();trial={};practiceSet=set
- screen('practice',`<article><div class=bar><b>${set?'Vertiefung 02':readingNames[book]} · Teil ${j+1}</b><div id=sound></div><div class=row><button class=primary id=listenBtn onclick="audioToggle(${j})"></button><button onclick="hear()">Zurück</button>${j<2?'<button onclick="practiceAudio('+(j+1)+','+set+')">Teil '+(j+2)+' →</button>':''}</div></div>${rows(j,trial,true)}<button onclick="gradePractice(${j})">Auswerten</button><div id=feedback></div></article>`);paint()
+ screen('practice',`<article><div class=bar><b>${set?'Vertiefung 02':readingNames[book]} · Teil ${j+1}</b><div id=sound></div>${audioAlternatives(j)}<div class=row><button class=primary id=listenBtn onclick="audioToggle(${j})"></button><button onclick="hear()">Zurück</button>${j<2?'<button onclick="practiceAudio('+(j+1)+','+set+')">Teil '+(j+2)+' →</button>':''}</div></div>${rows(j,trial,true)}<button onclick="gradePractice(${j})">Auswerten</button><div id=feedback></div></article>`);paint()
 }
 function gradePractice(j){
  if(!practiceSet)recordAudio(j,trial)
