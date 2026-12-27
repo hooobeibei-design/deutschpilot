@@ -333,8 +333,26 @@ function play(j,lines=tracks[j]){
  }
  speakChunk();return
  }
- const src=lines&&files[j]?URL.createObjectURL(files[j]):book&&lines?'./b2-set'+book+'-part'+(j+1)+'.mp3':'./b2-'+(multi?'3-'+i:lines?j+1:'test')+'-v1.mp3'
- let a=player=new Audio(src);a.onended=done;a.onerror=fail;a.play().catch(fail)
+ const src=lines&&files[j]?URL.createObjectURL(files[j]):book&&lines?'./public/b2-set'+book+'-part'+(j+1)+'.mp3':'./public/b2-'+(multi?'3-'+i:lines?j+1:'test')+'-v1.mp3'
+ let fallbackStarted=false
+ function fallback(){
+ if(token!==seq||settled||fallbackStarted)return
+ fallbackStarted=true
+ if(player){player.onended=null;player.onerror=null;player.pause();player=null}
+ if(!window.speechSynthesis||!lines)return fail()
+ const phrases=(multi?[lines[i]]:lines).flatMap(t=>String(t).match(/[^.!?]+[.!?]+[“”»"]?|[^.!?]+$/g)||[String(t)]).filter(t=>t.trim())
+ let k=0
+ function next(){
+ if(token!==seq||settled)return
+ if(phase==='paused'){waiting=next;return}
+ if(k>=phrases.length)return done()
+ const u=activeSpeech=new SpeechSynthesisUtterance(phrases[k].trim());setVoice(u)
+ u.onend=()=>{if(token!==seq||settled)return;activeSpeech=null;k++;next()}
+ u.onerror=fail;speechSynthesis.speak(u)
+ }
+ next()
+ }
+ let a=player=new Audio(src);a.onended=done;a.onerror=fallback;a.play().catch(fallback)
  }
  step()
 }
