@@ -333,7 +333,7 @@ function play(j,lines=tracks[j]){
  }
  speakChunk();return
  }
- const src=lines&&files[j]?URL.createObjectURL(files[j]):book&&lines?'/b2-set'+book+'-part'+(j+1)+'.mp3':'/b2-'+(multi?'3-'+i:lines?j+1:'test')+'-v1.mp3'
+ const src=lines&&files[j]?URL.createObjectURL(files[j]):book&&lines?'./b2-set'+book+'-part'+(j+1)+'.mp3':'./b2-'+(multi?'3-'+i:lines?j+1:'test')+'-v1.mp3'
  let a=player=new Audio(src);a.onended=done;a.onerror=fail;a.play().catch(fail)
  }
  step()
