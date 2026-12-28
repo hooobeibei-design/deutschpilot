@@ -1,4 +1,4 @@
-window.DP_NEWS = [
+export default [
   {
     "date": "2026-12-28",
     "title": "Wirtschaft und Arbeitsmarkt",

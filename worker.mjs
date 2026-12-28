@@ -3,6 +3,8 @@ import portal from './start.html'
 import training from './training.html'
 import levels from './levels.html'
 import kurz from './kurz.html'
+import newsPage from './nachrichten.html'
+import newsBank from './news-data.js'
 const claimHash='6e9cd796876312853c79777facd77e17339861940f747f2c49baa2a940865628'
 const HOST='https://deutschpilot.hooobeibei.workers.dev'
 const owner='deutschpilot', cookie='__Host-dp_session', life=2592000
@@ -208,6 +210,14 @@ export default {async fetch(req,env){
  try{
   const url=new URL(req.url),path=url.pathname
   if(url.origin!==HOST)return missing()
+  if(['/nachrichten','/nachrichten.html'].includes(path)&&req.method==='GET'){
+   const page=newsPage.replace("<script type=\"module\">import bank from \"./news-data.js\";window.DP_NEWS=bank;</script>",()=>'<script>window.DP_NEWS='+safeData(newsBank)+';</script>')
+   return html(page)
+  }
+  const newsAsset=path.match(/^\/public\/(b2-news-\d{4}-\d{2}-\d{2}\.mp3)$/)
+  if(newsAsset&&['GET','HEAD'].includes(req.method)&&newsBank.some(item=>'/'+item.audio===path)){
+   return env.MEDIA.fetch(new Request(url.origin+'/'+newsAsset[1],req))
+  }
   const obj=env.MEMBERS.get(env.MEMBERS.idFromName('school-v1'),{locationHint:'weur'})
   if(['/', '/DeutschPilot.html','/index.html'].includes(path)&&req.method==='GET')return html(portal)
   if(/^\/b2-[a-zA-Z0-9-]+\.mp3$/.test(path)&&['GET','HEAD'].includes(req.method)){
