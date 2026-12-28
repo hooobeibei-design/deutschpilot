@@ -377,7 +377,7 @@ const {l,j,title,hear,read:reading,grammar,form,write,speak}=test
 const slug=l+'-'+j, storage='course:'+profile.id+':'+slug, mins={A1:65,A2:70,B1:150}[l], goal={A1:30,A2:40,B1:80}[l]
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const keyName=l+' · Modelltest 0'+j
-$('actions').innerHTML='<a href="/#'+l+'">Alle '+l+'-Tests</a><a href="/#konto">Mein Konto</a>'
+$('actions').innerHTML='<a href="/#'+l+'">Alle '+l+'-Tests</a><a href="/kurz?niveau='+l+'">Kurztraining</a><a href="/#konto">Mein Konto</a>'
 let state=JSON.parse(localStorage.getItem(storage)||'null'),voice=null
 const stages=[]
 function addBlocks(id,label,blocks){

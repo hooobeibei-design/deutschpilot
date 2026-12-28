@@ -1,0 +1,615 @@
+<!doctype html><html lang="de"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="35 Modelltests für Deutsch A1, A2, B1 und B2. Die ersten 15 Aufgaben ohne Anmeldung ausprobieren."><meta name="theme-color" content="#2044ca"><title>Kurztraining · DeutschPilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#142e50;font:16px/1.55 system-ui}header{background:white;border-bottom:1px solid #dfe6ef}nav,main{max-width:1160px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:21px;letter-spacing:-.6px}button,input,textarea,select{font:inherit;border:1px solid #cedbeb;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,.selected{background:#e2efff;border-color:#457aec}.primary{background:#245bc5;color:white;border-color:transparent}.primary:hover{background:#173f90}article{border:1px solid #dae4f1;background:white;border-radius:18px;padding:24px;margin:12px 0}small{font-size:13px;font-weight:600;color:#526b86}h1{font-size:clamp(28px,4vw,47px);line-height:1.13;letter-spacing:-1px;margin:15px 0}h2,h3{line-height:1.3;margin:10px 0 16px}.grid,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}.pair{grid-template-columns:1.12fr 1fr}.source{position:relative;white-space:pre-line;line-height:1.74;max-height:65vh;overflow:auto}.pick{display:block;width:100%;margin:7px 0;text-align:left;font-weight:400}.ok{color:#08745a}.bad{color:#b43e27}.num{width:44px;padding:8px 0;margin:3px}.marked{box-shadow:inset 0 -4px #f4ac34}.active{outline:2px solid #245bc5}.bar{position:sticky;top:0;background:#f2f6fb;padding:8px 0;z-index:2}details{margin:10px 0}summary{cursor:pointer;font-weight:600}mark{background:#fff1b1}textarea{width:100%;min-height:300px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}footer{text-align:center;padding:30px;font-size:13px}progress{width:100%;accent-color:#2872d7;height:8px}#msg{color:#a03922}button:disabled{opacity:.55}dialog{border:none;border-radius:16px;max-width:min(440px,93vw);color:inherit}dialog::backdrop{background:#13274866}@media(max-width:740px){.pair{display:block}.source{max-height:34vh}article{padding:16px}button{padding:9px}main{padding:10px}.bar{font-size:14px}nav{padding:10px}.grid{gap:0}}
+select{width:100%;margin:8px 0;white-space:normal}.question{padding:14px 0;border-bottom:1px solid #e1e9f4}.flag{float:right;padding:0 10px;color:#946500;font-size:21px}.floating{position:fixed;z-index:20}.tabs{display:flex;gap:6px;overflow:auto;margin:8px 0 20px}.tabs button{flex:none;font-size:14px}.sheet .source{position:sticky;top:76px;max-height:calc(100vh - 106px)}.answers{margin-top:12px}.question label{display:inline-block;padding:10px 0}mark{padding:2px 4px}article{min-width:0}nav{justify-content:flex-start}nav strong{margin-right:auto}.sheet .pair{align-items:start}@media(max-width:740px){.sheet .source{max-height:32vh;top:62px;z-index:1;box-shadow:0 6px 12px #16365412}nav{font-size:14px}nav strong{width:100%}.tabs button{padding:8px}.question{scroll-margin-top:44vh}} .signal{border-radius:10px;background:#ffedb5;color:#664000;font-weight:700;padding:10px 12px;margin:6px 0}.signal.playing{background:#ddebff;color:#133f81}.signal.ended{background:#d5f7e9;color:#095744}.signal.paused,.signal.error{background:#ffe5db;color:#842400}#clock{font-variant-numeric:tabular-nums}.bar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar button{margin:0}.bar [hidden]{display:none}
+.testgrid{display:grid}.testtile{text-align:left;display:flex;flex-direction:column}.testtile span{font-size:13px;font-weight:400}
+:root{--accent:#2044ca;--ink:#12284a;--muted:#4b617c;--rule:#d8e2f0;--paper:#f5f8fc}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{min-height:44px}
+button,input,textarea,select{border-color:#cdd9e9}
+button{transition:background .14s,color .14s,border-color .14s;line-height:1.35}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #477cf2;outline-offset:3px}
+button:disabled{cursor:default}
+.primary{background:var(--accent)}
+nav,main{max-width:1192px;padding:18px 24px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;padding-block:13px}
+nav .logo,nav .help,nav .links{display:flex;align-items:center;gap:9px}
+nav .logo,nav .links button{border:none;background:none;white-space:nowrap}
+nav .logo{font-size:21px;font-weight:780;letter-spacing:-.7px;padding:0;justify-self:start}
+nav .links{gap:4px;justify-content:center}
+nav .links button{padding:9px 13px;color:var(--muted);font-size:15px}
+nav .links button[aria-current],nav .links button:hover{background:#edf2ff;color:#183fb8}
+nav .help{justify-self:end;padding:8px 11px;font-size:14px}
+#guideCode{color:var(--accent);font-size:12px}
+#guide{padding:22px;width:540px;max-width:94vw;max-height:88dvh}
+#guide::backdrop{background:#0b1c42a8}
+#guide .row{font-weight:700}#guide .row button{padding:2px 12px;font-size:22px;border:none}
+#guide select{background:#f5f8ff}#guideContent{text-align:start;overflow-wrap:anywhere}
+#guideContent[dir=rtl]{font-size:18px;line-height:1.8}
+#guide details{border-top:1px solid var(--rule);margin:0;padding:11px 0}
+#guide summary{color:#193fae}#guide details p{margin:8px 0 0}
+#guide form{margin-top:14px}
+.guideChoice{display:block;color:var(--accent);margin:10px 0 12px;padding:5px 0;border:none;text-align:left;background:none}
+.guideChoice:hover{text-decoration:underline}
+.launch{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:32px 38px;border-radius:22px;background:linear-gradient(112deg,#112957,#1e3eaf 64%,#2248d2);color:white;margin:8px 0 26px}
+.launch small,article>small:first-child{font-size:12px;letter-spacing:1.05px;font-weight:680}
+.launch small{color:#dee7ff}
+.launch h1{font-size:clamp(34px,4vw,47px);letter-spacing:-1.6px;margin:12px 0 8px}
+.lead p{margin:0 0 23px;color:#e3ebff}
+.startButtons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.startButtons button{color:white;background:transparent;border-color:#95ade9;padding:12px 16px}
+.startButtons button:hover{background:#ffffff19}
+.startButtons .primary{font-weight:720;color:#162c50;background:#ffdd5f;border-color:#ffdd5f}
+.startButtons .primary:hover{background:#ffe897}
+.lead #time{color:#ffe784}
+.lead .startButtons+p{margin:12px 0 0}
+.blocks{display:grid;gap:8px}
+.blocks small{display:none}
+.blocks button{display:grid;grid-template-columns:28px 1fr auto 20px;align-items:center;gap:12px;border:0;border-radius:12px;font-size:16px;text-align:left;color:var(--ink);padding:12px 17px}
+.blocks button:hover{background:#edf3ff}
+.indexNo,.blocks button span:last-child{color:var(--accent);font-size:15px;font-weight:700}
+.blocks button span:last-child{font-size:20px;line-height:1}
+.blocks em,.mins{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.blocks em{display:block;font-weight:400;font-style:normal;margin-top:3px}
+.library{scroll-margin:20px;margin:0 0 18px}
+.library h2{margin:0;font-size:25px;letter-spacing:-.6px}
+.library .row>span{font-size:14px;font-weight:550;color:var(--muted)}
+.library p{margin:5px 0 14px;font-size:15px;color:var(--muted)}
+.testgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.testtile{position:relative;justify-content:center;padding:11px 12px;gap:4px;min-width:0;min-height:77px;border-radius:12px}
+.testtile b{font-size:15px;letter-spacing:-.26px}
+.testtile span{color:var(--muted);font-variant-numeric:tabular-nums}
+.testtile.selected{outline:0;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#163eb4;background:#e8efff}
+.testtile.selected span{font-weight:600;color:#193fae}
+.testtile:focus-visible{outline:3px solid #477cf2}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.overview article,.training article{margin:0 0 16px}
+article{overflow-wrap:anywhere}
+article>small:first-child{display:block;color:#365478}
+article :is(p,li),.library,.launch{line-height:1.52}
+article :is(input[type=password],input[type=number]){margin:5px 6px 6px 0}
+article :is(input[type=checkbox],input[type=radio]){min-height:unset;accent-color:var(--accent)}
+article summary{min-height:32px}
+article details input[type=file]{font-size:14px}
+.question label{margin-inline-end:18px}
+.question select{min-width:0}
+.source{overflow-wrap:anywhere}
+progress{accent-color:var(--accent)}
+.bar{background:var(--paper)}
+a{color:var(--accent)}
+.tip{border-inline-start:3px solid #93adf8;background:#f2f6ff;padding:11px 14px;margin:8px 0}
+footer{color:var(--muted);padding:14px 18px 30px}
+#key{display:inline-block}
+@media(max-width:1050px){
+ .testgrid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+ .launch{gap:22px;padding:24px}
+ .blocks button{padding-inline:13px;gap:7px}
+ nav{grid-template-columns:auto 1fr auto}
+ nav .links button{padding-inline:8px}
+}
+@media(max-width:870px){
+ nav{grid-template-columns:1fr auto;gap:8px;padding:10px 18px}
+ nav .links{grid-area:2/1/3/3;justify-content:flex-start;flex-wrap:wrap}
+ nav .links button{min-height:40px}
+ .launch{grid-template-columns:1fr;gap:18px}
+ .lead p{margin-bottom:14px}
+ .blocks button{grid-template-columns:28px 1fr auto 20px}
+ .overview{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+}
+@media(max-width:650px){
+ main{padding:9px 12px}nav{padding:8px 12px 6px}
+ nav .logo{font-size:19px}nav .logo svg{width:33px;height:33px}
+ nav .links{gap:1px;justify-content:space-between}
+ nav .links button{padding:6px 4px;min-height:38px;font-size:clamp(12px,3.35vw,15px);letter-spacing:-.3px}
+ nav .help{min-height:39px;padding:6px 9px;gap:6px}
+ .launch{padding:18px 14px 14px;margin:4px 0 22px;border-radius:16px}
+ .lead{padding-inline:3px}
+ .lead p,.library p,.library .row>span{font-size:13px}
+ .launch h1{font-size:32px;letter-spacing:-1px;margin-block:7px 5px}
+ .startButtons{gap:7px}
+ .startButtons button{font-size:14px;padding:10px 12px}
+ .launch small{font-size:11px}
+ .blocks button{padding:9px 11px;grid-template-columns:21px minmax(0,1fr) auto 15px;gap:7px;font-size:14px}
+ .blocks em,.mins{font-size:12px}
+ .indexNo{font-size:13px}
+ .library h2{font-size:21px}
+ .testgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .testtile{padding:9px 7px;min-height:66px;gap:4px}
+ .testtile b{font-size:clamp(12px,3.15vw,14px);letter-spacing:-.4px}
+ .testtile span{font-size:12px}
+ #guide{padding:15px}
+ .sheet .bar{max-width:100%}
+ article .row>button{font-size:14px}
+ .grid{gap:2px}
+ .bar .row{gap:5px}
+ .bar .row button{font-size:14px}
+}
+@media(max-width:369px){
+ .testgrid{grid-template-columns:1fr 1fr}
+ .testtile b{font-size:14px}
+ nav .links{display:grid;grid-template-columns:repeat(3,1fr)}
+ .startButtons button{padding-inline:8px;font-size:13px}
+ .blocks button{padding:9px 8px;grid-template-columns:minmax(0,1fr) auto 15px}
+ .blocks .indexNo{display:none}
+}
+#guide .row label{flex:1}
+#guide .row button{flex:none}
+#guide summary bdi{font-size:.92em}
+#guide select{direction:ltr}
+#guide[dir=rtl] select{direction:rtl}
+@media(min-width:370px) and (max-width:430px){
+ nav .links button{font-size:clamp(11.5px,3.16vw,13.5px);padding-inline:3px}
+}
+a{color:var(--blue,#2044ca);text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+:root{--blue:#2044ca}
+nav.public{display:flex;flex-wrap:wrap;justify-content:space-between}
+.logo:hover,.button:hover,.levels a:hover{text-decoration:none}
+.actions,.button{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.button{display:inline-flex;justify-content:center;line-height:1.35;min-height:44px;background:white;border-radius:11px;padding:11px 16px;border:1px solid var(--rule);color:var(--ink)}
+.button.primary{background:var(--blue);color:white}
+.button.primary:hover{background:#12349f}
+.banner{color:white;background:linear-gradient(112deg,#112957,#1e3eaf 64%,#2248d2);display:grid;grid-template-columns:1.5fr 1fr;border-radius:22px;margin:10px 0 30px;padding:38px;gap:32px;align-items:center}
+.banner p,.banner .eyebrow{color:#e2ebff}
+.banner p{max-width:550px;margin:12px 0 24px}
+.banner h1{max-width:650px;letter-spacing:-1.35px}
+.banner .primary{background:#ffdd5f;color:#13294b}
+.banner .primary:hover{background:#ffe897}
+.banner .light{color:white;border-color:#95ade9;background:transparent}
+.banner .light:hover{background:#ffffff1a}
+.banner .row{padding:14px 0;border-bottom:1px solid #ffffff3d;gap:6px}
+.banner .row:last-child{border:0}
+.banner .row b{font-size:21px}
+.banner .row span{color:#dae6ff}
+.levels,.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.levels a{display:flex;flex-direction:column;background:white;border-radius:18px;border:1px solid var(--rule);padding:20px;text-decoration:none;color:var(--ink);gap:10px}
+.levels a:hover{border-color:var(--blue);box-shadow:0 6px 20px #16387213}
+.leveltag{display:inline-flex;font-size:26px;line-height:1.3;letter-spacing:-.8px;font-weight:750;color:#193eb5;background:#e7efff;border-radius:13px;padding:9px 14px;align-self:start}
+.levels a:nth-child(2) .leveltag{color:#036852;background:#dcf6ec}
+.levels a:nth-child(3) .leveltag{color:#844100;background:#fff0d6}
+.levels a:nth-child(4) .leveltag{color:#583db4;background:#eeeaff}
+.levels span:nth-child(2){font-size:18px;font-weight:700}
+.levels small{font-weight:400;font-size:15px;line-height:1.5}
+.levels strong{font-size:15px;color:var(--blue);margin-top:auto;padding-top:5px}
+.notice{padding:13px 15px;border-radius:12px;color:#234679;background:#e8f0fc;margin:14px 0}
+.eyebrow{display:block;color:#365478;font-size:12px;letter-spacing:1px;font-weight:720;text-transform:uppercase;margin-bottom:12px}
+.narrow{max-width:530px;margin:18px auto}
+.narrow article{padding:29px}
+label{display:block;font-weight:620;margin:15px 0 6px}
+input:not([type=checkbox],[type=radio]),textarea,select{width:100%}
+textarea{min-height:160px;resize:vertical}
+form button[type=submit]{margin:14px 0 8px;width:100%}
+.status{color:#a63625;font-weight:550;min-height:0}
+.status:empty{margin:0}
+.good{background:#e2f6ec!important;border-color:#7dc3a8!important}
+.wrong{background:#fff1e9!important;border-color:#efb493!important}
+.option{display:flex;gap:11px;align-items:flex-start;background:#fff;padding:12px 14px;border:1px solid var(--rule);border-radius:11px;margin:8px 0;font-weight:450;cursor:pointer}
+.option:has(input:checked){background:#e9f1ff;border-color:#4e7de3}
+input[type=radio],input[type=checkbox]{accent-color:var(--blue);min-width:18px;width:18px;height:18px;margin:3px 0 0}
+.stem{white-space:pre-line;background:#f2f6fc;padding:17px;border-radius:13px;line-height:1.7;margin-bottom:20px}
+.badge{font-size:13px;font-weight:700;padding:5px 9px;border-radius:8px;color:#20459b;background:#e9f1ff}
+.numbers div{padding:14px;border:1px solid var(--rule);border-radius:14px}
+.numbers b{display:block;font-size:26px}
+.member{padding:12px 0;border-bottom:1px solid var(--rule);gap:6px}
+.member div:first-child{flex:1}
+.member small{display:block}
+nav.public .actions{font-size:15px}
+footer a{color:inherit}
+@media(max-width:860px){.levels,.numbers{grid-template-columns:1fr 1fr}.banner{grid-template-columns:1fr;padding:26px;gap:6px}.banner>div+div{display:flex;flex-wrap:wrap;gap:15px}.banner .row{border:0;padding:4px 0}.banner p{margin-bottom:18px}.banner .row span{font-size:14px}.banner .row b{font-size:17px}}
+@media(max-width:650px){nav.public,main,footer{padding:12px 14px}nav.public{gap:8px}nav.public .actions{font-size:14px;gap:6px}nav.public .button,nav.public button{padding:7px 10px;min-height:40px}.banner{padding:21px 17px;border-radius:17px;margin:4px 0 21px}.banner p{font-size:15px}.banner .actions{gap:7px}.banner .button{padding:11px 12px;font-size:14px}.banner .row{gap:4px}.banner .row span{font-size:12px}.banner>div+div{gap:11px}.banner .row b{font-size:15px}.levels,.numbers{gap:9px}.levels a{padding:14px;gap:7px;border-radius:14px}.levels span:nth-child(2){font-size:16px}.leveltag{font-size:22px}.levels strong,.levels small{font-size:13px}.narrow{margin:4px auto}.narrow article,article{padding:16px}article h2,h2{font-size:21px}nav.public .help{margin-left:auto}.numbers div{padding:10px}#guide{padding:16px}.public .actions{width:100%;justify-content:flex-end}.public .actions>:first-child{margin-right:auto}}
+@media(max-width:360px){.levels a{padding:11px}nav.public .button,nav.public button{padding-inline:7px}.banner .row:last-child{display:none}}
+main{max-width:1020px}
+#app {overflow-wrap:anywhere}
+.k-wrap{max-width:780px;margin:0 auto}
+.k-back{margin:4px 0 18px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.k-lead{background:#122c61;color:white;border-radius:20px;padding:27px 30px;margin:6px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.k-lead h1{font-size:clamp(28px,4.6vw,42px);line-height:1.13;letter-spacing:-.9px;margin:5px 0 12px;color:#fff}
+.k-lead p{color:#dbe7fd;margin:0;max-width:570px}
+.k-lead .eyebrow{color:#ffe27c}
+.k-stats{min-width:132px;color:#e8f0ff;display:flex;flex-direction:column;gap:4px}
+.k-stats b{font-size:25px;line-height:1.1;color:white}
+.k-nav{display:flex;gap:5px;background:#e6edf7;padding:4px;border-radius:14px;max-width:345px}
+.k-nav a {flex:1;min-width:54px;padding:9px 5px;text-align:center;border-radius:10px;color:#3e5471}
+.k-nav a[aria-current]{background:white;color:#193eb5;box-shadow:0 2px 6px #19305016}
+.k-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.k-tile{background:white;border:1px solid var(--rule);border-radius:17px;padding:19px;display:flex;gap:13px;flex-direction:column;min-width:0}
+.k-tile h2{margin:4px 0;font-size:21px;line-height:1.2}
+.k-tile p{margin:4px 0;line-height:1.5;color:var(--muted)}
+.k-tile .k-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.k-tile .k-foot a{font-size:14px}
+.k-tag{color:#1d46b8;background:#e8efff;border-radius:9px;padding:5px 9px;font-weight:650;font-size:13px}
+.k-tile:nth-child(2) .k-tag{background:#dcf6ec;color:#01634e}
+.k-tile:nth-child(n+3) .k-tag{background:#eeebff;color:#563caa}
+.k-tile:nth-child(n+6) .k-tag{background:#fff1d2;color:#854000}
+.k-meter{height:5px;width:100%;border-radius:4px;background:#e9eff7;overflow:hidden}
+.k-meter i{display:block;height:100%;background:#148169}
+.k-lesson{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:15px 3px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.k-lesson small{display:block;margin:4px 0 0;font-weight:450}
+.k-lesson em{color:var(--blue);font-style:normal;text-align:right;font-size:14px}
+.k-ex h1,.k-wrap h1{font-size:clamp(24px,4vw,32px);line-height:1.23;letter-spacing:-.5px;margin:5px 0 12px}
+.k-ex small,.k-ex p{color:var(--muted)}
+.k-story{white-space:pre-line;font-size:18px;line-height:1.8;margin:19px 0 22px;color:#152f50}
+.k-story select{background:#ecf2ff;color:#163d9e;display:inline-block;width:auto;max-width:100%;min-width:82px;padding:6px 9px;margin:3px 1px;border-radius:9px;min-height:42px;border:1px solid #aebfe8;font-size:16px;vertical-align:baseline}
+.k-story mark{border-radius:5px;padding:2px 5px;font-weight:650;background:#d9f6e8;color:#115e4a}
+.k-story del{color:#982f16;background:#ffede7}
+.k-ex fieldset{border:0;border-bottom:1px solid #dfe7ef;padding:8px 0 18px;min-width:0;margin:20px 0}
+.k-ex legend{font-weight:620;padding:0;line-height:1.55}
+.k-ex .option{font-weight:450;cursor:pointer}
+.k-ex .option input{flex-shrink:0;min-height:18px}
+.k-ex audio{width:100%;margin:12px 0}
+.k-bank{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.k-bank span{background:#eef3fd;padding:5px 10px;border-radius:8px;color:#2248a2;font-size:15px;font-weight:570}
+.k-bank .used{text-decoration:line-through;color:#51637e;background:#f0f3f5}
+.k-check{margin:12px 0 0;border-radius:12px;padding:13px 15px;border:1px solid transparent;color:#142e50;line-height:1.55}
+.k-check b{display:block;margin-bottom:4px}
+.k-check p{color:#254367;margin:7px 0 0}
+.k-check .reason{font-size:15px}
+.k-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:12px 0}
+.k-actions a,.k-actions button{margin:0}
+.k-result{padding:14px 0;border-bottom:1px solid var(--rule);margin:0 0 14px}
+.k-result strong{color:#04604e;font-size:26px}
+.k-info{max-width:730px;margin:14px 0;font-size:14px;color:#50657d}
+.k-gap{line-height:2.03}
+.k-jump{display:block;width:100%;margin:10px 0;text-align:left;background:#e5eefe;border:1px solid #c6d9fc;border-radius:12px;padding:13px 16px}
+.k-jump small{display:block;font-weight:500;margin-top:3px;color:#405578}
+.k-help{padding:14px;margin:15px 0;font-size:15px;color:#294767;background:#eaf1ff;border-radius:12px}
+@media(max-width:680px){
+.k-grid{grid-template-columns:1fr;gap:12px;margin:14px 0}
+.k-lead{padding:18px;gap:14px;margin:0 0 14px;border-radius:16px}
+.k-stats{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px}
+.k-stats b{font-size:17px}
+.k-tile{padding:15px;gap:9px}
+.k-ex{padding:16px}
+.k-ex .option{padding:11px 10px}
+.k-story{font-size:17px;line-height:1.75}
+.k-gap{line-height:2.05}
+.k-actions{gap:9px}
+.k-actions :is(a,button){font-size:15px}
+.k-result strong{font-size:22px}
+.k-nav{width:100%}
+}
+</style><header><nav class="public" aria-label="Hauptmenü"><a class="logo" href="/"> <svg width="37" height="37" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+ <rect width="42" height="42" rx="12" fill="#2045d6"/>
+ <path d="M22 24Q13 37 7 30C4 27 7 23 10 26C11 21 17 23 14 28L11 32" stroke="#fffaf0" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M12 17L35 8L27 27L22 23L18 26L17 20Z" fill="#ffdd55"/>
+ <path d="M17 20L35 8L20 22L18 26Z" fill="#fa9a17"/></svg>
+ DeutschPilot</a> <button class="help" type="button" aria-haspopup="dialog" title="Hilfe und Sprache für KI-Feedback" onclick="showHelp()">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12H21"/></svg>Hilfe <span id="guideCode">DE</span></button><div class="actions" id="actions"></div></nav></header><dialog id="guide" aria-labelledby="guideTitle">
+ <div class="row"><label for="guideLang" id="guideLabel">Hilfe & KI-Feedback</label><button id="guideClose" aria-label="Schließen" onclick="$('guide').close()">×</button></div>
+ <select id="guideLang" onchange="changeHelp(this.value)"></select>
+ <section id="guideContent"></section>
+ <form method="dialog"><button id="guideBack" class="primary">Zurück zum Training</button></form>
+</dialog><main><p id="status" role="alert" class="status"></p><div id="app"><p>Training wird geladen …</p></div></main>
+<footer>DeutschPilot · Unabhängige Übungen, keine offizielle Prüfung. <a href="/#daten">Deine Daten</a></footer>
+<script>
+const $=id=>document.getElementById(id), A=$('app')
+let view='home'
+const read=(k,d)=>JSON.parse(localStorage.getItem('dp3'+k)||'null')??d
+const save=(k,v)=>localStorage.setItem('dp3'+k,JSON.stringify(v))
+const guides = {
+ de: [
+  'Deutsch', 'So funktioniert das Training',
+  'Du kannst die Sprache für diese Hilfe und das KI-Feedback wählen. Die Aufgaben bleiben auf Deutsch.',
+  'Wähle einen Modelltest. Starte die ganze Prüfung oder übe einen Teil. Dein Fortschritt bleibt für jeden Test in diesem Browser gespeichert.',
+  'Für Lesen und Sprachbausteine hast du zusammen 90 Minuten. Wähle die Antworten aus. Mit dem Stern markierst du eine Aufgabe. „Abgeben“ zeigt die Lösungen.',
+  'Teste den Ton. Lies die Aussagen und drücke auf „Abspielen“. Entscheide jeweils, ob die Aussage richtig oder falsch ist. „Pause“ hält auch die Zeit an.',
+  'Wähle eine Beschwerde oder eine Anfrage. Ab der Auswahl hast du 30 Minuten für mindestens 150 Wörter. Im Brieftraining kannst du ohne Zeitdruck üben.',
+  'Für den schriftlichen Teil brauchst du 135 von 225 Punkten. Ein Strich bedeutet, dass ein Ergebnis noch fehlt. Der mündliche Teil zählt separat.',
+  'Markiere ein Wort im Text und wähle „Wort speichern“. Du kannst dir die Bedeutung in deiner Sprache notieren.',
+  'Wähle dein Prüfungsdatum und die Lernzeit pro Tag. Der Plan schlägt Übungen für die nächsten sieben Tage vor.'
+ ],
+ en: [
+  'English', 'How to use DeutschPilot',
+  'Choose a language for this guide and AI feedback. The exercises and test interface stay in German.',
+  'Choose a practice test. Take the whole exam or practise one section. This browser saves progress separately for each test.',
+  'Reading and grammar share 90 minutes. Select an answer or use the star to flag a question. Choose “Abgeben” to submit and see the answers.',
+  'Check your sound, read the statements and press “Abspielen”. Choose true (Richtig) or false (Falsch). Pausing the audio also stops the timer.',
+  'Choose a complaint (Beschwerde) or a request for information (Anfrage). You then have 30 minutes to write at least 150 words. For untimed practice, use “Brieftraining”.',
+  'You need 135 out of 225 points for the written part. A dash means a score is still missing. Speaking is scored separately.',
+  'Select a word in the text, then choose “Wort speichern”. Add a note in your own language.',
+  'Set your exam date and daily study time to get a plan for the next seven days.'
+ ],
+ tr: [
+  'Türkçe', 'DeutschPilot nasıl kullanılır?',
+  'Bu rehber ve yapay zekâ geri bildirimi için dil seçebilirsin. Sorular ve sınav ekranı Almanca kalır.',
+  'Bir deneme sınavı seç. Tüm sınavı çözebilir veya tek bir bölümü çalışabilirsin. Her sınavdaki ilerlemen bu tarayıcıda ayrı ayrı kaydedilir.',
+  'Okuma ve dil bilgisi için toplam 90 dakikan var. Cevabını seç. Tekrar bakmak istediğin soruları yıldızla işaretle. Cevaplarını göndermek ve çözümleri görmek için “Abgeben”e bas.',
+  'Sesi kontrol et, ifadeleri oku ve “Abspielen”e bas. Her ifade için doğru (Richtig) veya yanlış (Falsch) seçeneğini işaretle. Sesi duraklattığında süre de durur.',
+  'Şikâyet (Beschwerde) veya bilgi talebi (Anfrage) seç. Seçimden sonra en az 150 kelime yazmak için 30 dakikan var. Süresiz çalışmak için “Brieftraining”i kullan.',
+  'Yazılı bölüm için 225 üzerinden 135 puan gerekir. Çizgi, bir sonucun henüz eksik olduğunu gösterir. Konuşma ayrı değerlendirilir.',
+  'Metinde bir kelime seç ve “Wort speichern”e bas. Kendi dilinde not ekleyebilirsin.',
+  'Sınav tarihini ve günlük çalışma süreni belirle. Önümüzdeki yedi gün için alıştırmalar önerilir.'
+ ],
+ ar: [
+  'العربية', 'كيف تستخدم DeutschPilot؟',
+  'اختر لغة هذا الدليل وملاحظات الذكاء الاصطناعي. تبقى الأسئلة وواجهة الاختبار بالألمانية.',
+  'اختر نموذجًا للاختبار. يمكنك حلّه كاملًا أو التدرّب على قسم واحد. يحفظ هذا المتصفح تقدّمك في كل نموذج على حدة.',
+  'لديك ٩٠ دقيقة للقراءة والقواعد معًا. اختر الإجابة واستخدم النجمة لتحديد سؤال تودّ مراجعته. اضغط على «Abgeben» لتسليم الإجابات ورؤية الحلول.',
+  'اختبر الصوت واقرأ العبارات ثم اضغط على «Abspielen». حدّد إن كانت كل عبارة صحيحة (Richtig) أم خاطئة (Falsch). عند إيقاف الصوت مؤقتًا يتوقف المؤقت أيضًا.',
+  'اختر رسالة شكوى (Beschwerde) أو طلب معلومات (Anfrage). بعد الاختيار لديك ٣٠ دقيقة لكتابة ١٥٠ كلمة على الأقل. للتدرّب دون مؤقت اختر «Brieftraining».',
+  'يلزمك الحصول على ١٣٥ نقطة من أصل ٢٢٥ لاجتياز القسم الكتابي. تعني الشرطة أن إحدى النتائج لم تظهر بعد. يُقيّم القسم الشفهي بشكل منفصل.',
+  'حدّد كلمة في النص واضغط على «Wort speichern». يمكنك إضافة ملاحظة بلغتك.',
+  'حدّد تاريخ الاختبار ووقت الدراسة اليومي للحصول على تمارين مقترحة للأيام السبعة المقبلة.'
+ ],
+ uk: [
+  'Українська', 'Як користуватися DeutschPilot',
+  'Вибери мову підказок і відгуків ШІ. Завдання й інтерфейс іспиту залишаться німецькою.',
+  'Вибери пробний тест. Можна скласти весь іспит або потренуватися в одному розділі. Прогрес кожного тесту зберігається окремо в цьому браузері.',
+  'На читання і граматику разом є 90 хвилин. Вибери відповідь. Зірочкою можна позначити завдання для повторного перегляду. Натисни «Abgeben», щоб здати роботу й побачити відповіді.',
+  'Перевір звук, прочитай твердження й натисни «Abspielen». Вибери «Richtig» для правильного твердження або «Falsch» для хибного. Пауза зупиняє і звук, і таймер.',
+  'Вибери скаргу (Beschwerde) або запит інформації (Anfrage). Після вибору матимеш 30 хвилин, щоб написати щонайменше 150 слів. Для практики без таймера обери «Brieftraining».',
+  'Для письмової частини потрібно 135 із 225 балів. Риска означає, що оцінки ще немає. Усну частину оцінюють окремо.',
+  'Виділи слово в тексті й натисни «Wort speichern». Можна додати нотатку своєю мовою.',
+  'Укажи дату іспиту й час для щоденних занять, щоб отримати план на наступні сім днів.'
+ ],
+ fr: [
+  'Français', 'Comment utiliser DeutschPilot',
+  'Choisis la langue de ce guide et des commentaires de l’IA. Les exercices et les menus de l’examen restent en allemand.',
+  'Choisis un examen blanc. Tu peux faire tout le test ou travailler une seule partie. Ce navigateur enregistre ta progression pour chaque test.',
+  'Tu disposes de 90 minutes pour la lecture et la grammaire. Choisis tes réponses et marque les questions à revoir avec une étoile. Clique sur « Abgeben » pour rendre ta copie et voir les solutions.',
+  'Teste le son, lis les affirmations et clique sur « Abspielen ». Indique si chacune est vraie (Richtig) ou fausse (Falsch). La pause arrête aussi le chronomètre.',
+  'Choisis une réclamation (Beschwerde) ou une demande de renseignements (Anfrage). Tu as alors 30 minutes pour écrire au moins 150 mots. « Brieftraining » permet de t’entraîner sans limite de temps.',
+  'Il faut obtenir 135 points sur 225 à l’écrit. Un tiret indique qu’une note manque encore. L’oral est évalué séparément.',
+  'Sélectionne un mot dans le texte puis clique sur « Wort speichern ». Ajoute une note dans ta langue.',
+  'Indique la date de ton examen et le temps disponible chaque jour pour obtenir un programme sur sept jours.'
+ ],
+ es: [
+  'Español', 'Cómo usar DeutschPilot',
+  'Elige el idioma de esta guía y de los comentarios de la IA. Los ejercicios y los menús del examen seguirán en alemán.',
+  'Elige un simulacro. Puedes hacer el examen completo o practicar una sola parte. Este navegador guarda tu progreso por separado para cada simulacro.',
+  'Tienes 90 minutos en total para lectura y gramática. Elige tus respuestas y marca con una estrella las preguntas que quieras revisar. Pulsa «Abgeben» para entregar y ver las soluciones.',
+  'Comprueba el sonido, lee las afirmaciones y pulsa «Abspielen». Indica si cada afirmación es verdadera (Richtig) o falsa (Falsch). Al pausar el audio también se detiene el reloj.',
+  'Elige una reclamación (Beschwerde) o una solicitud de información (Anfrage). A partir de ese momento tendrás 30 minutos para escribir al menos 150 palabras. En «Brieftraining» puedes practicar sin límite de tiempo.',
+  'Para aprobar la parte escrita necesitas 135 puntos de 225. Una raya indica que falta una nota. La prueba oral se evalúa por separado.',
+  'Selecciona una palabra del texto y pulsa «Wort speichern». Puedes añadir una nota en tu idioma.',
+  'Indica la fecha del examen y el tiempo de estudio diario para obtener un plan de siete días.'
+ ],
+ pl: [
+  'Polski', 'Jak korzystać z DeutschPilot',
+  'Wybierz język tej pomocy i komentarzy AI. Zadania i menu egzaminu pozostają po niemiecku.',
+  'Wybierz próbny egzamin. Możesz rozwiązać cały test lub przećwiczyć jedną część. Przeglądarka zapisuje postępy osobno dla każdego testu.',
+  'Na czytanie i gramatykę masz łącznie 90 minut. Wybierz odpowiedzi. Gwiazdką oznacz pytania, do których chcesz wrócić. Kliknij „Abgeben”, aby oddać pracę i zobaczyć rozwiązania.',
+  'Sprawdź dźwięk, przeczytaj zdania i kliknij „Abspielen”. Wybierz prawdę (Richtig) lub fałsz (Falsch). Pauza zatrzymuje też zegar.',
+  'Wybierz reklamację (Beschwerde) lub prośbę o informacje (Anfrage). Od tej chwili masz 30 minut na napisanie co najmniej 150 słów. W sekcji „Brieftraining” możesz ćwiczyć bez limitu czasu.',
+  'Do zaliczenia części pisemnej potrzebujesz 135 punktów na 225. Kreska oznacza, że brakuje wyniku. Część ustna jest oceniana osobno.',
+  'Zaznacz słowo w tekście i wybierz „Wort speichern”. Możesz dodać notatkę w swoim języku.',
+  'Ustaw datę egzaminu i dzienny czas nauki, aby uzyskać plan na najbliższe siedem dni.'
+ ]
+}
+const guideTopics=['Übersicht','Lesen & Sprachbausteine','Hören','Schreiben','Ergebnis','Wortschatz','Lernplan']
+const helpLabels={
+ de:[...guideTopics,'Zurück zum Training','Hilfe & KI-Feedback','Schließen'],
+ en:['Overview','Reading & grammar','Listening','Writing','Results','Vocabulary','Study plan','Back to practice','Help & AI feedback','Close'],
+ tr:['Genel bakış','Okuma ve dil bilgisi','Dinleme','Yazma','Sonuç','Kelime bilgisi','Çalışma planı','Çalışmaya dön','Yardım ve yapay zekâ geri bildirimi','Kapat'],
+ ar:['نظرة عامة','القراءة والقواعد','الاستماع','الكتابة','النتيجة','المفردات','خطة الدراسة','العودة إلى التدريب','المساعدة وملاحظات الذكاء الاصطناعي','إغلاق'],
+ uk:['Огляд','Читання та граматика','Аудіювання','Письмо','Результат','Словник','План навчання','До тренування','Допомога й відгук ШІ','Закрити'],
+ fr:['Aperçu','Lecture et grammaire','Compréhension orale','Expression écrite','Résultat','Vocabulaire','Programme de révision','Reprendre l’entraînement','Aide et commentaires de l’IA','Fermer'],
+ es:['Resumen','Lectura y gramática','Comprensión auditiva','Expresión escrita','Resultado','Vocabulario','Plan de estudio','Volver a practicar','Ayuda y comentarios de la IA','Cerrar'],
+ pl:['Przegląd','Czytanie i gramatyka','Słuchanie','Pisanie','Wynik','Słownictwo','Plan nauki','Wróć do ćwiczeń','Pomoc i uwagi od AI','Zamknij']
+}
+const supported=lang=>typeof lang==='string'&&Object.hasOwn(guides,lang)?lang:'de'
+let guidance=supported(read('guideLanguage','de'))
+function syncLanguage(){
+ $('guideCode').textContent=guidance.toUpperCase()
+ document.querySelectorAll('.guideName').forEach(el=>{el.textContent=guides[guidance][0];el.lang=guidance})
+}
+function showHelp(){
+ const sel=$('guideLang')
+ sel.replaceChildren()
+ for(const [code,[name]] of Object.entries(guides)){
+   const opt=new Option(name,code); opt.lang=code;sel.add(opt)
+ }
+ sel.value=guidance
+ renderHelp()
+ $('guide').showModal()
+ $('guide').scrollTop=0
+}
+function renderHelp(){
+ const [,title,intro,...text]=guides[guidance]
+ const content=$('guideContent'),labels=helpLabels[guidance]
+ $('guide').lang=guidance
+ $('guide').dir=guidance==='ar'?'rtl':'ltr'
+ $('guideBack').textContent=labels[7]
+ $('guideLabel').textContent=labels[8]
+ $('guideClose').setAttribute('aria-label',labels[9])
+ content.lang=guidance;content.dir=guidance==='ar'?'rtl':'ltr'
+ const current=({quiz:1,audio:2,practice:2,hear:2,write:3,letter:3,writingExam:3,result:4,review:4,words:5,plan:6})[view]??0
+ content.innerHTML='<h2 id="guideTitle">'+title+'</h2><p>'+intro+'</p>'+guideTopics.map((topic,i)=>
+  '<details '+(current===i?'open':'')+'><summary>'+(guidance==='de'?'':labels[i]+' · ')+'<bdi lang="de">'+topic+'</bdi></summary><p>'+text[i]+'</p></details>').join('')
+}
+function changeHelp(lang){
+ guidance=supported(lang);save('guideLanguage',guidance);syncLanguage();renderHelp()
+}
+function feedbackChoice(){
+ return '<button type="button" class="guideChoice" onclick="showHelp()">Sprache für KI-Feedback · <bdi class="guideName" lang="'+guidance+'">'+guides[guidance][0]+'</bdi></button>'
+}
+function showResponse(el,content,lang){
+ if(!content)return
+ const l=supported(lang)
+ el.lang=l;el.dir=l==='ar'?'rtl':'ltr';el.textContent=content
+}
+syncLanguage()
+const generalHelp={
+ de:['Die ersten 15 B2-Aufgaben sind ohne Anmeldung verfügbar. Ein kostenloses Konto öffnet alle vier Niveaus. Sichere deinen Wiederherstellungscode.','Wähle die passende Antwort. In B1 ergänzt du auch Lücken. Mit „Weiter“ gelangst du zur nächsten Gruppe.','Wähle „Abspielen“. Für A1 bis B1 brauchst du eine deutsche Gerätestimme. Ein Transkript steht zur Verfügung.','Beachte die Wortzahl auf dem Bildschirm. In A1 und A2 füllst du außerdem ein Formular aus.','Für A1 bis B1 zählt jede richtige Antwort einen Punkt. Schreiben und Sprechen prüfst du selbst. B2 hat eine eigene Punkteverteilung.'],
+ en:['Try the first 15 B2 questions as a guest. Create a free account for all four levels. Keep your recovery code safe.','Choose an answer. B1 also has gap-fill tasks. Select “Weiter” to move on.','Select “Abspielen”. A1 to B1 use a German device voice. A transcript is available.','Follow the word target on screen. A1 and A2 also include a form.','A1 to B1 give one point per correct answer. Review writing and speaking yourself. B2 has its own scoring system.'],
+ tr:['İlk 15 B2 sorusunu misafir olarak çöz. Tüm seviyeler için ücretsiz hesap aç. Kurtarma kodunu sakla.','Cevabı seç. B1’de boşluk doldurma da var. “Weiter” ile devam et.','“Abspielen”e bas. A1–B1 için cihazda Almanca ses gerekir. Metni de açabilirsin.','Ekrandaki kelime sayısına dikkat et. A1 ve A2’de ayrıca form doldur.','A1–B1’de her doğru cevap bir puan. Yazma ve konuşmayı kendin değerlendir. B2 puanlaması farklıdır.'],
+ ar:['جرّب أول 15 سؤالًا من B2 دون تسجيل. افتح حسابًا مجانيًا لكل المستويات واحتفظ برمز استعادة الحساب.','اختر الإجابة. في B1 توجد أيضًا فراغات. اضغط على «Weiter» للمتابعة.','اضغط على «Abspielen». تحتاج مستويات A1 إلى B1 إلى صوت ألماني على جهازك. النص متاح أيضًا.','انتبه إلى عدد الكلمات على الشاشة. في المستويين A1 وA2 املأ الاستمارة أيضًا.','من A1 إلى B1 تحصل على نقطة لكل إجابة صحيحة. قيّم الكتابة والمحادثة بنفسك. يختلف نظام الدرجات في B2.'],
+ uk:['Спробуйте перші 15 завдань B2 без реєстрації. Безкоштовний обліковий запис відкриває всі рівні. Збережіть код відновлення.','Виберіть відповідь. На рівні B1 є також пропуски. Натисніть «Weiter».','Натисніть «Abspielen». Для A1–B1 потрібен німецький голос пристрою. Доступний також текст.','Зважайте на кількість слів на екрані. На A1 та A2 також заповніть форму.','На A1–B1 кожна правильна відповідь дає один бал. Письмо й говоріння перевіряйте самостійно. На B2 інша система балів.'],
+ fr:['Essayez les 15 premières questions B2 sans compte. Un compte gratuit ouvre tous les niveaux. Conservez votre code de récupération.','Choisissez la bonne réponse. En B1, complétez aussi les phrases. Cliquez sur « Weiter ».','Cliquez sur « Abspielen ». Du A1 au B1, activez une voix allemande sur votre appareil. La transcription est disponible.','Respectez le nombre de mots indiqué. En A1 et A2, remplissez aussi un formulaire.','Du A1 au B1, chaque bonne réponse vaut un point. Évaluez vous-même vos productions écrites et orales. Le B2 a son propre barème.'],
+ es:['Prueba las primeras 15 preguntas de B2 sin cuenta. Una cuenta gratuita abre todos los niveles. Guarda tu código de recuperación.','Elige la respuesta. En B1 también hay huecos para completar. Pulsa «Weiter».','Pulsa «Abspielen». De A1 a B1 necesitas una voz alemana en el dispositivo. Hay una transcripción.','Sigue el número de palabras indicado. En A1 y A2 completa también un formulario.','De A1 a B1 cada acierto vale un punto. Revisa tú mismo la expresión escrita y oral. B2 tiene su propia puntuación.'],
+ pl:['Rozwiąż pierwszych 15 zadań B2 bez logowania. Bezpłatne konto otwiera wszystkie poziomy. Zachowaj kod odzyskiwania.','Wybierz odpowiedź. Na B1 są też luki do uzupełnienia. Naciśnij „Weiter”.','Naciśnij „Abspielen”. Dla A1–B1 potrzebujesz niemieckiego głosu na urządzeniu. Tekst jest dostępny.','Zwróć uwagę na liczbę słów na ekranie. Na A1 i A2 wypełnij również formularz.','Na A1–B1 każda poprawna odpowiedź daje punkt. Pisanie i mówienie oceń samodzielnie. B2 ma odrębną punktację.']
+}
+for(const [id,lines] of Object.entries(generalHelp))guides[id].splice(3,5,...lines)
+
+const profile=/*PROFILE*/null, drills=/*PACK*/null
+const skillInfo={
+ gram:['Sprachbausteine 1','Grammatik im Text','Wähle für jede Lücke eine von drei Lösungen.'],
+ wort:['Sprachbausteine 2','Wortschatz & Wendungen','Ergänze jede Lücke mit einem Wort aus der Liste. Jedes Wort passt höchstens einmal. Drei bleiben übrig.'],
+ lesen:['Lesen 2','Details verstehen','Lies den Artikel. Entscheide dich bei jeder Frage für eine Antwort.'],
+ titel:['Lesen 1','Überschriften zuordnen','Finde für jeden kurzen Text die passende Überschrift. Zwei bleiben übrig.'],
+ anzeigen:['Lesen 3','Anzeigen & Situationen','Welche Anzeige passt zur Situation? Wähle X, falls es keine passende Anzeige gibt.'],
+ hoeren:['Hören','Kurze Mitteilungen','Lies die Fragen und höre die Aufnahme. Du kannst pausieren und erneut hören.'],
+ schreiben:['Schreiben','Briefe & Stellungnahmen','Welche Formulierung erfüllt das Ziel? Wähle zuerst aus und schreibe dann selbst weiter.'],
+ sprechen:['Sprechen','Gespräche führen','Wähle die passende Reaktion. Sprich danach frei.']
+}
+const helpQuick={de:'Wähle einen Bereich. „Jetzt prüfen“ zeigt dir die Lösungen und Erklärungen. Mit „Weiter“ startest du eine weitere Übung derselben Art.',en:'Choose a skill. Select “Jetzt prüfen” for answers and explanations, then “Weiter” for another exercise of the same kind.',fr:'Choisis une compétence. « Jetzt prüfen » affiche les réponses et les explications. « Weiter » lance un autre exercice du même type.',es:'Elige una categoría. Pulsa «Jetzt prüfen» para ver las soluciones y las explicaciones. «Weiter» abre otro ejercicio del mismo tipo.',tr:'Bir alan seç. Yanıtları ve açıklamaları görmek için “Jetzt prüfen”, aynı türden yeni bir alıştırma için “Weiter” düğmesine bas.',ar:'اختر مهارة. اضغط على «Jetzt prüfen» لعرض الإجابات والشرح، ثم على «Weiter» لبدء تمرين آخر من النوع نفسه.',uk:'Вибери навичку. «Jetzt prüfen» покаже правильні відповіді й пояснення. «Weiter» відкриє наступну вправу цього типу.',pl:'Wybierz kategorię. Kliknij „Jetzt prüfen”, aby zobaczyć odpowiedzi i wyjaśnienia, a potem „Weiter”, aby przejść do kolejnego ćwiczenia tego typu.'}
+for(const [lang,line] of Object.entries(helpQuick))guides[lang][3]=line
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const key='dp:'+profile.id+':kurz-v1'
+let data={}
+try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const levels=['A1','A2','B1','B2'],params=new URLSearchParams(location.search)
+let level=levels.includes(params.get('niveau'))?params.get('niveau'):'B2'
+let current,ans=[],done=false
+const sets=(cat)=>drills.filter(d=>d.level===level&&(!cat||d.cat===cat))
+const listURL=cat=>'/kurz?niveau='+level+(cat?'#liste-'+cat:'')
+const lessonURL=d=>listURL()+'#'+d.id
+const isGap=d=>['gram','wort'].includes(d.cat)
+const isDone=d=>data[d.id]?.done===true
+const isOk=(d,i)=>data[d.id]?.ans?.[i]===d.qs[i][2]
+const score=d=>d.qs.reduce((n,_,i)=>n+Number(isOk(d,i)),0)
+const inProgress=d=>!isDone(d)&&data[d.id]?.ans?.some(x=>Number.isInteger(x))
+const byId=id=>drills.find(d=>d.id===id&&d.level===level)
+const skillName=d=>d.level==='B2'?skillInfo[d.cat][0]:d.cat==='gram'?'Grammatik':'Lesen'
+const titleFor=d=>d.level!=='B2'&&d.cat==='lesen'?'Kurze Texte verstehen':skillInfo[d.cat][1]
+function next(cat,from){
+ const list=sets(cat),at=list.indexOf(from)
+ const seq=[...list.slice(at+1),...list.slice(0,at+1)].filter(x=>x!==from)
+ return seq.find(inProgress)||seq.find(x=>!isDone(x))
+}
+function commit(){
+ data[current.id]={ans:ans.slice(),done,when:Date.now()}
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{$('status').textContent='Speichern nicht möglich. Lass diesen Tab geöffnet.'}
+}
+function move(id){
+ if(location.hash==='#'+id)show()
+ else location.hash=id
+}
+function landingQuick(){
+ const set=sets(),completed=set.filter(isDone).length,opened=set.filter(inProgress).sort((a,b)=>data[b.id].when-data[a.id].when)[0],mistakes=set.filter(x=>isDone(x)&&score(x)<x.qs.length)
+ const info=guidance!=='de'?'<div class="k-help" lang="'+esc(guidance)+'" dir="auto">'+esc(helpQuick[guidance])+'</div>':''
+ A.innerHTML='<section class="k-lead"><div><span class="eyebrow">DeutschPilot · '+level+'</span><h1>Kurztraining</h1><p>Eine Übung, direktes Feedback. Neue Texte außerhalb der Modelltests.</p></div><div class="k-stats"><b>'+completed+' / '+set.length+'</b> Übungen geschafft</div></section><div class="k-actions"><div class="k-nav" aria-label="Sprachniveau">'+levels.map(l=>'<a '+(level===l?'aria-current="page"':'')+' href="/kurz?niveau='+l+'">'+l+'</a>').join('')+'</div>'+(mistakes.length?'<a href="#fehler">Zum Wiederholen ('+mistakes.length+') →</a>':'')+'</div>'+info+(opened?'<a class="k-jump" href="'+lessonURL(opened)+'">Fortsetzen · '+esc(opened.title)+' →<small>'+skillName(opened)+' · '+data[opened.id].ans.filter(Number.isInteger).length+' von '+opened.qs.length+' beantwortet</small></a>':'')+'<div class="k-grid">'+Object.keys(skillInfo).map(cat=>{
+ const list=sets(cat);if(!list.length)return ''
+ const first=list[0],n=list.filter(isDone).length,d=next(cat),url=d?lessonURL(d):listURL(cat)
+ return '<section class="k-tile"><div class="row"><span class="k-tag">'+skillName(first)+'</span><small>'+n+' / '+list.length+' · ca. '+first.minutes+' Min.</small></div><div><h2>'+titleFor(first)+'</h2><p>'+skillInfo[cat][2]+'</p></div><div class="k-meter"><i style="width:'+n/list.length*100+'%"></i></div><div class="k-foot"><a class="button primary" href="'+url+'">'+(d?inProgress(d)?'Fortsetzen':'Starten':'Wiederholen')+' →</a><a href="'+listURL(cat)+'">Alle '+list.length+' Übungen</a></div></section>'
+ }).join('')+'</div><p class="k-info">Dein Fortschritt bleibt für dein Konto in diesem Browser gespeichert. Er hat keinen Einfluss auf deine Modelltests. Die Zeitangaben sind Richtwerte.</p>'
+}
+function backToList(cat){
+ return '<div class="k-back"><a href="'+listURL()+'">← '+level+' · Kurztraining</a>'+(cat?'<a href="'+listURL(cat)+'">Alle Übungen im Bereich</a>':'')+'</div>'
+}
+function listOf(cat){
+ const rows=cat?sets(cat):sets().filter(d=>isDone(d)&&score(d)<d.qs.length)
+ A.innerHTML='<div class="k-wrap">'+backToList()+'<article><span class="eyebrow">'+level+(cat?' · '+skillName(rows[0]):'')+'</span><h1>'+(cat?titleFor(rows[0]):'Zum Wiederholen')+'</h1><p>'+(cat?skillInfo[cat][2]:'Hier findest du Übungen mit Fehlern. Öffne eine Auswertung, um gezielt zu wiederholen.')+'</p>'+rows.map((d,i)=>'<a class="k-lesson" href="'+lessonURL(d)+'"><span>'+String(i+1).padStart(2,'0')+' · '+esc(d.title)+'<small>'+(cat?'':skillName(d)+' · ')+d.qs.length+' Aufgaben · '+d.minutes+' Min.</small></span><em>'+(isDone(d)?score(d)+' / '+d.qs.length+' richtig':inProgress(d)?'Fortsetzen':'Starten')+' →</em></a>').join('')+(!rows.length?'<p>Du hast keine offenen Fehler.</p>':'')+'</article></div>'
+}
+function gapMenu(i){
+ const [q,opts,right]=current.qs[i]
+ if(done)return (ans[i]===right?'':'<del>'+esc(opts[ans[i]])+'</del> ')+'<mark>'+esc(opts[right])+'</mark>'
+ return '<select aria-label="'+q+'" id="answer'+i+'" onchange="pick('+i+',this.value)"><option value="">'+(i+1)+' …</option>'+opts.map((x,j)=>'<option value="'+j+'" '+(ans[i]===j?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>'
+}
+function question(i){
+ const [q,opts,right,why]=current.qs[i]
+ if(done){
+  const ok=ans[i]===right
+  return '<div id="review'+i+'" class="k-check '+(ok?'good':'wrong')+'"><b>'+(ok?'✓ Richtig':'✕ Falsch')+' · '+(isGap(current)?esc(q):String(i+1))+'</b>'+(isGap(current)?'':'<p>'+esc(q)+'</p>')+(ok?'':'<p>Deine Antwort · <del>'+esc(opts[ans[i]])+'</del></p>')+'<p><strong>'+(ok?'':'Lösung · ')+esc(opts[right])+'</strong></p><p class="reason">'+esc(why)+'</p></div>'
+ }
+ return '<fieldset><legend>'+(i+1)+' · '+esc(q)+'</legend>'+opts.map((x,j)=>'<label class="option"><input type="radio" name="q'+i+'" '+(j===0?'id="answer'+i+'"':'')+' value="'+j+'" onchange="pick('+i+','+j+')" '+(ans[i]===j?'checked':'')+'><span>'+esc(x==='X'&&current.cat==='anzeigen'?'X · Keine passende Anzeige':x)+'</span></label>').join('')+'</fieldset>'
+}
+function updateAnswered(){
+ if(done)return
+ const n=ans.filter(Number.isInteger).length
+ $('answered').textContent=n+' von '+current.qs.length+' beantwortet'
+ if(current.cat==='wort'){
+  current.qs[0][1].forEach((_,k)=>{$('pool'+k).className=ans.includes(k)?'used':''})
+  current.qs.forEach((q,i)=>{
+   const opts=$('answer'+i).options
+   if(opts)for(let k=1;k<opts.length;k++)opts[k].disabled=ans.includes(k-1)&&ans[i]!==k-1
+  })
+ }
+}
+function pick(i,value){
+ if(done||!current.qs[i])return
+ const j=value===''?null:Number(value)
+ if(j!==null&&(!Number.isInteger(j)||!current.qs[i][1][j]))return
+ if(current.cat==='wort'&&j!==null&&ans.some((v,k)=>v===j&&k!==i))return
+ ans[i]=j;commit();updateAnswered()
+ $('missing').textContent=''
+}
+function grade(){
+ if(done)return
+ const blank=current.qs.findIndex((q,i)=>!Number.isInteger(ans[i]))
+ if(blank>=0){
+  $('missing').textContent='Bitte beantworte noch Aufgabe '+(blank+1)+'.'
+  const f=$('answer'+blank);f.scrollIntoView({block:'center'});f.focus({preventScroll:true});return
+ }
+ done=true;commit();paint()
+ $('summary').focus({preventScroll:true});scrollTo(0,0)
+}
+function retry(wrongOnly){
+ ans=current.qs.map((q,i)=>wrongOnly&&ans[i]===q[2]?ans[i]:null);done=false;commit();paint()
+ const first=$('answer'+ans.indexOf(null))
+ if(wrongOnly&&first)first.scrollIntoView({block:'center'});else scrollTo(0,0)
+}
+function resultNav(d){
+ const n=next(d.cat,d)
+ return n?'<a class="button primary" href="'+lessonURL(n)+'">Weiter · '+esc(n.title)+' →</a>':'<a class="button primary" href="'+listURL(d.cat)+'">Bereich geschafft · Alle Übungen →</a>'
+}
+function story(d){
+ const txt='<div class="k-story'+(isGap(d)?' k-gap':'')+'">'+esc(d.text).replace(/\[(\d+)\]/g,(_,n)=>gapMenu(+n-1))+'</div>'
+ if(d.cat==='hoeren')return '<audio id="clip" controls preload="metadata" playsinline src="/kurz-audio/'+d.id+'.mp3" aria-label="Hörtext" onerror="audioIssue()"></audio><small>KI-Stimme · <button type="button" onclick="replay()">Von vorn hören</button></small><p class="status" role="status" id="soundIssue"></p><details id="transcript" '+(done?'open':'')+'><summary>Hörtext anzeigen</summary>'+txt+'</details>'
+ if(d.cat==='wort'&&!done)return '<div class="k-bank">'+d.qs[0][1].map((x,i)=>'<span id="pool'+i+'">'+esc(x)+'</span>').join('')+'</div>'+txt
+ return d.text?txt:''
+}
+function audioIssue(){
+ if($('soundIssue'))$('soundIssue').textContent='Die Aufnahme konnte nicht geladen werden. Prüfe deine Verbindung oder melde dich erneut an. Du kannst den Hörtext unten öffnen.'
+}
+function replay(){
+ const a=$('clip');a.currentTime=0;a.play().catch(audioIssue)
+}
+function paint(){
+ const d=current,same=sets(d.cat),n=same.indexOf(d)+1,num=score(d),miss=d.qs.length-num
+ const top=backToList(d.cat)+'<article class="k-ex"><span class="eyebrow">'+skillName(d)+' · '+n+' / '+same.length+' · ca. '+d.minutes+' Min.</span><h1>'+esc(d.title)+'</h1>'
+ const intro='<p>'+skillInfo[d.cat][2]+'</p>'+(d.task?'<small>Die Auswahl wird bewertet. Die freie Aufgabe ist zum Selbstüben.</small>':'')
+ const solve='<div class="k-result" id="summary" tabindex="-1" role="status"><strong>'+num+' / '+d.qs.length+' richtig</strong><div class="k-actions">'+(miss?'<button onclick="retry(true)">Fehler wiederholen ('+miss+')</button>':'<span>Alles richtig!</span>')+resultNav(d)+'</div></div>'
+ const answers=(isGap(d)&&!done?'':d.qs.map((q,i)=>question(i)).join(''))
+ const end=done?(d.task?'<div class="notice"><b>Jetzt selbst üben</b><p>'+esc(d.task)+'</p></div>':'')+'<div class="k-actions"><button onclick="retry(false)">Noch einmal</button>'+resultNav(d)+'</div>':'<p id="missing" role="alert" class="status"></p><div class="k-actions"><small id="answered" aria-live="polite"></small><button class="primary" onclick="grade()">Jetzt prüfen ✓</button></div>'
+ A.innerHTML='<div class="k-wrap">'+top+(done?solve:intro)+story(d)+answers+end+'</article><p class="k-info">Automatisch in diesem Browser gespeichert · Kein Zeitlimit</p></div>'
+ updateAnswered()
+}
+function show(){
+ const route=location.hash.slice(1)
+ view='home';scrollTo(0,0)
+ current=byId(route)
+ if(current){
+  const saved=data[current.id]
+  ans=current.qs.map((q,i)=>{const a=saved?.ans?.[i];return Number.isInteger(a)&&q[1][a]!==undefined?a:null})
+  done=!!(saved?.done&&ans.every(Number.isInteger))
+  paint();return
+ }
+ if(route==='fehler')return listOf('')
+ if(route.startsWith('liste-')&&sets(route.slice(6)).length)return listOf(route.slice(6))
+ landingQuick()
+}
+$('actions').innerHTML='<a href="/">Modelltests</a><a href="/#konto" class="button">Mein Konto</a>'
+const priority=params.get('teil')
+if(!location.hash&&priority&&sets(priority).length){
+ const first=next(priority)
+ history.replaceState(null,'',first?lessonURL(first):listURL(priority))
+}
+window.onhashchange=show
+window.addEventListener('storage',e=>{if(e.key===key)location.reload()})
+show()
+function protectPage(profile){
+ async function validate(){
+  try{
+   const r=await fetch('/api/me',{cache:'no-store'})
+   if(!r.ok||((await r.json()).user?.id)!==profile.id)location.replace('/#login')
+  }catch{location.replace('/#login')}
+ }
+ window.addEventListener('pageshow',e=>{if(e.persisted)validate()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)validate()})
+ window.addEventListener('storage',e=>{if(e.key==='dp:auth')validate()})
+}
+protectPage(profile)
+
+</script></html>

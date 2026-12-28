@@ -391,6 +391,7 @@ function routeTarget(){
  const t=sessionStorage.getItem('dp:target')||''
  sessionStorage.removeItem('dp:target')
  if(/^#(A1|A2|B1)$/.test(t))return go(t)
+ if(/^\/kurz\?niveau=(A1|A2|B1|B2)(&teil=(gram|wort|lesen|titel|anzeigen|hoeren|schreiben|sprechen))?$/.test(t))return location.assign(t)
  if(t==='/b2'||t==='/b2?weiter=1')return location.assign(t)
  go('#home')
 }
@@ -403,12 +404,12 @@ async function logout(){
 function landing(){
  const levels=[['A1','Erste Schritte','Einkaufen, Termine und einfache Nachrichten'],['A2','Im Alltag','Reisen, Wohnen und Gespräche bei der Arbeit'],['B1','Selbstständig','Erfahrungen, Meinungen und formelle E-Mails'],['B2','Fortgeschritten','Längere Texte, Interviews und Argumentation']]
  const resume=person&&sessionStorage.getItem('dp:continue')==='1'
- A.innerHTML='<section class="banner"><div><span class="eyebrow">DeutschPilot &nbsp; / &nbsp; A1 – B2</span><h1>'+(person?'Was möchtest du heute üben?':'Deutsch üben. Schritt für Schritt.')+'</h1><p>'+(person?'Wähle dein Niveau und einen Modelltest. Deine Übungen und Entwürfe bleiben in diesem Browser.':'Teste die ersten 15 Aufgaben im B2-Basistraining ohne Konto. Mit einem kostenlosen Konto kannst du auf allen vier Niveaus weiterlernen.')+'</p><div class="actions">'+(person?'<a class="button primary" href="'+(resume?'/b2?weiter=1':'#stufen')+'">'+(resume?'Weiter mit Aufgabe 16':'Niveau wählen')+' ↓</a><a class="button light" href="#konto">Mein Konto</a>':'<a href="#probe" class="button primary">15 Aufgaben testen →</a><a href="#login" class="button light">Anmelden</a>')+'</div></div><div><div class="row"><b>35</b><span>Modelltests</span></div><div class="row"><b>A1 – B2</b><span>4 Niveaus</span></div><div class="row"><b>8</b><span>Hilfesprachen</span></div></div></section><div class="row"><h2 id="stufen">Dein Sprachniveau</h2><small>'+(person?esc(person.name)+' · '+role(person):'Alle Modelltests mit kostenlosem Konto')+'</small></div><div class="levels">'+levels.map(([l,t,d])=>'<a href="'+(l==='B2'?'/b2':'#'+l)+'" '+(person?'':'onclick="lock(event)"')+'><span class="leveltag">'+l+'</span><span>'+t+'</span><small>'+d+'</small><strong>'+(l==='B2'?'20':'5')+' Modelltests →</strong></a>').join('')+'</div><article><h2>So lernst du mit DeutschPilot</h2><p>Wähle einen Test, lies die Aufgaben und höre dir die Aufnahmen an. Nach der Abgabe kannst du deine Antworten mit den Lösungen vergleichen. Die Hilfe oben erklärt dir das Training in deiner Sprache.</p><p>Mit Pro erhältst du zusätzlich KI-Feedback zu deinen B2-Briefen und einen persönlichen B2-Lernplan.</p></article>'
+ A.innerHTML='<section class="banner"><div><span class="eyebrow">DeutschPilot &nbsp; / &nbsp; A1 – B2</span><h1>'+(person?'Was möchtest du heute üben?':'Deutsch üben. Schritt für Schritt.')+'</h1><p>'+(person?'Übe zwischendurch mit kurzen Texten oder starte einen Modelltest. Dein Fortschritt bleibt in diesem Browser.':'Teste die ersten 15 Aufgaben im B2-Basistraining ohne Konto. Mit einem kostenlosen Konto kannst du auf allen vier Niveaus weiterlernen.')+'</p><div class="actions">'+(person?'<a class="button primary" href="'+(resume?'/b2?weiter=1':'#stufen')+'">'+(resume?'Weiter mit Aufgabe 16':'Niveau wählen')+' ↓</a><a class="button light" href="#konto">Mein Konto</a>':'<a href="#probe" class="button primary">15 Aufgaben testen →</a><a href="#login" class="button light">Anmelden</a>')+'</div></div><div><div class="row"><b>35</b><span>Modelltests</span></div><div class="row"><b>A1 – B2</b><span>4 Niveaus</span></div><div class="row"><b>8</b><span>Hilfesprachen</span></div></div></section><article style="padding:18px 20px;margin:0 0 23px"><div class="row"><div><span class="eyebrow" style="margin-bottom:3px">2–4 Minuten · A1 bis B2</span><h2 style="margin:0">Kurztraining</h2></div><a href="/kurz" class="button primary">Alle Bereiche →</a></div><p style="margin:7px 0 14px">54 eigenständige Übungen mit Lösungen und Erklärungen. Mit kostenlosem Konto.</p><div class="actions"><a href="/kurz?teil=gram" class="button">B2 · Grammatik</a><a href="/kurz?teil=wort" class="button">B2 · Wortschatz</a><a href="/kurz?teil=lesen" class="button">B2 · Lesen</a><a href="/kurz?teil=hoeren" class="button">B2 · Hören</a></div></article><div class="row"><h2 id="stufen">Dein Sprachniveau</h2><small>'+(person?esc(person.name)+' · '+role(person):'Alle Modelltests mit kostenlosem Konto')+'</small></div><div class="levels">'+levels.map(([l,t,d])=>'<a href="'+(l==='B2'?'/b2':'#'+l)+'" '+(person?'':'onclick="lock(event)"')+'><span class="leveltag">'+l+'</span><span>'+t+'</span><small>'+d+'</small><strong>'+(l==='B2'?'20':'5')+' Modelltests →</strong></a>').join('')+'</div><article><h2>So lernst du mit DeutschPilot</h2><p>Wähle einen Test, lies die Aufgaben und höre dir die Aufnahmen an. Nach der Abgabe kannst du deine Antworten mit den Lösungen vergleichen. Die Hilfe oben erklärt dir das Training in deiner Sprache.</p><p>Mit Pro erhältst du zusätzlich KI-Feedback zu deinen B2-Briefen und einen persönlichen B2-Lernplan.</p></article>'
  if(location.hash==='#stufen')$('stufen').scrollIntoView()
 }
 function lock(e){e.preventDefault();sessionStorage.setItem('dp:target',e.currentTarget.getAttribute('href'));go('#register')}
 function listLevel(l){
- A.innerHTML=back()+'<h1>'+l+' · Modelltests</h1><p>Lesen, Hören, Schreiben und Sprechen'+(l==='B1'?' mit Sprachbausteinen':'')+'. Die Aufgaben sind unabhängig entwickelt. Für das Hörtraining brauchst du eine deutsche Stimme auf deinem Gerät.</p>'+catalog[l].map((t,j)=>{
+ A.innerHTML=back()+'<h1>'+l+' · Modelltests</h1><a class="button primary" href="/kurz?niveau='+l+'">Kurztraining · '+l+' →</a><p>Lesen, Hören, Schreiben und Sprechen'+(l==='B1'?' mit Sprachbausteinen':'')+'. Die Aufgaben sind unabhängig entwickelt. Für das Hörtraining brauchst du eine deutsche Stimme auf deinem Gerät.</p>'+catalog[l].map((t,j)=>{
  const s=JSON.parse(localStorage.getItem('course:'+person.id+':'+l+'-'+(j+1))||'null')
  return '<article class="row"><div><span class="eyebrow">'+l+' · Modelltest 0'+(j+1)+'</span><h2>'+esc(t)+'</h2><small>'+(s?.done?'Abgegeben · Ergebnis ansehen':s?'In Arbeit':'Noch offen')+'</small></div><a class="button primary" href="/test/'+l+'/'+(j+1)+'">'+(s?.done?'Ergebnis':s?'Weiter':'Öffnen')+' →</a></article>'
  }).join('')
@@ -479,8 +480,8 @@ const newPassword='<label for="password">Neues Passwort</label><input id="passwo
 const currentPassword='<label for="current">Aktuelles Passwort</label><input id="current" type="password" name="current" required autocomplete="current-password">'
 function authForm(action,asOwner=action==='owner'){
  const [title,subtitle,button]=({
- login:['Anmelden','Willkommen zurück.','Anmelden'],
- register:['Kostenlos registrieren','Alle 35 Modelltests und das B2-Basistraining. Ohne Abo und ohne E-Mail.','Konto erstellen'],
+ login:['Anmelden',!asOwner&&sessionStorage.getItem('dp:target')?.startsWith('/kurz?')?'Melde dich für das Kurztraining an oder erstelle unten ein kostenloses Konto. Danach geht es direkt zur Übung.':'Willkommen zurück.','Anmelden'],
+ register:['Kostenlos registrieren','Alle 35 Modelltests, das B2-Basistraining und 54 kurze Übungen. Ohne Abo und ohne E-Mail.','Konto erstellen'],
  recover:['Passwort zurücksetzen','Nutze den Code, den du bei der Registrierung erhalten hast.','Neues Passwort speichern'],
  owner:['Zugang aktivieren','Einmalige Einrichtung für das reservierte Inhaberkonto mit Pro-Zugang.','Zugang aktivieren'],
  change:['Passwort ändern','Alle anderen Sitzungen und der alte Wiederherstellungscode werden ungültig.','Passwort ändern'],
@@ -552,6 +553,14 @@ function privacy(){
 function render(){
  const k=location.hash.slice(1)
  view='home';err('');header();scrollTo(0,0)
+ const short=k.match(/^kurz-(A1|A2|B1|B2)(?:-(gram|wort|lesen|titel|anzeigen|hoeren|schreiben|sprechen))?$/)
+ if(short){
+  const to='/kurz?niveau='+short[1]+(short[2]?'&teil='+short[2]:'')
+  if(person)return location.replace(to)
+  sessionStorage.setItem('dp:target',to)
+  authForm('login')
+  return
+ }
  if(k==='daten')return privacy()
  if(k==='probe')return samplePage()
  if(k==='owner')return ownerPage()
