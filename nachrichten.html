@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeutschPilot · B2 Nachrichten-Hörtraining</title>
+<meta name="theme-color" content="#f6f7fa">
+<style>
+:root{color-scheme:light;--ink:#17263b;--muted:#637286;--line:#dce1e8;--accent:#155a77;--card:#fff;--bg:#f4f6f8;--good:#1d6b49;--bad:#9d3936}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select{font:inherit}button,select,a,input{touch-action:manipulation}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #5cc3ee;outline-offset:3px}
+main{width:min(760px,100%);margin:0 auto;padding:24px 18px 56px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}a{color:var(--accent);text-decoration:none}.brand{font-weight:800;font-size:20px;letter-spacing:-.7px}.home{font-size:14px;font-weight:600}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.15;letter-spacing:-.8px;margin:6px 0 12px}h2{font-size:20px;margin:0 0 8px}p{margin:6px 0 12px}.lead{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:1.2px;font-weight:800;color:var(--accent)}.selectrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:13px 0 20px}select{border:1px solid var(--line);border-radius:8px;background:white;padding:10px 12px;max-width:100%;color:var(--ink)}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:0 0 14px;box-shadow:0 2px 6px #17263b07}
+.player{position:sticky;top:0;z-index:5;box-shadow:0 5px 15px #17263b15;border-top:3px solid var(--accent);padding:12px 16px}.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.track{font-weight:750}.hint{color:var(--muted);font-size:13px}.player audio{display:block;width:100%;margin:7px 0;min-height:44px}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ghost{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 11px;font-size:14px;font-weight:600}.controls label{font-size:13px;color:var(--muted)}
+fieldset{padding:0;border:0;margin:0;min-width:0}legend{font-weight:660;font-size:16px;width:100%;padding:0;margin-bottom:14px}
+.options{display:flex;gap:10px}.option{display:flex;align-items:center;gap:9px;padding:12px;max-width:300px;flex:1;background:#f7f9fa;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option:has(input:checked){background:#e8f4f8;border-color:var(--accent);color:#144b64;font-weight:650}input[type=radio]{width:19px;height:19px;accent-color:var(--accent);margin:0}.result{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#f2f5f7;font-size:14px}.good{color:var(--good);background:#ecf6ee}.wrong{color:var(--bad);background:#fff0ee}.bar{height:8px;background:#e8edf0;border-radius:99px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--accent);transition:width .2s}.submitrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.primary{border:0;background:var(--accent);color:white;padding:12px 20px;border-radius:10px;font-weight:750;cursor:pointer}.primary:disabled{opacity:.45;cursor:not-allowed}.summary{color:var(--good);font-size:24px;font-weight:800}.transcript{white-space:pre-line}.words{margin:8px 0 0;padding-left:22px}.source{font-size:13px;color:var(--muted);margin:18px 0}
+#status{min-height:1.3em;font-size:13px;color:var(--muted);margin:0}.loader{padding:20px}
+@media(max-width:480px){main{padding:18px 12px 40px}.panel{padding:14px}.player{padding:10px 12px}.options{gap:7px}.option{padding:10px}.home{font-size:12px}.controls{gap:6px}}
+</style>
+<script src="news-data.js" defer></script>
+</head>
+<body>
+<main>
+<header><a class="brand" href="https://deutschpilot.hooobeibei.workers.dev/">DeutschPilot</a><a class="home" href="https://deutschpilot.hooobeibei.workers.dev/kurz?niveau=B2">← Kurztraining</a></header>
+<span class="eyebrow">B2 · HÖRVERSTEHEN</span>
+<h1>Nachrichten hören & verstehen</h1>
+<p class="lead">Lies zuerst die Aussagen. Starte die Aufnahme und beantworte die Fragen während des Hörens.</p>
+<div class="selectrow"><label for="lesson">Übung:</label><select id="lesson" aria-label="Nachricht auswählen"></select></div>
+<section class="panel player" aria-label="Audio">
+<div class="player-head"><div class="track" id="track"></div><span class="hint">KI-Stimme</span></div>
+<audio id="audio" controls preload="metadata" playsinline></audio>
+<div class="controls"><button type="button" class="ghost" id="replay">↺ Von vorn</button><label for="rate">Tempo</label><select id="rate"><option value="1">Normal</option><option value="0.85">Langsam (0,85×)</option><option value="1.1">Schneller (1,1×)</option></select></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<div class="panel"><div id="progressLabel" class="hint" aria-live="polite"></div><div class="bar" aria-hidden="true"><span id="progress" style="width:0%"></span></div></div>
+<form id="questions"><p class="loader">Übung wird geladen …</p></form>
+<div class="submitrow"><button id="submit" class="primary" type="button" disabled>Jetzt prüfen</button><button id="retry" class="ghost" type="button" hidden>Erneut üben</button><span class="hint">Lösungen nach Abgabe</span></div>
+<section id="review" class="panel" hidden tabindex="-1" aria-live="polite"><div id="score" class="summary"></div><h2>Hörtext</h2><p id="transcript" class="transcript"></p><h2>Wichtige Wörter</h2><ul class="words" id="words"></ul></section>
+<p class="source" id="source"></p>
+<p class="source">Eigenständiges Nachrichten-Kurztraining. Kein offizieller telc-Test. Die Punktzahl dient der Übung.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const byId=id=>document.getElementById(id);
+const select=byId('lesson'),audio=byId('audio'),form=byId('questions'),submit=byId('submit'),review=byId('review');
+const BANK=Array.isArray(window.DP_NEWS)?window.DP_NEWS.slice().sort((a,b)=>b.date.localeCompare(a.date)):[];
+let current=null,answers=[],submitted=false;
+const mk=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+function progress(){const n=answers.filter(v=>typeof v==='boolean').length;byId('progressLabel').textContent=n+' von '+answers.length+' beantwortet';byId('progress').style.width=(n/answers.length*100||0)+'%';submit.disabled=submitted||n!==answers.length}
+function load(idx){current=BANK[idx];if(!current)return;submitted=false;answers=current.questions.map(()=>null);audio.pause();audio.src=current.audio;audio.load();audio.playbackRate=Number(byId('rate').value);byId('status').textContent='';byId('track').textContent=current.title;form.replaceChildren();review.hidden=true;byId('retry').hidden=true;submit.hidden=false;
+current.questions.forEach((q,i)=>{const section=mk('section',undefined,'panel');const field=mk('fieldset');field.append(mk('legend',(i+1)+'. '+q.statement));const options=mk('div',undefined,'options');[true,false].forEach(value=>{const label=mk('label',undefined,'option');const input=mk('input');input.type='radio';input.name='q'+i;input.value=String(value);input.addEventListener('change',()=>{answers[i]=value;progress()});label.append(input,mk('span',value?'Richtig':'Falsch'));options.append(label)});field.append(options);section.append(field);const result=mk('p',undefined,'result');result.id='result-'+i;result.hidden=true;section.append(result);form.append(section)});
+const source=byId('source');source.replaceChildren(document.createTextNode('Quelle: '));const link=mk('a',current.sourceName);link.href=current.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';source.append(link);progress();}
+if(!BANK.length){form.textContent='Zurzeit ist keine Nachrichtenübung verfügbar.';return}
+BANK.forEach((q,i)=>{const o=mk('option',q.date+' · '+q.title);o.value=String(i);select.append(o)});select.addEventListener('change',()=>load(+select.value));load(0);
+byId('replay').addEventListener('click',()=>{audio.currentTime=0;audio.play().catch(()=>{byId('status').textContent='Tippe auf die Wiedergabetaste des Audioplayers.'})});
+byId('rate').addEventListener('change',()=>audio.playbackRate=Number(byId('rate').value));
+audio.addEventListener('error',()=>{byId('status').textContent='Die Aufnahme konnte nicht geladen werden. Bitte lade die Seite erneut.'});
+audio.addEventListener('canplay',()=>{byId('status').textContent=''});
+form.addEventListener('submit',e=>e.preventDefault());
+submit.addEventListener('click',()=>{if(submit.disabled)return;submitted=true;let right=0;current.questions.forEach((q,i)=>{const ok=answers[i]===q.answer;right+=Number(ok);const r=byId('result-'+i);r.hidden=false;r.className='result '+(ok?'good':'wrong');r.textContent=(ok?'✓ Richtig':'✕ Falsch')+' · Lösung: '+(q.answer?'Richtig':'Falsch')+'. '+q.why});form.querySelectorAll('input').forEach(x=>x.disabled=true);byId('score').textContent=right+' / '+current.questions.length+' richtig · '+right*5+' / '+current.questions.length*5+' Punkte';byId('transcript').textContent=current.transcript;byId('words').replaceChildren(...current.words.map(w=>mk('li',w)));review.hidden=false;submit.hidden=true;byId('retry').hidden=false;progress();review.focus({preventScroll:true});review.scrollIntoView({block:'end',behavior:'smooth'})});
+byId('retry').addEventListener('click',()=>{load(+select.value);window.scrollTo({top:0,behavior:'smooth'})});
+});
+</script>
+</body>
+</html>
