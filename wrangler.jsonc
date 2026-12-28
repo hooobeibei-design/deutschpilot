@@ -1,6 +1,6 @@
 {
   "name": "deutschpilot",
-  "main": "worker.mjs",
+  "main": "preflight.mjs",
   "compatibility_date": "2025-06-01",
   "ai": {
     "binding": "AI"
@@ -15,6 +15,27 @@
     }
   ],
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "MEDIA",
+    "run_worker_first": true
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MEMBERS",
+        "class_name": "Members"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "members-v1",
+      "new_sqlite_classes": [
+        "Members"
+      ]
+    }
+  ]
 }
