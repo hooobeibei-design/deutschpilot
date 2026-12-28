@@ -227,6 +227,13 @@ main{max-width:1020px}
 .k-lesson{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:15px 3px;border-bottom:1px solid var(--rule);color:var(--ink)}
 .k-lesson small{display:block;margin:4px 0 0;font-weight:450}
 .k-lesson em{color:var(--blue);font-style:normal;text-align:right;font-size:14px}
+.k-filter{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.k-filter a{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid var(--rule);border-radius:10px;font-weight:600;font-size:14px;color:#405578}
+.k-filter a[aria-current]{background:#e5eefe;color:#193eb5;border-color:#aec6f5}
+.k-entry{border-bottom:1px solid var(--rule);padding:11px 0}.k-entry .k-lesson{border:0;padding:4px 2px}
+.k-entry-actions{display:flex;gap:7px;flex-wrap:wrap;padding:6px 0 2px}.k-entry-actions button{font-size:13px;min-height:36px;padding:7px 10px;margin:0}
+.k-sync{font-size:13px;margin:0 0 8px;min-height:20px;color:#50657d}.k-entry .k-lesson em{min-width:100px}.k-empty{background:#f2f7fc;padding:15px;border-radius:12px}
+.k-actions .k-secondary{font-size:14px}.k-status-note{font-size:13px;color:#50657d;margin-top:8px}
 .k-ex h1,.k-wrap h1{font-size:clamp(24px,4vw,32px);line-height:1.23;letter-spacing:-.5px;margin:5px 0 12px}
 .k-ex small,.k-ex p{color:var(--muted)}
 .k-story{white-space:pre-line;font-size:18px;line-height:1.8;margin:19px 0 22px;color:#152f50}
@@ -280,13 +287,13 @@ main{max-width:1020px}
  <select id="guideLang" onchange="changeHelp(this.value)"></select>
  <section id="guideContent"></section>
  <form method="dialog"><button id="guideBack" class="primary">Zurück zum Training</button></form>
-</dialog><main><p id="status" role="alert" class="status"></p><div id="app"><p>Training wird geladen …</p></div></main>
+</dialog><main><p id="status" role="alert" class="status"></p><p id="quickSync" class="k-sync" role="status" aria-live="polite"></p><div id="app"><p>Training wird geladen …</p></div></main>
 <footer>DeutschPilot · Unabhängige Übungen, keine offizielle Prüfung. <a href="/#daten">Deine Daten</a></footer>
 <script>
 const $=id=>document.getElementById(id), A=$('app')
 let view='home'
-const read=(k,d)=>JSON.parse(localStorage.getItem('dp3'+k)||'null')??d
-const save=(k,v)=>localStorage.setItem('dp3'+k,JSON.stringify(v))
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('dp3'+k)||'null')??d}catch{return d}}
+const save=(k,v)=>{try{localStorage.setItem('dp3'+k,JSON.stringify(v))}catch{}}
 const guides = {
  de: [
   'Deutsch', 'So funktioniert das Training',
@@ -442,7 +449,7 @@ const generalHelp={
 }
 for(const [id,lines] of Object.entries(generalHelp))guides[id].splice(3,5,...lines)
 
-const profile=/*PROFILE*/null, drills=/*PACK*/null
+const profile=/*PROFILE*/null, drills=/*PACK*/null, serverProgress=/*PROGRESS*/null
 const skillInfo={
  gram:['Sprachbausteine 1','Grammatik im Text','Wähle für jede Lücke eine von drei Lösungen.'],
  wort:['Sprachbausteine 2','Wortschatz & Wendungen','Ergänze jede Lücke mit einem Wort aus der Liste. Jedes Wort passt höchstens einmal. Drei bleiben übrig.'],
@@ -453,54 +460,165 @@ const skillInfo={
  schreiben:['Schreiben','Briefe & Stellungnahmen','Welche Formulierung erfüllt das Ziel? Wähle zuerst aus und schreibe dann selbst weiter.'],
  sprechen:['Sprechen','Gespräche führen','Wähle die passende Reaktion. Sprich danach frei.']
 }
-const helpQuick={de:'Wähle einen Bereich. „Jetzt prüfen“ zeigt dir die Lösungen und Erklärungen. Mit „Weiter“ startest du eine weitere Übung derselben Art.',en:'Choose a skill. Select “Jetzt prüfen” for answers and explanations, then “Weiter” for another exercise of the same kind.',fr:'Choisis une compétence. « Jetzt prüfen » affiche les réponses et les explications. « Weiter » lance un autre exercice du même type.',es:'Elige una categoría. Pulsa «Jetzt prüfen» para ver las soluciones y las explicaciones. «Weiter» abre otro ejercicio del mismo tipo.',tr:'Bir alan seç. Yanıtları ve açıklamaları görmek için “Jetzt prüfen”, aynı türden yeni bir alıştırma için “Weiter” düğmesine bas.',ar:'اختر مهارة. اضغط على «Jetzt prüfen» لعرض الإجابات والشرح، ثم على «Weiter» لبدء تمرين آخر من النوع نفسه.',uk:'Вибери навичку. «Jetzt prüfen» покаже правильні відповіді й пояснення. «Weiter» відкриє наступну вправу цього типу.',pl:'Wybierz kategorię. Kliknij „Jetzt prüfen”, aby zobaczyć odpowiedzi i wyjaśnienia, a potem „Weiter”, aby przejść do kolejnego ćwiczenia tego typu.'}
+const helpQuick={de:'Wähle einen Bereich. „Jetzt prüfen“ zeigt dir die Lösungen und Erklärungen. Mit „Nächste offene Übung“ überspringst du erledigte Aufgaben. In der Übungsliste kannst du offene, erledigte und übersprungene Aufgaben filtern.',en:'Choose a skill. Select “Jetzt prüfen” for answers and explanations, then “Weiter” for another exercise of the same kind.',fr:'Choisis une compétence. « Jetzt prüfen » affiche les réponses et les explications. « Weiter » lance un autre exercice du même type.',es:'Elige una categoría. Pulsa «Jetzt prüfen» para ver las soluciones y las explicaciones. «Weiter» abre otro ejercicio del mismo tipo.',tr:'Bir alan seç. Yanıtları ve açıklamaları görmek için “Jetzt prüfen”, aynı türden yeni bir alıştırma için “Weiter” düğmesine bas.',ar:'اختر مهارة. اضغط على «Jetzt prüfen» لعرض الإجابات والشرح، ثم على «Weiter» لبدء تمرين آخر من النوع نفسه.',uk:'Вибери навичку. «Jetzt prüfen» покаже правильні відповіді й пояснення. «Weiter» відкриє наступну вправу цього типу.',pl:'Wybierz kategorię. Kliknij „Jetzt prüfen”, aby zobaczyć odpowiedzi i wyjaśnienia, a potem „Weiter”, aby przejść do kolejnego ćwiczenia tego typu.'}
 for(const [lang,line] of Object.entries(helpQuick))guides[lang][3]=line
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+
+function cleanQuickProgress(drill,raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null
+ const clean=a=>drill.qs.map((q,i)=>Number.isInteger(a?.[i])&&q[1][a[i]]!==undefined?a[i]:null)
+ const full=a=>a.every(Number.isInteger)
+ const stamp=x=>Number.isSafeInteger(x)&&x>0?Math.min(x,Date.now()+300000):1
+ const when=stamp(raw.when),ans=clean(raw.ans),done=raw.done===true&&full(ans)
+ let lastDone=Array.isArray(raw.lastDone)?clean(raw.lastDone):null
+ if(!lastDone||!full(lastDone))lastDone=null
+ let gradedWhen=lastDone?Math.min(when,stamp(raw.gradedWhen)):0
+ if(done){lastDone=ans.slice();gradedWhen=when}
+ const manual=!lastDone&&raw.manual===true
+ return {ans,done,when,lastDone,gradedWhen,manual,skipped:!lastDone&&!manual&&raw.skipped===true}
+}
+function mergeQuickProgress(a,b){
+ if(!a)return b
+ if(!b)return a
+ const latest=b.when>a.when?b:a,graded=b.gradedWhen>a.gradedWhen?b:a
+ return {...latest,lastDone:graded.lastDone,gradedWhen:graded.gradedWhen,manual:graded.lastDone?false:latest.manual,skipped:graded.lastDone?false:latest.skipped}
+}
+
 const key='dp:'+profile.id+':kurz-v1'
-let data={}
-try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const allDrills=new Map(drills.map(d=>[d.id,d]))
+let data=Object.create(null)
+let syncBusy=false,syncPending=false,syncTimer
+function mergeAll(incoming){
+ if(!incoming||typeof incoming!=='object')return false
+ let changed=false
+ for(const [id,raw] of Object.entries(incoming)){
+  const drill=allDrills.get(id);if(!drill)continue
+  const rec=cleanQuickProgress(drill,raw);if(!rec)continue
+  const merged=mergeQuickProgress(data[id],rec)
+  if(JSON.stringify(data[id])!==JSON.stringify(merged)){data[id]=merged;changed=true}
+ }
+ return changed
+}
+mergeAll(serverProgress)
+try{mergeAll(JSON.parse(localStorage.getItem(key))||{})}catch{}
+function localSave(){
+ try{const old=localStorage.getItem(key),parsed=JSON.parse(old||'{}')||{};mergeAll(parsed);const extras=Object.fromEntries(Object.entries(parsed).filter(([id])=>!allDrills.has(id)));const packed=JSON.stringify({...extras,...data});if(old!==packed)localStorage.setItem(key,packed);return true}catch{return false}
+}
+function syncStatus(msg){const el=$('quickSync');if(el)el.textContent=msg}
+function queueSync(){
+ syncPending=true
+ const stored=localSave()
+ syncStatus(stored?'Fortschritt lokal gespeichert · Konto wird synchronisiert …':'Fortschritt wird im Konto gespeichert …')
+ clearTimeout(syncTimer);syncTimer=setTimeout(flushProgress,450)
+}
+async function flushProgress(){
+ clearTimeout(syncTimer)
+ if(syncBusy||!syncPending)return
+ syncBusy=true;syncPending=false;let failed=false
+ try{
+  const r=await fetch('/api/kurz-progress',{method:'POST',headers:{'Content-Type':'application/json','X-DeutschPilot':'1'},body:JSON.stringify({profileId:profile.id,progress:data}),keepalive:true})
+  if(!r.ok)throw Error(String(r.status))
+  const reply=await r.json();if(reply.profileId!==profile.id)throw Error('account changed');const changed=mergeAll(reply.progress);localSave()
+  if(changed&&!current)show()
+  syncStatus(syncPending?'Fortschritt wird synchronisiert …':'✓ Fortschritt im Konto gespeichert')
+ }catch{
+  failed=true;syncPending=true
+  syncStatus(localSave()?'Offline oder Konto nicht erreichbar · lokal gespeichert, Synchronisierung ausstehend':'Speichern noch nicht bestätigt · lass die Seite geöffnet.')
+ }finally{
+  syncBusy=false
+  if(syncPending&&document.visibilityState==='visible'){clearTimeout(syncTimer);syncTimer=setTimeout(flushProgress,failed?15000:450)}
+ }
+}
+async function refreshProgress(){
+ try{
+  const r=await fetch('/api/kurz-progress',{cache:'no-store'});if(!r.ok)return
+  const reply=await r.json();if(reply.profileId!==profile.id)return;const changed=mergeAll(reply.progress);localSave();if(changed&&!current)show()
+ }catch{}
+ if(syncPending)flushProgress()
+}
+function saveRecord(id,record){
+ const old=data[id],when=Math.max(Date.now(),(old?.when||0)+1)
+ const next={...record,when}
+ if(next.done){next.lastDone=next.ans.slice();next.gradedWhen=when}
+ data[id]=cleanQuickProgress(allDrills.get(id),next)
+ queueSync()
+}
+
 const levels=['A1','A2','B1','B2'],params=new URLSearchParams(location.search)
 let level=levels.includes(params.get('niveau'))?params.get('niveau'):'B2'
 let current,ans=[],done=false
 const sets=(cat)=>drills.filter(d=>d.level===level&&(!cat||d.cat===cat))
-const listURL=cat=>'/kurz?niveau='+level+(cat?'#liste-'+cat:'')
+const listURL=(cat,filter='offen')=>'/kurz?niveau='+level+(cat?'#liste-'+cat+(filter==='offen'?'':'-'+filter):'')
 const lessonURL=d=>listURL()+'#'+d.id
 const isGap=d=>['gram','wort'].includes(d.cat)
-const isDone=d=>data[d.id]?.done===true
-const isOk=(d,i)=>data[d.id]?.ans?.[i]===d.qs[i][2]
+const wasGraded=d=>Array.isArray(data[d.id]?.lastDone)
+const isDone=d=>wasGraded(d)||data[d.id]?.manual===true
+const isSkipped=d=>!isDone(d)&&data[d.id]?.skipped===true
+const isOpen=d=>!isDone(d)&&!isSkipped(d)
+const isOk=(d,i)=>data[d.id]?.lastDone?.[i]===d.qs[i][2]
 const score=d=>d.qs.reduce((n,_,i)=>n+Number(isOk(d,i)),0)
-const inProgress=d=>!isDone(d)&&data[d.id]?.ans?.some(x=>Number.isInteger(x))
+const inProgress=d=>isOpen(d)&&!!data[d.id]?.ans?.some(x=>Number.isInteger(x))
 const byId=id=>drills.find(d=>d.id===id&&d.level===level)
 const skillName=d=>d.level==='B2'?skillInfo[d.cat][0]:d.cat==='gram'?'Grammatik':'Lesen'
 const titleFor=d=>d.level!=='B2'&&d.cat==='lesen'?'Kurze Texte verstehen':skillInfo[d.cat][1]
 function next(cat,from){
  const list=sets(cat),at=list.indexOf(from)
  const seq=[...list.slice(at+1),...list.slice(0,at+1)].filter(x=>x!==from)
- return seq.find(inProgress)||seq.find(x=>!isDone(x))
+ return seq.find(inProgress)||seq.find(isOpen)
 }
 function commit(){
- data[current.id]={ans:ans.slice(),done,when:Date.now()}
- try{localStorage.setItem(key,JSON.stringify(data))}catch{$('status').textContent='Speichern nicht möglich. Lass diesen Tab geöffnet.'}
+ const old=data[current.id]||{}
+ saveRecord(current.id,{...old,ans:ans.slice(),done,skipped:false,manual:done?false:old.manual===true})
+}
+function setLessonStatus(id,kind,advance=false){
+ const d=byId(id);if(!d)return
+ const old=data[id]||{ans:d.qs.map(()=>null),done:false}
+ if(kind==='manual'&&!wasGraded(d))saveRecord(id,{...old,manual:true,skipped:false})
+ else if(kind==='skip'&&!isDone(d))saveRecord(id,{...old,manual:false,skipped:true})
+ else if(kind==='open'&&!wasGraded(d))saveRecord(id,{...old,manual:false,skipped:false})
+ else return
+ if(advance&&kind!=='open'){const n=next(d.cat,d);move(n?n.id:'liste-'+d.cat)}
+ else show()
+}
+function statusLabel(d){
+ if(wasGraded(d))return score(d)+' / '+d.qs.length+' richtig · Erledigt'+(data[d.id].done?'':' · Wiederholung')
+ if(data[d.id]?.manual)return 'Erledigt · manuell'
+ if(isSkipped(d))return 'Übersprungen'
+ if(inProgress(d))return 'Fortsetzen · '+data[d.id].ans.filter(Number.isInteger).length+'/'+d.qs.length
+ return 'Offen'
+}
+function manageButtons(d,advance=false){
+ const base='data-id="'+esc(d.id)+'" '
+ const btn=(kind,label)=>'<button type="button" class="k-secondary" '+base+'onclick="setLessonStatus(this.dataset.id,\''+kind+'\','+advance+')">'+label+'</button>'
+ if(wasGraded(d))return ''
+ if(isDone(d)||isSkipped(d))return btn('open','Wieder öffnen')
+ return btn('skip','Überspringen')+btn('manual','Als erledigt markieren')
 }
 function move(id){
  if(location.hash==='#'+id)show()
  else location.hash=id
 }
 function landingQuick(){
- const set=sets(),completed=set.filter(isDone).length,opened=set.filter(inProgress).sort((a,b)=>data[b.id].when-data[a.id].when)[0],mistakes=set.filter(x=>isDone(x)&&score(x)<x.qs.length)
+ const set=sets(),completed=set.filter(isDone).length,opened=set.filter(inProgress).sort((a,b)=>data[b.id].when-data[a.id].when)[0],mistakes=set.filter(x=>wasGraded(x)&&score(x)<x.qs.length)
  const info=guidance!=='de'?'<div class="k-help" lang="'+esc(guidance)+'" dir="auto">'+esc(helpQuick[guidance])+'</div>':''
  A.innerHTML='<section class="k-lead"><div><span class="eyebrow">DeutschPilot · '+level+'</span><h1>Kurztraining</h1><p>Eine Übung, direktes Feedback. Neue Texte außerhalb der Modelltests.</p></div><div class="k-stats"><b>'+completed+' / '+set.length+'</b> Übungen geschafft</div></section><div class="k-actions"><div class="k-nav" aria-label="Sprachniveau">'+levels.map(l=>'<a '+(level===l?'aria-current="page"':'')+' href="/kurz?niveau='+l+'">'+l+'</a>').join('')+'</div>'+(mistakes.length?'<a href="#fehler">Zum Wiederholen ('+mistakes.length+') →</a>':'')+'</div>'+info+(level==='B2'?'<a class="k-jump" href="/nachrichten">Nachrichten hören →<small>Aktuelle Hörtexte, direkte Auswertung und Wortschatz</small></a>':'')+(opened?'<a class="k-jump" href="'+lessonURL(opened)+'">Fortsetzen · '+esc(opened.title)+' →<small>'+skillName(opened)+' · '+data[opened.id].ans.filter(Number.isInteger).length+' von '+opened.qs.length+' beantwortet</small></a>':'')+'<div class="k-grid">'+Object.keys(skillInfo).map(cat=>{
  const list=sets(cat);if(!list.length)return ''
- const first=list[0],n=list.filter(isDone).length,d=next(cat),url=d?lessonURL(d):listURL(cat)
- return '<section class="k-tile"><div class="row"><span class="k-tag">'+skillName(first)+'</span><small>'+n+' / '+list.length+' · ca. '+first.minutes+' Min.</small></div><div><h2>'+titleFor(first)+'</h2><p>'+skillInfo[cat][2]+'</p></div><div class="k-meter"><i style="width:'+n/list.length*100+'%"></i></div><div class="k-foot"><a class="button primary" href="'+url+'">'+(d?inProgress(d)?'Fortsetzen':'Starten':'Wiederholen')+' →</a><a href="'+listURL(cat)+'">Alle '+list.length+' Übungen</a></div></section>'
- }).join('')+'</div><p class="k-info">Dein Fortschritt bleibt für dein Konto in diesem Browser gespeichert. Er hat keinen Einfluss auf deine Modelltests. Die Zeitangaben sind Richtwerte.</p>'
+ const first=list[0],n=list.filter(isDone).length,d=next(cat),open=list.filter(isOpen).length,skipped=list.filter(isSkipped).length,url=d?lessonURL(d):listURL(cat,'alle')
+ return '<section class="k-tile"><div class="row"><span class="k-tag">'+skillName(first)+'</span><small>'+n+' / '+list.length+' erledigt</small></div><div><h2>'+titleFor(first)+'</h2><p>'+skillInfo[cat][2]+'</p></div><div class="k-meter"><i style="width:'+n/list.length*100+'%"></i></div><div class="k-status-note">'+open+' offen'+(skipped?' · '+skipped+' übersprungen':'')+'</div><div class="k-foot"><a class="button primary" href="'+url+'">'+(d?inProgress(d)?'Fortsetzen':'Offene starten':'Übersicht')+' →</a><a href="'+listURL(cat)+'">Übungen &amp; Fortschritt</a></div></section>'
+ }).join('')+'</div><p class="k-info">Dein Fortschritt wird automatisch mit deinem Konto synchronisiert. Erledigte und übersprungene Aufgaben werden beim Start ausgelassen. Du kannst sie jederzeit wieder öffnen.</p>'
 }
 function backToList(cat){
- return '<div class="k-back"><a href="'+listURL()+'">← '+level+' · Kurztraining</a>'+(cat?'<a href="'+listURL(cat)+'">Alle Übungen im Bereich</a>':'')+(level==='B2'?'<a href="/nachrichten">Nachrichten hören →</a>':'')+'</div>'
+ return '<div class="k-back"><a href="'+listURL()+'">← '+level+' · Kurztraining</a>'+(cat?'<a href="'+listURL(cat)+'">Übungsliste</a>':'')+(level==='B2'?'<a href="/nachrichten">Nachrichten hören →</a>':'')+'</div>'
 }
-function listOf(cat){
- const rows=cat?sets(cat):sets().filter(d=>isDone(d)&&score(d)<d.qs.length)
- A.innerHTML='<div class="k-wrap">'+backToList()+'<article><span class="eyebrow">'+level+(cat?' · '+skillName(rows[0]):'')+'</span><h1>'+(cat?titleFor(rows[0]):'Zum Wiederholen')+'</h1><p>'+(cat?skillInfo[cat][2]:'Hier findest du Übungen mit Fehlern. Öffne eine Auswertung, um gezielt zu wiederholen.')+'</p>'+rows.map((d,i)=>'<a class="k-lesson" href="'+lessonURL(d)+'"><span>'+String(i+1).padStart(2,'0')+' · '+esc(d.title)+'<small>'+(cat?'':skillName(d)+' · ')+d.qs.length+' Aufgaben · '+d.minutes+' Min.</small></span><em>'+(isDone(d)?score(d)+' / '+d.qs.length+' richtig':inProgress(d)?'Fortsetzen':'Starten')+' →</em></a>').join('')+(!rows.length?'<p>Du hast keine offenen Fehler.</p>':'')+'</article></div>'
+function listOf(cat,filter='offen'){
+ const all=cat?sets(cat):sets().filter(d=>wasGraded(d)&&score(d)<d.qs.length)
+ const choices=[['offen','Offen',isOpen],['erledigt','Erledigt',isDone],['skip','Übersprungen',isSkipped],['alle','Alle',()=>true]]
+ const choice=choices.find(x=>x[0]===filter)||choices[0]
+ const rows=cat?all.filter(choice[2]).sort((a,b)=>Number(inProgress(b))-Number(inProgress(a))):all
+ const tabs=cat?'<nav class="k-filter" aria-label="Übungen filtern">'+choices.map(([id,label,fn])=>'<a href="'+listURL(cat,id)+'" '+(id===choice[0]?'aria-current="page"':'')+'>'+label+' ('+all.filter(fn).length+')</a>').join('')+'</nav>':''
+ const cards=rows.map(d=>'<div class="k-entry"><a class="k-lesson" href="'+lessonURL(d)+'"><span>'+String(all.indexOf(d)+1).padStart(2,'0')+' · '+esc(d.title)+'<small>'+(cat?'':skillName(d)+' · ')+d.qs.length+' Aufgaben · '+d.minutes+' Min.</small></span><em>'+esc(statusLabel(d))+' →</em></a><div class="k-entry-actions">'+manageButtons(d)+'</div></div>').join('')
+ const empty=cat?'<p class="k-empty">'+(choice[0]==='offen'?'Keine offenen Aufgaben. Du kannst erledigte oder übersprungene Übungen über die Filter oben wieder öffnen.':'In diesem Filter gibt es keine Übungen.')+'</p>':'<p class="k-empty">Du hast keine offenen Fehler.</p>'
+ A.innerHTML='<div class="k-wrap">'+backToList()+'<article><span class="eyebrow">'+level+(cat?' · '+skillName(all[0]):'')+'</span><h1>'+(cat?titleFor(all[0]):'Zum Wiederholen')+'</h1><p>'+(cat?'Wähle eine offene Übung. Erledigte und übersprungene Übungen bleiben gespeichert. Markiere ältere, bereits gelöste Aufgaben bei Bedarf als erledigt.':'Hier findest du Übungen mit Fehlern. Öffne eine Auswertung, um gezielt zu wiederholen.')+'</p>'+tabs+cards+(!rows.length?empty:'')+'</article></div>'
 }
 function gapMenu(i){
  const [q,opts,right]=current.qs[i]
@@ -552,7 +670,7 @@ function retry(wrongOnly){
 }
 function resultNav(d){
  const n=next(d.cat,d)
- return n?'<a class="button primary" href="'+lessonURL(n)+'">Weiter · '+esc(n.title)+' →</a>':'<a class="button primary" href="'+listURL(d.cat)+'">Bereich geschafft · Alle Übungen →</a>'
+ return n?'<a class="button primary" href="'+lessonURL(n)+'">Nächste offene Übung · '+esc(n.title)+' →</a>':'<a class="button primary" href="'+listURL(d.cat)+'">Keine offenen Aufgaben · Übersicht →</a>'
 }
 function story(d){
  const txt='<div class="k-story'+(isGap(d)?' k-gap':'')+'">'+esc(d.text).replace(/\[(\d+)\]/g,(_,n)=>gapMenu(+n-1))+'</div>'
@@ -568,12 +686,12 @@ function replay(){
 }
 function paint(){
  const d=current,same=sets(d.cat),n=same.indexOf(d)+1,num=score(d),miss=d.qs.length-num
- const top=backToList(d.cat)+'<article class="k-ex"><span class="eyebrow">'+skillName(d)+' · '+n+' / '+same.length+' · ca. '+d.minutes+' Min.</span><h1>'+esc(d.title)+'</h1>'
+ const top=backToList(d.cat)+'<article class="k-ex"><span class="eyebrow">'+skillName(d)+' · '+n+' / '+same.length+' · ca. '+d.minutes+' Min.</span><h1>'+esc(d.title)+'</h1>'+(isDone(d)&&!done?'<p class="k-status-note">Bereits erledigt · Wiederholung</p>':isSkipped(d)?'<p class="k-status-note">Übersprungen · du kannst jetzt wieder üben.</p>':'')
  const intro='<p>'+skillInfo[d.cat][2]+'</p>'+(d.task?'<small>Die Auswahl wird bewertet. Die freie Aufgabe ist zum Selbstüben.</small>':'')
  const solve='<div class="k-result" id="summary" tabindex="-1" role="status"><strong>'+num+' / '+d.qs.length+' richtig</strong><div class="k-actions">'+(miss?'<button onclick="retry(true)">Fehler wiederholen ('+miss+')</button>':'<span>Alles richtig!</span>')+resultNav(d)+'</div></div>'
  const answers=(isGap(d)&&!done?'':d.qs.map((q,i)=>question(i)).join(''))
- const end=done?(d.task?'<div class="notice"><b>Jetzt selbst üben</b><p>'+esc(d.task)+'</p></div>':'')+'<div class="k-actions"><button onclick="retry(false)">Noch einmal</button>'+resultNav(d)+'</div>':'<p id="missing" role="alert" class="status"></p><div class="k-actions"><small id="answered" aria-live="polite"></small><button class="primary" onclick="grade()">Jetzt prüfen ✓</button></div>'
- A.innerHTML='<div class="k-wrap">'+top+(done?solve:intro)+story(d)+answers+end+'</article><p class="k-info">Automatisch in diesem Browser gespeichert · Kein Zeitlimit</p></div>'
+ const end=done?(d.task?'<div class="notice"><b>Jetzt selbst üben</b><p>'+esc(d.task)+'</p></div>':'')+'<div class="k-actions"><button onclick="retry(false)">Noch einmal</button>'+resultNav(d)+'</div>':'<p id="missing" role="alert" class="status"></p><div class="k-actions"><small id="answered" aria-live="polite"></small><button class="primary" onclick="grade()">Jetzt prüfen ✓</button></div><div class="k-actions">'+manageButtons(d,true)+resultNav(d)+'</div>'
+ A.innerHTML='<div class="k-wrap">'+top+(done?solve:intro)+story(d)+answers+end+'</article><p class="k-info">Automatische Fortschrittsspeicherung · Kein Zeitlimit</p></div>'
  updateAnswered()
 }
 function show(){
@@ -587,7 +705,7 @@ function show(){
   paint();return
  }
  if(route==='fehler')return listOf('')
- if(route.startsWith('liste-')&&sets(route.slice(6)).length)return listOf(route.slice(6))
+ if(route.startsWith('liste-')){const [cat,filter]=route.slice(6).split('-');if(sets(cat).length)return listOf(cat,filter||'offen')}
  landingQuick()
 }
 $('actions').innerHTML='<a href="/">Modelltests</a><a href="/#konto" class="button">Mein Konto</a>'
@@ -597,8 +715,17 @@ if(!location.hash&&priority&&sets(priority).length){
  history.replaceState(null,'',first?lessonURL(first):listURL(priority))
 }
 window.onhashchange=show
-window.addEventListener('storage',e=>{if(e.key===key)location.reload()})
+window.addEventListener('storage',e=>{if(e.key===key){try{if(mergeAll(JSON.parse(e.newValue)||{})&&!current)show()}catch{}}})
+window.addEventListener('online',()=>{if(syncPending)flushProgress()})
+window.addEventListener('pagehide',()=>{
+ if(syncPending){
+  try{fetch('/api/kurz-progress',{method:'POST',headers:{'Content-Type':'application/json','X-DeutschPilot':'1'},body:JSON.stringify({profileId:profile.id,progress:data}),keepalive:true}).catch(()=>{})}catch{}
+ }
+})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshProgress()})
 show()
+if(Object.keys(data).length)queueSync()
+else syncStatus('Dein Fortschritt wird automatisch im Konto gespeichert.')
 function protectPage(profile){
  async function validate(){
   try{

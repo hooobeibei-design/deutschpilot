@@ -56,6 +56,27 @@ function quickLogin(url){
  const part=['gram','wort','lesen','titel','anzeigen','hoeren','schreiben','sprechen'].includes(t)?'-'+t:''
  return new Response(null,{status:303,headers:{...headers,location:'/#kurz-'+level+part}})
 }
+
+function cleanQuickProgress(drill,raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null
+ const clean=a=>drill.qs.map((q,i)=>Number.isInteger(a?.[i])&&q[1][a[i]]!==undefined?a[i]:null)
+ const full=a=>a.every(Number.isInteger)
+ const stamp=x=>Number.isSafeInteger(x)&&x>0?Math.min(x,Date.now()+300000):1
+ const when=stamp(raw.when),ans=clean(raw.ans),done=raw.done===true&&full(ans)
+ let lastDone=Array.isArray(raw.lastDone)?clean(raw.lastDone):null
+ if(!lastDone||!full(lastDone))lastDone=null
+ let gradedWhen=lastDone?Math.min(when,stamp(raw.gradedWhen)):0
+ if(done){lastDone=ans.slice();gradedWhen=when}
+ const manual=!lastDone&&raw.manual===true
+ return {ans,done,when,lastDone,gradedWhen,manual,skipped:!lastDone&&!manual&&raw.skipped===true}
+}
+function mergeQuickProgress(a,b){
+ if(!a)return b
+ if(!b)return a
+ const latest=b.when>a.when?b:a,graded=b.gradedWhen>a.gradedWhen?b:a
+ return {...latest,lastDone:graded.lastDone,gradedWhen:graded.gradedWhen,manual:graded.lastDone?false:latest.manual,skipped:graded.lastDone?false:latest.skipped}
+}
+
 export class Members {
  constructor(state,env){
   this.state=state;this.env=env;this.sql=state.storage.sql
@@ -66,6 +87,7 @@ export class Members {
   this.sql.exec("CREATE TABLE IF NOT EXISTS attempts(k TEXT PRIMARY KEY, value INTEGER NOT NULL, until INTEGER NOT NULL)")
   this.sql.exec("CREATE INDEX IF NOT EXISTS expires_idx ON attempts(until)")
   this.sql.exec("CREATE TABLE IF NOT EXISTS papers(k TEXT PRIMARY KEY, payload TEXT NOT NULL)")
+  this.sql.exec("CREATE TABLE IF NOT EXISTS kurz_progress(uid TEXT NOT NULL, lesson TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(uid,lesson))")
   if(!this.row('SELECT uid FROM person WHERE name=?',owner))this.sql.exec("INSERT INTO person(name,uid,role,created,seen) VALUES(?,?,'owner',?,0)",owner,token(),Date.now())
  }
  row(q,...a){return this.sql.exec(q,...a).toArray()[0]}
@@ -116,6 +138,7 @@ export class Members {
    if(path==='/api/delete'){
     if(old.role==='owner'||d.confirm!==old.name)return fail()
     this.sql.exec('DELETE FROM session WHERE uid=?',old.uid)
+    this.sql.exec('DELETE FROM kurz_progress WHERE uid=?',old.uid)
     this.sql.exec('DELETE FROM person WHERE uid=?',old.uid)
     return json({ok:true},200,'')
    }
@@ -157,6 +180,35 @@ export class Members {
   const list=this.sql.exec("SELECT uid AS id,name,role,created FROM person WHERE role!='owner' AND instr(name,?)>0 ORDER BY created DESC LIMIT 21 OFFSET ?",q,page*20).toArray()
   return json({counts,more:list.length>20,users:list.slice(0,20)})
  }
+ readQuickProgress(uid){
+  const progress=Object.create(null)
+  for(const row of this.sql.exec('SELECT lesson,payload FROM kurz_progress WHERE uid=?',uid).toArray()){
+   try{progress[row.lesson]=JSON.parse(row.payload)}catch{}
+  }
+  return progress
+ }
+ writeQuickProgress(u,body){
+  if(body.profileId!==u.uid)return noAccess()
+  if(!body.progress||typeof body.progress!=='object'||Array.isArray(body.progress))return fail()
+  const file=this.row("SELECT payload FROM papers WHERE k='kurz-v1'")
+  if(!file)return fail('Das Kurztraining wird gerade vorbereitet.',503)
+  const drills=JSON.parse(file.payload),entries=Object.entries(body.progress),byId=new Map(drills.map(d=>[d.id,d]))
+  if(entries.length>Math.max(300,drills.length))return fail()
+  const saved=this.readQuickProgress(u.uid)
+  for(const [id,raw] of entries){
+   const drill=byId.get(id)
+   if(!drill)continue
+   const incoming=cleanQuickProgress(drill,raw)
+   if(!incoming)continue
+   const existing=cleanQuickProgress(drill,saved[id]),merged=mergeQuickProgress(existing,incoming)
+   const payload=JSON.stringify(merged)
+   if(payload!==JSON.stringify(saved[id])){
+    this.sql.exec('INSERT OR REPLACE INTO kurz_progress(uid,lesson,payload) VALUES(?,?,?)',u.uid,id,payload)
+    saved[id]=merged
+   }
+  }
+  return json({profileId:u.uid,progress:saved})
+ }
  async fetch(req){
   try{
    const url=new URL(req.url),path=url.pathname
@@ -166,10 +218,15 @@ export class Members {
    if(post&&(req.headers.get('Origin')!==HOST||req.headers.get('X-DeutschPilot')!=='1'||req.headers.get('content-type')?.split(';')[0]!=='application/json'))return noAccess()
    if(post){
     const len=Number(req.headers.get('content-length'))
-    if(!Number.isInteger(len)||len<1||len>(path==='/api/coach'?16000:3200))return fail()
+    if(!Number.isInteger(len)||len<1||len>(path==='/api/kurz-progress'?64000:path==='/api/coach'?16000:3200))return fail()
     let d
     try{d=await req.json()}catch{return fail()}
     if(!d||typeof d!=='object'||Array.isArray(d))return fail()
+    if(path==='/api/kurz-progress'){
+     const u=this.who(req)
+     if(!u)return needLogin()
+     return this.state.storage.transactionSync(()=>this.writeQuickProgress(u,d))
+    }
     if(path==='/api/coach'){
      const u=this.who(req)
      if(!u)return needLogin()
@@ -183,6 +240,7 @@ export class Members {
    if(path==='/api/me')return json({user:info(u)})
    if(path==='/api/members')return this.stats(url,u)
    if(path==='/api/media')return u?json({ok:true}):needLogin()
+   if(path==='/api/kurz-progress')return u?json({profileId:u.uid,progress:this.readQuickProgress(u.uid)}):needLogin()
    const clip=path.match(quickAudio)
    if(clip){
     if(!u)return needLogin()
@@ -193,7 +251,7 @@ export class Members {
     if(!u)return quickLogin(url)
     const file=this.row("SELECT payload FROM papers WHERE k='kurz-v1'")
     if(!file)return fail('Das Kurztraining wird gerade vorbereitet.',503)
-    return html(kurz.replace('/*PROFILE*/null',()=>safeData(info(u))).replace('/*PACK*/null',()=>file.payload))
+    return html(kurz.replace('/*PROFILE*/null',()=>safeData(info(u))).replace('/*PROGRESS*/null',()=>safeData(this.readQuickProgress(u.uid))).replace('/*PACK*/null',()=>file.payload))
    }
    if(!u)return loginPage()
    const sub=path.match(/^\/test\/(A1|A2|B1)\/([1-5])$/)
