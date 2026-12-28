@@ -107,7 +107,9 @@ export class Members {
    if(this.limit('create:'+ip,8,3600000))return busy()
    if(u||name===owner||['admin','administrator','support','deutschpilot1','owner'].includes(name))return fail('Name nicht verfügbar. Wähle bitte einen anderen.',409)
   }else if(path==='/api/owner'){
-   if(name!==owner||!u||u.pw||!equal(hash(String(d.code||'').trim()),claimHash))return bad()
+   if(name!==owner||u?.role!=='owner')return fail('Bitte nutze das reservierte Inhaberkonto.')
+   if(u.pw)return fail('Das Konto ist bereits aktiviert. Melde dich mit deinem Passwort an oder nutze den Wiederherstellungscode.',409)
+   if(!equal(hash(String(d.code||'').trim()),claimHash))return fail('Der Aktivierungscode stimmt nicht mit der Originaldatei überein. Wähle DeutschPilot-Owner.txt aus.',401)
   }else if(path==='/api/recover'){
    if(!u?.recovery||!equal(hash(String(d.code||'').trim()),u.recovery))return bad()
   }
@@ -152,6 +154,7 @@ export class Members {
     return this.state.storage.transactionSync(()=>this.account(req,path,d,ip))
    }
    const u=this.who(req)
+   if(path==='/api/owner-setup')return json({available:!!this.row("SELECT 1 AS pending FROM person WHERE name=? AND role='owner' AND pw IS NULL",owner)})
    if(path==='/api/me')return json({user:info(u)})
    if(path==='/api/members')return this.stats(url,u)
    if(path==='/api/media')return u?json({ok:true}):needLogin()

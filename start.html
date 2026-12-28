@@ -430,9 +430,54 @@ function samplePage(){
 }
 function jump(i){pos=Math.min(15,Math.max(i,0));samplePage();scrollTo(0,0)}
 function pickSample(i){const a=JSON.parse(sessionStorage.getItem('dp:probe')||'{}');a[pos]=i;sessionStorage.setItem('dp:probe',JSON.stringify(a))}
-const newPassword='<label for="password">Neues Passwort</label><input id="password" name="password" type="password" required autocomplete="new-password" minlength="12" maxlength="128"><small>12 bis 128 Zeichen. Bitte wähle ein eigenes Passwort.</small><label for="repeat">Passwort wiederholen</label><input id="repeat" name="repeat" type="password" required autocomplete="new-password" minlength="12" maxlength="128">'
+function extractOwnerCode(s){
+ const txt=String(s).replace(/[\u200B-\u200D\uFEFF\u00AD\u2060]/g,'').replace(/[\u2010-\u2015\u2212]/g,'-')
+ const lines=txt.split(/\r?\n/).map(x=>x.replace(/\s/g,'')).filter(x=>/^[A-Za-z0-9_-]{43}$/.test(x))
+ if(lines.length===1)return lines[0]
+ const code=txt.replace(/\s/g,'')
+ return /^[A-Za-z0-9_-]{43}$/.test(code)?code:''
+}
+const ownerCode='<div class="notice"><label for="keyfile" style="margin-top:0">Aktivierungsdatei auswählen</label><input id="keyfile" type="file" accept=".txt,text/plain" style="max-width:100%;padding:6px 0;font-size:15px"><small>Wähle „DeutschPilot-Owner.txt“. Dein Gerät liest die Datei. Nur der Code wird beim Aktivieren übertragen.</small></div><label for="code">Oder Aktivierungscode einfügen</label><input type="password" id="code" name="code" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="codeHint"><small id="codeHint" role="status">43 Zeichen aus der Datei. Kein Passwort oder Wiederherstellungscode.</small>'
+function prepareOwner(){
+ const field=$('code'),hint=$('codeHint'),file=$('keyfile')
+ const show=s=>{hint.textContent=s;hint.style.color=s.startsWith('43 von')?'#126347':'#9a3e18'}
+ field.oninput=()=>{
+  const token=extractOwnerCode(field.value)
+  if(token)field.value=token
+  show(token?'43 von 43 Zeichen erkannt.':'Bitte den vollständigen Code einfügen. '+field.value.trim().length+' von 43 Zeichen.')
+ }
+ field.onpaste=e=>{
+  const v=e.clipboardData?.getData('text')
+  if(!v)return
+  const token=extractOwnerCode(v)
+  if(token||v.length>65){e.preventDefault();field.value=token;field.oninput()}
+ }
+ file.onchange=async()=>{
+  const f=file.files?.[0];if(!f)return
+  field.value=''
+  try{
+   if(f.size>16384)throw Error()
+   const token=extractOwnerCode(await f.text())
+   if(!token)throw Error()
+   field.value=token;field.oninput()
+  }catch{show('Kein Aktivierungscode gefunden. Bitte wähle die ursprüngliche TXT-Datei aus.')}
+  file.value=''
+ }
+}
+async function ownerPage(){
+ if(person?.role==='owner')return account()
+ A.innerHTML='<div class="narrow"><p>Kontostatus wird geprüft …</p></div>'
+ let status
+ try{status=await api('owner-setup')}catch{}
+ if(location.hash!=='#owner')return
+ if(status?.available===false){
+  A.innerHTML='<div class="narrow">'+back()+'<article><span class="eyebrow">DeutschPilot · Pro</span><h1>Bereits aktiviert</h1><p>Das Inhaberkonto <b>deutschpilot</b> ist eingerichtet. Der einmalige Aktivierungscode wurde bereits verwendet.</p><div class="actions"><a class="button primary" href="#owner-login">Als deutschpilot anmelden</a><a href="#owner-recover">Passwort mit Wiederherstellungscode zurücksetzen</a></div></article></div>';return
+ }
+ authForm('owner')
+}
+const newPassword='<label for="password">Neues Passwort</label><input id="password" name="password" type="password" required autocomplete="new-password" minlength="12" maxlength="128"><small>12–128 Zeichen. Keine Pflicht für Zahlen oder Sonderzeichen. Leerzeichen zählen mit.</small><label for="repeat">Passwort wiederholen</label><input id="repeat" name="repeat" type="password" required autocomplete="new-password" minlength="12" maxlength="128"><label class="actions"><input id="reveal" type="checkbox"> Passwörter anzeigen</label><small id="pwHint" role="status"></small>'
 const currentPassword='<label for="current">Aktuelles Passwort</label><input id="current" type="password" name="current" required autocomplete="current-password">'
-function authForm(action){
+function authForm(action,asOwner=action==='owner'){
  const [title,subtitle,button]=({
  login:['Anmelden','Willkommen zurück.','Anmelden'],
  register:['Kostenlos registrieren','Alle 35 Modelltests und das B2-Basistraining. Ohne Abo und ohne E-Mail.','Konto erstellen'],
@@ -442,10 +487,24 @@ function authForm(action){
  delete:['Konto löschen','Dein Konto und alle aktiven Sitzungen werden endgültig gelöscht. Deine lokalen Übungsdaten auf diesem Gerät werden ebenfalls entfernt.','Konto endgültig löschen']
  })[action]
  const normal=!['change','delete'].includes(action)
- A.innerHTML='<div class="narrow">'+back()+'<article><span class="eyebrow">DeutschPilot · Konto</span><h1>'+title+'</h1><p>'+subtitle+'</p><form id="auth" method="post">'+(normal?'<label for="name">Benutzername</label><input id="name" name="name" required minlength="3" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" '+(action==='owner'?'readonly value="deutschpilot"':'')+'>'+(action==='register'?'<small>3–32 Zeichen. Bitte wähle ein Pseudonym, keine E-Mail-Adresse.</small>':''):currentPassword)+(['owner','recover'].includes(action)?'<label for="code">'+(action==='owner'?'Aktivierungscode':'Wiederherstellungscode')+'</label><input type="password" id="code" name="code" required autocomplete="off" spellcheck="false">':'')+(action==='login'?'<label for="password">Passwort</label><input id="password" name="password" type="password" required autocomplete="current-password">':action==='delete'?'<label for="confirm">Gib zur Bestätigung deinen Benutzernamen ein</label><input id="confirm" name="confirm" required>':newPassword)+(action==='register'?'<p><small>Serverseitig speichern wir deinen Benutzernamen, einen Passwort-Prüfwert und Kontodaten. <a href="#daten" target="_blank" rel="noopener">Mehr zum Datenschutz</a></small></p>':'')+'<p class="status" id="formError" role="alert"></p><button type="submit" class="primary">'+button+'</button></form>'+(action==='login'?'<p><a href="#recover">Passwort vergessen?</a></p><a href="#register">Kostenlos registrieren</a>':normal?'<a href="#login">Zur Anmeldung</a>':'<a href="#konto">Abbrechen</a>')+'</article></div>'
+ A.innerHTML='<div class="narrow">'+back()+'<article><span class="eyebrow">DeutschPilot · Konto</span><h1>'+title+'</h1><p>'+subtitle+'</p>'+(asOwner&&person?'<p class="notice">Du bist als '+esc(person.name)+' angemeldet. Dein bisheriges Konto bleibt erhalten. Bei Erfolg wechselst du zu deutschpilot.</p>':'')+'<form id="auth" method="post">'+(normal?'<label for="name">Benutzername</label><input id="name" name="name" required minlength="3" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" '+(asOwner?'readonly value="deutschpilot"':'')+'>'+(action==='register'?'<small>3–32 Zeichen. Bitte wähle ein Pseudonym, keine E-Mail-Adresse.</small>':''):currentPassword)+(action==='owner'?ownerCode:action==='recover'?'<label for="code">Wiederherstellungscode</label><input type="password" id="code" name="code" required autocomplete="off" spellcheck="false">':'')+(action==='login'?'<label for="password">Passwort</label><input id="password" name="password" type="password" required autocomplete="current-password">':action==='delete'?'<label for="confirm">Gib zur Bestätigung deinen Benutzernamen ein</label><input id="confirm" name="confirm" required>':newPassword)+(action==='register'?'<p><small>Serverseitig speichern wir deinen Benutzernamen, einen Passwort-Prüfwert und Kontodaten. <a href="#daten" target="_blank" rel="noopener">Mehr zum Datenschutz</a></small></p>':'')+'<p class="status" id="formError" role="alert"></p><button type="submit" class="primary">'+button+'</button></form>'+(asOwner?(action==='login'?'<p><a href="#owner-recover">Passwort vergessen?</a></p>':'<p><a href="#owner-login">Als deutschpilot anmelden</a></p>'):action==='login'?'<p><a href="#recover">Passwort vergessen?</a></p><a href="#register">Kostenlos registrieren</a>':normal?'<a href="#login">Zur Anmeldung</a>':'<a href="#konto">Abbrechen</a>')+'</article></div>'
+ if(action==='owner')prepareOwner()
+ if(!['login','delete'].includes(action)){
+  const first=$('password'),second=$('repeat')
+  $('reveal').onchange=e=>{first.type=second.type=e.target.checked?'text':'password'}
+  first.oninput=second.oninput=()=>{
+   $('pwHint').textContent=!first.value.trim()?'Gib ein Passwort ein, das nicht nur aus Leerzeichen besteht.':first.value.length<12?'Noch '+(12-first.value.length)+' Zeichen bis zur Mindestlänge.':!second.value?'Bitte wiederhole dein Passwort.':first.value===second.value?'Beide Passwörter stimmen überein.':'Die Passwörter stimmen noch nicht überein.'
+  }
+ }
  $('auth').onsubmit=async e=>{
   e.preventDefault();const f=e.currentTarget,msg=$('formError'),btn=f.querySelector('button')
   const d=Object.fromEntries(new FormData(f))
+  if(asOwner)d.name='deutschpilot'
+  if(action==='owner'){
+   d.code=extractOwnerCode(d.code)
+   if(!d.code){msg.textContent='Aktivierungscode unvollständig. Wähle die TXT-Datei oder füge alle 43 Zeichen ein.';$('code').focus();return}
+  }
+  if('repeat' in d&&(!d.password.trim()||d.password.length<12||d.password.length>128)){msg.textContent='Bitte verwende 12 bis 128 Zeichen und nicht nur Leerzeichen.';return}
   if('repeat' in d&&d.password!==d.repeat){msg.textContent='Die Passwörter stimmen nicht überein.';return}
   delete d.repeat
   if(action==='delete'&&!confirm('Konto für immer löschen?'))return
@@ -495,7 +554,9 @@ function render(){
  view='home';err('');header();scrollTo(0,0)
  if(k==='daten')return privacy()
  if(k==='probe')return samplePage()
- if(!person&&['login','register','recover','owner'].includes(k))return authForm(k)
+ if(k==='owner')return ownerPage()
+ if(k==='owner-login'||k==='owner-recover')return person?.role==='owner'?account():authForm(k.slice(6),true)
+ if(!person&&['login','register','recover'].includes(k))return authForm(k)
  if(['A1','A2','B1'].includes(k)){if(!person){sessionStorage.setItem('dp:target','#'+k);return authForm('register')}return listLevel(k)}
  if(person&&['change','delete'].includes(k))return authForm(k)
  if(k==='konto')return person?account():authForm('login')
