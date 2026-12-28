@@ -1,5 +1,5 @@
-const portal='',training='',levels=''
 import old from './worker.mjs'
+const portal='',training='',levels=''
 const claimHash='6e9cd796876312853c79777facd77e17339861940f747f2c49baa2a940865628'
 const HOST='https://deutschpilot.hooobeibei.workers.dev'
 const owner='deutschpilot', cookie='__Host-dp_session', life=2592000
@@ -140,6 +140,21 @@ export class Members {
     const db=this.state.storage.transactionSync(()=>this.row('SELECT COUNT(*) AS entries FROM person').entries)
     return json({ready:!!(who&&algo&&db),ownerReserved:who.role==='owner'&&!who.pw})
    }
+   if(path==='/api/load-bank'&&post){
+    if(this.row("SELECT k FROM papers WHERE k='B2'"))return fail('Bereits installiert.',409)
+    const length=Number(req.headers.get('content-length'))
+    if(length!==802856)return fail('Unerwartete Dateigröße.')
+    const raw=await req.text()
+    if(!equal(hash(raw),'454d872df542f20b12fb21691e9a65285613859e006a930e2e456a1acc7e4ccb'))return fail('Datei passt nicht zur Freigabe.')
+    const pack=JSON.parse(raw)
+    const algo=derive(token(),token()).length===64
+    if(!algo)return fail('Kontodienst nicht bereit.')
+    const saved=this.state.storage.transactionSync(()=>{
+      for(const [k,v] of Object.entries(pack))this.sql.exec('INSERT INTO papers(k,payload) VALUES(?,?)',k,safeData(v))
+      return this.row('SELECT COUNT(*) AS n FROM papers').n
+    })
+    return json({ok:true,saved,registered:this.row("SELECT count(*) AS n FROM person WHERE role!='owner'").n})
+   }
    return missing()
    if(post){
     const len=Number(req.headers.get('content-length'))
@@ -175,7 +190,13 @@ export default {async fetch(req,env){
   const url=new URL(req.url),path=url.pathname
   if(url.origin!==HOST)return missing()
   const obj=env.MEMBERS.get(env.MEMBERS.idFromName('school-v1'),{locationHint:'weur'})
-  if(path==='/api/readiness')return obj.fetch(req)
+  if(path==='/api/readiness'||path==='/api/load-bank')return obj.fetch(req)
+  if(path==='/datenimport')return html(`<!doctype html><html lang="de"><meta charset=utf-8><title>DeutschPilot · Datenimport</title><style>body{max-width:640px;margin:9vh auto;font:18px/1.5 system-ui;color:#12294b}button,input{font:inherit;padding:12px;margin:12px 0}button{background:#1642cd;color:white;border:0;border-radius:12px}</style><h1>DeutschPilot · Datenimport</h1><p>Eine freigegebene Prüfungsdatei wird in den geschützten Speicher übernommen. Kein Überschreiben vorhandener Tests.</p><input type=file accept=".json"><br><button disabled>Tests übernehmen</button><p role=status id=state>Kontodienst wird geprüft …</p><script>
+  const f=document.querySelector('input'),b=document.querySelector('button'),v=document.querySelector('#state')
+  fetch('/api/readiness').then(r=>r.json()).then(s=>v.textContent=s.ready?'Bereit · Inhaberkonto reserviert: '+(s.ownerReserved?'ja':'nein'):(s.error||'Nicht bereit')).catch(()=>v.textContent='Dienst nicht erreichbar')
+  f.onchange=()=>b.disabled=!f.files.length
+  b.onclick=async()=>{b.disabled=true;v.textContent='Import läuft …';try{const r=await fetch('/api/load-bank',{method:'POST',headers:{'X-DeutschPilot':'1','Content-Type':'application/json'},body:f.files[0]});const data=await r.json();v.textContent=data.ok?'Erfolgreich · '+data.saved+' Datenpakete gespeichert · '+data.registered+' Mitglieder ohne Inhaberkonto':data.error}catch{v.textContent='Import nicht bestätigt.'}}
+  </script></html>`)
   if(path.endsWith('.mp3'))return env.MEDIA.fetch(req)
   return old.fetch(req,env)
   if(['/', '/DeutschPilot.html','/index.html'].includes(path)&&req.method==='GET')return html(portal)
