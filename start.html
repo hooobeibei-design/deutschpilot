@@ -1,0 +1,509 @@
+<!doctype html><html lang="de"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="35 Modelltests für Deutsch A1, A2, B1 und B2. Die ersten 15 Aufgaben ohne Anmeldung ausprobieren."><meta name="theme-color" content="#2044ca"><title>DeutschPilot · Deutsch üben von A1 bis B2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#142e50;font:16px/1.55 system-ui}header{background:white;border-bottom:1px solid #dfe6ef}nav,main{max-width:1160px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:21px;letter-spacing:-.6px}button,input,textarea,select{font:inherit;border:1px solid #cedbeb;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,.selected{background:#e2efff;border-color:#457aec}.primary{background:#245bc5;color:white;border-color:transparent}.primary:hover{background:#173f90}article{border:1px solid #dae4f1;background:white;border-radius:18px;padding:24px;margin:12px 0}small{font-size:13px;font-weight:600;color:#526b86}h1{font-size:clamp(28px,4vw,47px);line-height:1.13;letter-spacing:-1px;margin:15px 0}h2,h3{line-height:1.3;margin:10px 0 16px}.grid,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}.pair{grid-template-columns:1.12fr 1fr}.source{position:relative;white-space:pre-line;line-height:1.74;max-height:65vh;overflow:auto}.pick{display:block;width:100%;margin:7px 0;text-align:left;font-weight:400}.ok{color:#08745a}.bad{color:#b43e27}.num{width:44px;padding:8px 0;margin:3px}.marked{box-shadow:inset 0 -4px #f4ac34}.active{outline:2px solid #245bc5}.bar{position:sticky;top:0;background:#f2f6fb;padding:8px 0;z-index:2}details{margin:10px 0}summary{cursor:pointer;font-weight:600}mark{background:#fff1b1}textarea{width:100%;min-height:300px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}footer{text-align:center;padding:30px;font-size:13px}progress{width:100%;accent-color:#2872d7;height:8px}#msg{color:#a03922}button:disabled{opacity:.55}dialog{border:none;border-radius:16px;max-width:min(440px,93vw);color:inherit}dialog::backdrop{background:#13274866}@media(max-width:740px){.pair{display:block}.source{max-height:34vh}article{padding:16px}button{padding:9px}main{padding:10px}.bar{font-size:14px}nav{padding:10px}.grid{gap:0}}
+select{width:100%;margin:8px 0;white-space:normal}.question{padding:14px 0;border-bottom:1px solid #e1e9f4}.flag{float:right;padding:0 10px;color:#946500;font-size:21px}.floating{position:fixed;z-index:20}.tabs{display:flex;gap:6px;overflow:auto;margin:8px 0 20px}.tabs button{flex:none;font-size:14px}.sheet .source{position:sticky;top:76px;max-height:calc(100vh - 106px)}.answers{margin-top:12px}.question label{display:inline-block;padding:10px 0}mark{padding:2px 4px}article{min-width:0}nav{justify-content:flex-start}nav strong{margin-right:auto}.sheet .pair{align-items:start}@media(max-width:740px){.sheet .source{max-height:32vh;top:62px;z-index:1;box-shadow:0 6px 12px #16365412}nav{font-size:14px}nav strong{width:100%}.tabs button{padding:8px}.question{scroll-margin-top:44vh}} .signal{border-radius:10px;background:#ffedb5;color:#664000;font-weight:700;padding:10px 12px;margin:6px 0}.signal.playing{background:#ddebff;color:#133f81}.signal.ended{background:#d5f7e9;color:#095744}.signal.paused,.signal.error{background:#ffe5db;color:#842400}#clock{font-variant-numeric:tabular-nums}.bar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar button{margin:0}.bar [hidden]{display:none}
+.testgrid{display:grid}.testtile{text-align:left;display:flex;flex-direction:column}.testtile span{font-size:13px;font-weight:400}
+:root{--accent:#2044ca;--ink:#12284a;--muted:#4b617c;--rule:#d8e2f0;--paper:#f5f8fc}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{min-height:44px}
+button,input,textarea,select{border-color:#cdd9e9}
+button{transition:background .14s,color .14s,border-color .14s;line-height:1.35}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #477cf2;outline-offset:3px}
+button:disabled{cursor:default}
+.primary{background:var(--accent)}
+nav,main{max-width:1192px;padding:18px 24px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;padding-block:13px}
+nav .logo,nav .help,nav .links{display:flex;align-items:center;gap:9px}
+nav .logo,nav .links button{border:none;background:none;white-space:nowrap}
+nav .logo{font-size:21px;font-weight:780;letter-spacing:-.7px;padding:0;justify-self:start}
+nav .links{gap:4px;justify-content:center}
+nav .links button{padding:9px 13px;color:var(--muted);font-size:15px}
+nav .links button[aria-current],nav .links button:hover{background:#edf2ff;color:#183fb8}
+nav .help{justify-self:end;padding:8px 11px;font-size:14px}
+#guideCode{color:var(--accent);font-size:12px}
+#guide{padding:22px;width:540px;max-width:94vw;max-height:88dvh}
+#guide::backdrop{background:#0b1c42a8}
+#guide .row{font-weight:700}#guide .row button{padding:2px 12px;font-size:22px;border:none}
+#guide select{background:#f5f8ff}#guideContent{text-align:start;overflow-wrap:anywhere}
+#guideContent[dir=rtl]{font-size:18px;line-height:1.8}
+#guide details{border-top:1px solid var(--rule);margin:0;padding:11px 0}
+#guide summary{color:#193fae}#guide details p{margin:8px 0 0}
+#guide form{margin-top:14px}
+.guideChoice{display:block;color:var(--accent);margin:10px 0 12px;padding:5px 0;border:none;text-align:left;background:none}
+.guideChoice:hover{text-decoration:underline}
+.launch{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:32px 38px;border-radius:22px;background:linear-gradient(112deg,#112957,#1e3eaf 64%,#2248d2);color:white;margin:8px 0 26px}
+.launch small,article>small:first-child{font-size:12px;letter-spacing:1.05px;font-weight:680}
+.launch small{color:#dee7ff}
+.launch h1{font-size:clamp(34px,4vw,47px);letter-spacing:-1.6px;margin:12px 0 8px}
+.lead p{margin:0 0 23px;color:#e3ebff}
+.startButtons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.startButtons button{color:white;background:transparent;border-color:#95ade9;padding:12px 16px}
+.startButtons button:hover{background:#ffffff19}
+.startButtons .primary{font-weight:720;color:#162c50;background:#ffdd5f;border-color:#ffdd5f}
+.startButtons .primary:hover{background:#ffe897}
+.lead #time{color:#ffe784}
+.lead .startButtons+p{margin:12px 0 0}
+.blocks{display:grid;gap:8px}
+.blocks small{display:none}
+.blocks button{display:grid;grid-template-columns:28px 1fr auto 20px;align-items:center;gap:12px;border:0;border-radius:12px;font-size:16px;text-align:left;color:var(--ink);padding:12px 17px}
+.blocks button:hover{background:#edf3ff}
+.indexNo,.blocks button span:last-child{color:var(--accent);font-size:15px;font-weight:700}
+.blocks button span:last-child{font-size:20px;line-height:1}
+.blocks em,.mins{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.blocks em{display:block;font-weight:400;font-style:normal;margin-top:3px}
+.library{scroll-margin:20px;margin:0 0 18px}
+.library h2{margin:0;font-size:25px;letter-spacing:-.6px}
+.library .row>span{font-size:14px;font-weight:550;color:var(--muted)}
+.library p{margin:5px 0 14px;font-size:15px;color:var(--muted)}
+.testgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.testtile{position:relative;justify-content:center;padding:11px 12px;gap:4px;min-width:0;min-height:77px;border-radius:12px}
+.testtile b{font-size:15px;letter-spacing:-.26px}
+.testtile span{color:var(--muted);font-variant-numeric:tabular-nums}
+.testtile.selected{outline:0;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#163eb4;background:#e8efff}
+.testtile.selected span{font-weight:600;color:#193fae}
+.testtile:focus-visible{outline:3px solid #477cf2}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.overview article,.training article{margin:0 0 16px}
+article{overflow-wrap:anywhere}
+article>small:first-child{display:block;color:#365478}
+article :is(p,li),.library,.launch{line-height:1.52}
+article :is(input[type=password],input[type=number]){margin:5px 6px 6px 0}
+article :is(input[type=checkbox],input[type=radio]){min-height:unset;accent-color:var(--accent)}
+article summary{min-height:32px}
+article details input[type=file]{font-size:14px}
+.question label{margin-inline-end:18px}
+.question select{min-width:0}
+.source{overflow-wrap:anywhere}
+progress{accent-color:var(--accent)}
+.bar{background:var(--paper)}
+a{color:var(--accent)}
+.tip{border-inline-start:3px solid #93adf8;background:#f2f6ff;padding:11px 14px;margin:8px 0}
+footer{color:var(--muted);padding:14px 18px 30px}
+#key{display:inline-block}
+@media(max-width:1050px){
+ .testgrid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+ .launch{gap:22px;padding:24px}
+ .blocks button{padding-inline:13px;gap:7px}
+ nav{grid-template-columns:auto 1fr auto}
+ nav .links button{padding-inline:8px}
+}
+@media(max-width:870px){
+ nav{grid-template-columns:1fr auto;gap:8px;padding:10px 18px}
+ nav .links{grid-area:2/1/3/3;justify-content:flex-start;flex-wrap:wrap}
+ nav .links button{min-height:40px}
+ .launch{grid-template-columns:1fr;gap:18px}
+ .lead p{margin-bottom:14px}
+ .blocks button{grid-template-columns:28px 1fr auto 20px}
+ .overview{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+}
+@media(max-width:650px){
+ main{padding:9px 12px}nav{padding:8px 12px 6px}
+ nav .logo{font-size:19px}nav .logo svg{width:33px;height:33px}
+ nav .links{gap:1px;justify-content:space-between}
+ nav .links button{padding:6px 4px;min-height:38px;font-size:clamp(12px,3.35vw,15px);letter-spacing:-.3px}
+ nav .help{min-height:39px;padding:6px 9px;gap:6px}
+ .launch{padding:18px 14px 14px;margin:4px 0 22px;border-radius:16px}
+ .lead{padding-inline:3px}
+ .lead p,.library p,.library .row>span{font-size:13px}
+ .launch h1{font-size:32px;letter-spacing:-1px;margin-block:7px 5px}
+ .startButtons{gap:7px}
+ .startButtons button{font-size:14px;padding:10px 12px}
+ .launch small{font-size:11px}
+ .blocks button{padding:9px 11px;grid-template-columns:21px minmax(0,1fr) auto 15px;gap:7px;font-size:14px}
+ .blocks em,.mins{font-size:12px}
+ .indexNo{font-size:13px}
+ .library h2{font-size:21px}
+ .testgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .testtile{padding:9px 7px;min-height:66px;gap:4px}
+ .testtile b{font-size:clamp(12px,3.15vw,14px);letter-spacing:-.4px}
+ .testtile span{font-size:12px}
+ #guide{padding:15px}
+ .sheet .bar{max-width:100%}
+ article .row>button{font-size:14px}
+ .grid{gap:2px}
+ .bar .row{gap:5px}
+ .bar .row button{font-size:14px}
+}
+@media(max-width:369px){
+ .testgrid{grid-template-columns:1fr 1fr}
+ .testtile b{font-size:14px}
+ nav .links{display:grid;grid-template-columns:repeat(3,1fr)}
+ .startButtons button{padding-inline:8px;font-size:13px}
+ .blocks button{padding:9px 8px;grid-template-columns:minmax(0,1fr) auto 15px}
+ .blocks .indexNo{display:none}
+}
+#guide .row label{flex:1}
+#guide .row button{flex:none}
+#guide summary bdi{font-size:.92em}
+#guide select{direction:ltr}
+#guide[dir=rtl] select{direction:rtl}
+@media(min-width:370px) and (max-width:430px){
+ nav .links button{font-size:clamp(11.5px,3.16vw,13.5px);padding-inline:3px}
+}
+a{color:var(--blue,#2044ca);text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+:root{--blue:#2044ca}
+nav.public{display:flex;flex-wrap:wrap;justify-content:space-between}
+.logo:hover,.button:hover,.levels a:hover{text-decoration:none}
+.actions,.button{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.button{display:inline-flex;justify-content:center;line-height:1.35;min-height:44px;background:white;border-radius:11px;padding:11px 16px;border:1px solid var(--rule);color:var(--ink)}
+.button.primary{background:var(--blue);color:white}
+.button.primary:hover{background:#12349f}
+.banner{color:white;background:linear-gradient(112deg,#112957,#1e3eaf 64%,#2248d2);display:grid;grid-template-columns:1.5fr 1fr;border-radius:22px;margin:10px 0 30px;padding:38px;gap:32px;align-items:center}
+.banner p,.banner .eyebrow{color:#e2ebff}
+.banner p{max-width:550px;margin:12px 0 24px}
+.banner h1{max-width:650px;letter-spacing:-1.35px}
+.banner .primary{background:#ffdd5f;color:#13294b}
+.banner .primary:hover{background:#ffe897}
+.banner .light{color:white;border-color:#95ade9;background:transparent}
+.banner .light:hover{background:#ffffff1a}
+.banner .row{padding:14px 0;border-bottom:1px solid #ffffff3d;gap:6px}
+.banner .row:last-child{border:0}
+.banner .row b{font-size:21px}
+.banner .row span{color:#dae6ff}
+.levels,.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.levels a{display:flex;flex-direction:column;background:white;border-radius:18px;border:1px solid var(--rule);padding:20px;text-decoration:none;color:var(--ink);gap:10px}
+.levels a:hover{border-color:var(--blue);box-shadow:0 6px 20px #16387213}
+.leveltag{display:inline-flex;font-size:26px;line-height:1.3;letter-spacing:-.8px;font-weight:750;color:#193eb5;background:#e7efff;border-radius:13px;padding:9px 14px;align-self:start}
+.levels a:nth-child(2) .leveltag{color:#036852;background:#dcf6ec}
+.levels a:nth-child(3) .leveltag{color:#844100;background:#fff0d6}
+.levels a:nth-child(4) .leveltag{color:#583db4;background:#eeeaff}
+.levels span:nth-child(2){font-size:18px;font-weight:700}
+.levels small{font-weight:400;font-size:15px;line-height:1.5}
+.levels strong{font-size:15px;color:var(--blue);margin-top:auto;padding-top:5px}
+.notice{padding:13px 15px;border-radius:12px;color:#234679;background:#e8f0fc;margin:14px 0}
+.eyebrow{display:block;color:#365478;font-size:12px;letter-spacing:1px;font-weight:720;text-transform:uppercase;margin-bottom:12px}
+.narrow{max-width:530px;margin:18px auto}
+.narrow article{padding:29px}
+label{display:block;font-weight:620;margin:15px 0 6px}
+input:not([type=checkbox],[type=radio]),textarea,select{width:100%}
+textarea{min-height:160px;resize:vertical}
+form button[type=submit]{margin:14px 0 8px;width:100%}
+.status{color:#a63625;font-weight:550;min-height:0}
+.status:empty{margin:0}
+.good{background:#e2f6ec!important;border-color:#7dc3a8!important}
+.wrong{background:#fff1e9!important;border-color:#efb493!important}
+.option{display:flex;gap:11px;align-items:flex-start;background:#fff;padding:12px 14px;border:1px solid var(--rule);border-radius:11px;margin:8px 0;font-weight:450;cursor:pointer}
+.option:has(input:checked){background:#e9f1ff;border-color:#4e7de3}
+input[type=radio],input[type=checkbox]{accent-color:var(--blue);min-width:18px;width:18px;height:18px;margin:3px 0 0}
+.stem{white-space:pre-line;background:#f2f6fc;padding:17px;border-radius:13px;line-height:1.7;margin-bottom:20px}
+.badge{font-size:13px;font-weight:700;padding:5px 9px;border-radius:8px;color:#20459b;background:#e9f1ff}
+.numbers div{padding:14px;border:1px solid var(--rule);border-radius:14px}
+.numbers b{display:block;font-size:26px}
+.member{padding:12px 0;border-bottom:1px solid var(--rule);gap:6px}
+.member div:first-child{flex:1}
+.member small{display:block}
+nav.public .actions{font-size:15px}
+footer a{color:inherit}
+@media(max-width:860px){.levels,.numbers{grid-template-columns:1fr 1fr}.banner{grid-template-columns:1fr;padding:26px;gap:6px}.banner>div+div{display:flex;flex-wrap:wrap;gap:15px}.banner .row{border:0;padding:4px 0}.banner p{margin-bottom:18px}.banner .row span{font-size:14px}.banner .row b{font-size:17px}}
+@media(max-width:650px){nav.public,main,footer{padding:12px 14px}nav.public{gap:8px}nav.public .actions{font-size:14px;gap:6px}nav.public .button,nav.public button{padding:7px 10px;min-height:40px}.banner{padding:21px 17px;border-radius:17px;margin:4px 0 21px}.banner p{font-size:15px}.banner .actions{gap:7px}.banner .button{padding:11px 12px;font-size:14px}.banner .row{gap:4px}.banner .row span{font-size:12px}.banner>div+div{gap:11px}.banner .row b{font-size:15px}.levels,.numbers{gap:9px}.levels a{padding:14px;gap:7px;border-radius:14px}.levels span:nth-child(2){font-size:16px}.leveltag{font-size:22px}.levels strong,.levels small{font-size:13px}.narrow{margin:4px auto}.narrow article,article{padding:16px}article h2,h2{font-size:21px}nav.public .help{margin-left:auto}.numbers div{padding:10px}#guide{padding:16px}.public .actions{width:100%;justify-content:flex-end}.public .actions>:first-child{margin-right:auto}}
+@media(max-width:360px){.levels a{padding:11px}nav.public .button,nav.public button{padding-inline:7px}.banner .row:last-child{display:none}}
+</style><header><nav class="public" aria-label="Hauptmenü"><a class="logo" href="/"> <svg width="37" height="37" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+ <rect width="42" height="42" rx="12" fill="#2045d6"/>
+ <path d="M22 24Q13 37 7 30C4 27 7 23 10 26C11 21 17 23 14 28L11 32" stroke="#fffaf0" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M12 17L35 8L27 27L22 23L18 26L17 20Z" fill="#ffdd55"/>
+ <path d="M17 20L35 8L20 22L18 26Z" fill="#fa9a17"/></svg>
+ DeutschPilot</a> <button class="help" type="button" aria-haspopup="dialog" title="Hilfe und Sprache für KI-Feedback" onclick="showHelp()">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12H21"/></svg>Hilfe <span id="guideCode">DE</span></button><div class="actions" id="actions"></div></nav></header><dialog id="guide" aria-labelledby="guideTitle">
+ <div class="row"><label for="guideLang" id="guideLabel">Hilfe & KI-Feedback</label><button id="guideClose" aria-label="Schließen" onclick="$('guide').close()">×</button></div>
+ <select id="guideLang" onchange="changeHelp(this.value)"></select>
+ <section id="guideContent"></section>
+ <form method="dialog"><button id="guideBack" class="primary">Zurück zum Training</button></form>
+</dialog><main><p id="status" role="alert" class="status"></p><div id="app"><p>Training wird geladen …</p></div></main>
+<footer>DeutschPilot · Unabhängige Übungen, keine offizielle Prüfung. <a href="/#daten">Deine Daten</a></footer>
+<script>
+const $=id=>document.getElementById(id), A=$('app')
+let view='home'
+const read=(k,d)=>JSON.parse(localStorage.getItem('dp3'+k)||'null')??d
+const save=(k,v)=>localStorage.setItem('dp3'+k,JSON.stringify(v))
+const guides = {
+ de: [
+  'Deutsch', 'So funktioniert das Training',
+  'Du kannst die Sprache für diese Hilfe und das KI-Feedback wählen. Die Aufgaben bleiben auf Deutsch.',
+  'Wähle einen Modelltest. Starte die ganze Prüfung oder übe einen Teil. Dein Fortschritt bleibt für jeden Test in diesem Browser gespeichert.',
+  'Für Lesen und Sprachbausteine hast du zusammen 90 Minuten. Wähle die Antworten aus. Mit dem Stern markierst du eine Aufgabe. „Abgeben“ zeigt die Lösungen.',
+  'Teste den Ton. Lies die Aussagen und drücke auf „Abspielen“. Entscheide jeweils, ob die Aussage richtig oder falsch ist. „Pause“ hält auch die Zeit an.',
+  'Wähle eine Beschwerde oder eine Anfrage. Ab der Auswahl hast du 30 Minuten für mindestens 150 Wörter. Im Brieftraining kannst du ohne Zeitdruck üben.',
+  'Für den schriftlichen Teil brauchst du 135 von 225 Punkten. Ein Strich bedeutet, dass ein Ergebnis noch fehlt. Der mündliche Teil zählt separat.',
+  'Markiere ein Wort im Text und wähle „Wort speichern“. Du kannst dir die Bedeutung in deiner Sprache notieren.',
+  'Wähle dein Prüfungsdatum und die Lernzeit pro Tag. Der Plan schlägt Übungen für die nächsten sieben Tage vor.'
+ ],
+ en: [
+  'English', 'How to use DeutschPilot',
+  'Choose a language for this guide and AI feedback. The exercises and test interface stay in German.',
+  'Choose a practice test. Take the whole exam or practise one section. This browser saves progress separately for each test.',
+  'Reading and grammar share 90 minutes. Select an answer or use the star to flag a question. Choose “Abgeben” to submit and see the answers.',
+  'Check your sound, read the statements and press “Abspielen”. Choose true (Richtig) or false (Falsch). Pausing the audio also stops the timer.',
+  'Choose a complaint (Beschwerde) or a request for information (Anfrage). You then have 30 minutes to write at least 150 words. For untimed practice, use “Brieftraining”.',
+  'You need 135 out of 225 points for the written part. A dash means a score is still missing. Speaking is scored separately.',
+  'Select a word in the text, then choose “Wort speichern”. Add a note in your own language.',
+  'Set your exam date and daily study time to get a plan for the next seven days.'
+ ],
+ tr: [
+  'Türkçe', 'DeutschPilot nasıl kullanılır?',
+  'Bu rehber ve yapay zekâ geri bildirimi için dil seçebilirsin. Sorular ve sınav ekranı Almanca kalır.',
+  'Bir deneme sınavı seç. Tüm sınavı çözebilir veya tek bir bölümü çalışabilirsin. Her sınavdaki ilerlemen bu tarayıcıda ayrı ayrı kaydedilir.',
+  'Okuma ve dil bilgisi için toplam 90 dakikan var. Cevabını seç. Tekrar bakmak istediğin soruları yıldızla işaretle. Cevaplarını göndermek ve çözümleri görmek için “Abgeben”e bas.',
+  'Sesi kontrol et, ifadeleri oku ve “Abspielen”e bas. Her ifade için doğru (Richtig) veya yanlış (Falsch) seçeneğini işaretle. Sesi duraklattığında süre de durur.',
+  'Şikâyet (Beschwerde) veya bilgi talebi (Anfrage) seç. Seçimden sonra en az 150 kelime yazmak için 30 dakikan var. Süresiz çalışmak için “Brieftraining”i kullan.',
+  'Yazılı bölüm için 225 üzerinden 135 puan gerekir. Çizgi, bir sonucun henüz eksik olduğunu gösterir. Konuşma ayrı değerlendirilir.',
+  'Metinde bir kelime seç ve “Wort speichern”e bas. Kendi dilinde not ekleyebilirsin.',
+  'Sınav tarihini ve günlük çalışma süreni belirle. Önümüzdeki yedi gün için alıştırmalar önerilir.'
+ ],
+ ar: [
+  'العربية', 'كيف تستخدم DeutschPilot؟',
+  'اختر لغة هذا الدليل وملاحظات الذكاء الاصطناعي. تبقى الأسئلة وواجهة الاختبار بالألمانية.',
+  'اختر نموذجًا للاختبار. يمكنك حلّه كاملًا أو التدرّب على قسم واحد. يحفظ هذا المتصفح تقدّمك في كل نموذج على حدة.',
+  'لديك ٩٠ دقيقة للقراءة والقواعد معًا. اختر الإجابة واستخدم النجمة لتحديد سؤال تودّ مراجعته. اضغط على «Abgeben» لتسليم الإجابات ورؤية الحلول.',
+  'اختبر الصوت واقرأ العبارات ثم اضغط على «Abspielen». حدّد إن كانت كل عبارة صحيحة (Richtig) أم خاطئة (Falsch). عند إيقاف الصوت مؤقتًا يتوقف المؤقت أيضًا.',
+  'اختر رسالة شكوى (Beschwerde) أو طلب معلومات (Anfrage). بعد الاختيار لديك ٣٠ دقيقة لكتابة ١٥٠ كلمة على الأقل. للتدرّب دون مؤقت اختر «Brieftraining».',
+  'يلزمك الحصول على ١٣٥ نقطة من أصل ٢٢٥ لاجتياز القسم الكتابي. تعني الشرطة أن إحدى النتائج لم تظهر بعد. يُقيّم القسم الشفهي بشكل منفصل.',
+  'حدّد كلمة في النص واضغط على «Wort speichern». يمكنك إضافة ملاحظة بلغتك.',
+  'حدّد تاريخ الاختبار ووقت الدراسة اليومي للحصول على تمارين مقترحة للأيام السبعة المقبلة.'
+ ],
+ uk: [
+  'Українська', 'Як користуватися DeutschPilot',
+  'Вибери мову підказок і відгуків ШІ. Завдання й інтерфейс іспиту залишаться німецькою.',
+  'Вибери пробний тест. Можна скласти весь іспит або потренуватися в одному розділі. Прогрес кожного тесту зберігається окремо в цьому браузері.',
+  'На читання і граматику разом є 90 хвилин. Вибери відповідь. Зірочкою можна позначити завдання для повторного перегляду. Натисни «Abgeben», щоб здати роботу й побачити відповіді.',
+  'Перевір звук, прочитай твердження й натисни «Abspielen». Вибери «Richtig» для правильного твердження або «Falsch» для хибного. Пауза зупиняє і звук, і таймер.',
+  'Вибери скаргу (Beschwerde) або запит інформації (Anfrage). Після вибору матимеш 30 хвилин, щоб написати щонайменше 150 слів. Для практики без таймера обери «Brieftraining».',
+  'Для письмової частини потрібно 135 із 225 балів. Риска означає, що оцінки ще немає. Усну частину оцінюють окремо.',
+  'Виділи слово в тексті й натисни «Wort speichern». Можна додати нотатку своєю мовою.',
+  'Укажи дату іспиту й час для щоденних занять, щоб отримати план на наступні сім днів.'
+ ],
+ fr: [
+  'Français', 'Comment utiliser DeutschPilot',
+  'Choisis la langue de ce guide et des commentaires de l’IA. Les exercices et les menus de l’examen restent en allemand.',
+  'Choisis un examen blanc. Tu peux faire tout le test ou travailler une seule partie. Ce navigateur enregistre ta progression pour chaque test.',
+  'Tu disposes de 90 minutes pour la lecture et la grammaire. Choisis tes réponses et marque les questions à revoir avec une étoile. Clique sur « Abgeben » pour rendre ta copie et voir les solutions.',
+  'Teste le son, lis les affirmations et clique sur « Abspielen ». Indique si chacune est vraie (Richtig) ou fausse (Falsch). La pause arrête aussi le chronomètre.',
+  'Choisis une réclamation (Beschwerde) ou une demande de renseignements (Anfrage). Tu as alors 30 minutes pour écrire au moins 150 mots. « Brieftraining » permet de t’entraîner sans limite de temps.',
+  'Il faut obtenir 135 points sur 225 à l’écrit. Un tiret indique qu’une note manque encore. L’oral est évalué séparément.',
+  'Sélectionne un mot dans le texte puis clique sur « Wort speichern ». Ajoute une note dans ta langue.',
+  'Indique la date de ton examen et le temps disponible chaque jour pour obtenir un programme sur sept jours.'
+ ],
+ es: [
+  'Español', 'Cómo usar DeutschPilot',
+  'Elige el idioma de esta guía y de los comentarios de la IA. Los ejercicios y los menús del examen seguirán en alemán.',
+  'Elige un simulacro. Puedes hacer el examen completo o practicar una sola parte. Este navegador guarda tu progreso por separado para cada simulacro.',
+  'Tienes 90 minutos en total para lectura y gramática. Elige tus respuestas y marca con una estrella las preguntas que quieras revisar. Pulsa «Abgeben» para entregar y ver las soluciones.',
+  'Comprueba el sonido, lee las afirmaciones y pulsa «Abspielen». Indica si cada afirmación es verdadera (Richtig) o falsa (Falsch). Al pausar el audio también se detiene el reloj.',
+  'Elige una reclamación (Beschwerde) o una solicitud de información (Anfrage). A partir de ese momento tendrás 30 minutos para escribir al menos 150 palabras. En «Brieftraining» puedes practicar sin límite de tiempo.',
+  'Para aprobar la parte escrita necesitas 135 puntos de 225. Una raya indica que falta una nota. La prueba oral se evalúa por separado.',
+  'Selecciona una palabra del texto y pulsa «Wort speichern». Puedes añadir una nota en tu idioma.',
+  'Indica la fecha del examen y el tiempo de estudio diario para obtener un plan de siete días.'
+ ],
+ pl: [
+  'Polski', 'Jak korzystać z DeutschPilot',
+  'Wybierz język tej pomocy i komentarzy AI. Zadania i menu egzaminu pozostają po niemiecku.',
+  'Wybierz próbny egzamin. Możesz rozwiązać cały test lub przećwiczyć jedną część. Przeglądarka zapisuje postępy osobno dla każdego testu.',
+  'Na czytanie i gramatykę masz łącznie 90 minut. Wybierz odpowiedzi. Gwiazdką oznacz pytania, do których chcesz wrócić. Kliknij „Abgeben”, aby oddać pracę i zobaczyć rozwiązania.',
+  'Sprawdź dźwięk, przeczytaj zdania i kliknij „Abspielen”. Wybierz prawdę (Richtig) lub fałsz (Falsch). Pauza zatrzymuje też zegar.',
+  'Wybierz reklamację (Beschwerde) lub prośbę o informacje (Anfrage). Od tej chwili masz 30 minut na napisanie co najmniej 150 słów. W sekcji „Brieftraining” możesz ćwiczyć bez limitu czasu.',
+  'Do zaliczenia części pisemnej potrzebujesz 135 punktów na 225. Kreska oznacza, że brakuje wyniku. Część ustna jest oceniana osobno.',
+  'Zaznacz słowo w tekście i wybierz „Wort speichern”. Możesz dodać notatkę w swoim języku.',
+  'Ustaw datę egzaminu i dzienny czas nauki, aby uzyskać plan na najbliższe siedem dni.'
+ ]
+}
+const guideTopics=['Übersicht','Lesen & Sprachbausteine','Hören','Schreiben','Ergebnis','Wortschatz','Lernplan']
+const helpLabels={
+ de:[...guideTopics,'Zurück zum Training','Hilfe & KI-Feedback','Schließen'],
+ en:['Overview','Reading & grammar','Listening','Writing','Results','Vocabulary','Study plan','Back to practice','Help & AI feedback','Close'],
+ tr:['Genel bakış','Okuma ve dil bilgisi','Dinleme','Yazma','Sonuç','Kelime bilgisi','Çalışma planı','Çalışmaya dön','Yardım ve yapay zekâ geri bildirimi','Kapat'],
+ ar:['نظرة عامة','القراءة والقواعد','الاستماع','الكتابة','النتيجة','المفردات','خطة الدراسة','العودة إلى التدريب','المساعدة وملاحظات الذكاء الاصطناعي','إغلاق'],
+ uk:['Огляд','Читання та граматика','Аудіювання','Письмо','Результат','Словник','План навчання','До тренування','Допомога й відгук ШІ','Закрити'],
+ fr:['Aperçu','Lecture et grammaire','Compréhension orale','Expression écrite','Résultat','Vocabulaire','Programme de révision','Reprendre l’entraînement','Aide et commentaires de l’IA','Fermer'],
+ es:['Resumen','Lectura y gramática','Comprensión auditiva','Expresión escrita','Resultado','Vocabulario','Plan de estudio','Volver a practicar','Ayuda y comentarios de la IA','Cerrar'],
+ pl:['Przegląd','Czytanie i gramatyka','Słuchanie','Pisanie','Wynik','Słownictwo','Plan nauki','Wróć do ćwiczeń','Pomoc i uwagi od AI','Zamknij']
+}
+const supported=lang=>typeof lang==='string'&&Object.hasOwn(guides,lang)?lang:'de'
+let guidance=supported(read('guideLanguage','de'))
+function syncLanguage(){
+ $('guideCode').textContent=guidance.toUpperCase()
+ document.querySelectorAll('.guideName').forEach(el=>{el.textContent=guides[guidance][0];el.lang=guidance})
+}
+function showHelp(){
+ const sel=$('guideLang')
+ sel.replaceChildren()
+ for(const [code,[name]] of Object.entries(guides)){
+   const opt=new Option(name,code); opt.lang=code;sel.add(opt)
+ }
+ sel.value=guidance
+ renderHelp()
+ $('guide').showModal()
+ $('guide').scrollTop=0
+}
+function renderHelp(){
+ const [,title,intro,...text]=guides[guidance]
+ const content=$('guideContent'),labels=helpLabels[guidance]
+ $('guide').lang=guidance
+ $('guide').dir=guidance==='ar'?'rtl':'ltr'
+ $('guideBack').textContent=labels[7]
+ $('guideLabel').textContent=labels[8]
+ $('guideClose').setAttribute('aria-label',labels[9])
+ content.lang=guidance;content.dir=guidance==='ar'?'rtl':'ltr'
+ const current=({quiz:1,audio:2,practice:2,hear:2,write:3,letter:3,writingExam:3,result:4,review:4,words:5,plan:6})[view]??0
+ content.innerHTML='<h2 id="guideTitle">'+title+'</h2><p>'+intro+'</p>'+guideTopics.map((topic,i)=>
+  '<details '+(current===i?'open':'')+'><summary>'+(guidance==='de'?'':labels[i]+' · ')+'<bdi lang="de">'+topic+'</bdi></summary><p>'+text[i]+'</p></details>').join('')
+}
+function changeHelp(lang){
+ guidance=supported(lang);save('guideLanguage',guidance);syncLanguage();renderHelp()
+}
+function feedbackChoice(){
+ return '<button type="button" class="guideChoice" onclick="showHelp()">Sprache für KI-Feedback · <bdi class="guideName" lang="'+guidance+'">'+guides[guidance][0]+'</bdi></button>'
+}
+function showResponse(el,content,lang){
+ if(!content)return
+ const l=supported(lang)
+ el.lang=l;el.dir=l==='ar'?'rtl':'ltr';el.textContent=content
+}
+syncLanguage()
+const generalHelp={
+ de:['Die ersten 15 B2-Aufgaben sind ohne Anmeldung verfügbar. Ein kostenloses Konto öffnet alle vier Niveaus. Sichere deinen Wiederherstellungscode.','Wähle die passende Antwort. In B1 ergänzt du auch Lücken. Mit „Weiter“ gelangst du zur nächsten Gruppe.','Wähle „Abspielen“. Für A1 bis B1 brauchst du eine deutsche Gerätestimme. Ein Transkript steht zur Verfügung.','Beachte die Wortzahl auf dem Bildschirm. In A1 und A2 füllst du außerdem ein Formular aus.','Für A1 bis B1 zählt jede richtige Antwort einen Punkt. Schreiben und Sprechen prüfst du selbst. B2 hat eine eigene Punkteverteilung.'],
+ en:['Try the first 15 B2 questions as a guest. Create a free account for all four levels. Keep your recovery code safe.','Choose an answer. B1 also has gap-fill tasks. Select “Weiter” to move on.','Select “Abspielen”. A1 to B1 use a German device voice. A transcript is available.','Follow the word target on screen. A1 and A2 also include a form.','A1 to B1 give one point per correct answer. Review writing and speaking yourself. B2 has its own scoring system.'],
+ tr:['İlk 15 B2 sorusunu misafir olarak çöz. Tüm seviyeler için ücretsiz hesap aç. Kurtarma kodunu sakla.','Cevabı seç. B1’de boşluk doldurma da var. “Weiter” ile devam et.','“Abspielen”e bas. A1–B1 için cihazda Almanca ses gerekir. Metni de açabilirsin.','Ekrandaki kelime sayısına dikkat et. A1 ve A2’de ayrıca form doldur.','A1–B1’de her doğru cevap bir puan. Yazma ve konuşmayı kendin değerlendir. B2 puanlaması farklıdır.'],
+ ar:['جرّب أول 15 سؤالًا من B2 دون تسجيل. افتح حسابًا مجانيًا لكل المستويات واحتفظ برمز استعادة الحساب.','اختر الإجابة. في B1 توجد أيضًا فراغات. اضغط على «Weiter» للمتابعة.','اضغط على «Abspielen». تحتاج مستويات A1 إلى B1 إلى صوت ألماني على جهازك. النص متاح أيضًا.','انتبه إلى عدد الكلمات على الشاشة. في المستويين A1 وA2 املأ الاستمارة أيضًا.','من A1 إلى B1 تحصل على نقطة لكل إجابة صحيحة. قيّم الكتابة والمحادثة بنفسك. يختلف نظام الدرجات في B2.'],
+ uk:['Спробуйте перші 15 завдань B2 без реєстрації. Безкоштовний обліковий запис відкриває всі рівні. Збережіть код відновлення.','Виберіть відповідь. На рівні B1 є також пропуски. Натисніть «Weiter».','Натисніть «Abspielen». Для A1–B1 потрібен німецький голос пристрою. Доступний також текст.','Зважайте на кількість слів на екрані. На A1 та A2 також заповніть форму.','На A1–B1 кожна правильна відповідь дає один бал. Письмо й говоріння перевіряйте самостійно. На B2 інша система балів.'],
+ fr:['Essayez les 15 premières questions B2 sans compte. Un compte gratuit ouvre tous les niveaux. Conservez votre code de récupération.','Choisissez la bonne réponse. En B1, complétez aussi les phrases. Cliquez sur « Weiter ».','Cliquez sur « Abspielen ». Du A1 au B1, activez une voix allemande sur votre appareil. La transcription est disponible.','Respectez le nombre de mots indiqué. En A1 et A2, remplissez aussi un formulaire.','Du A1 au B1, chaque bonne réponse vaut un point. Évaluez vous-même vos productions écrites et orales. Le B2 a son propre barème.'],
+ es:['Prueba las primeras 15 preguntas de B2 sin cuenta. Una cuenta gratuita abre todos los niveles. Guarda tu código de recuperación.','Elige la respuesta. En B1 también hay huecos para completar. Pulsa «Weiter».','Pulsa «Abspielen». De A1 a B1 necesitas una voz alemana en el dispositivo. Hay una transcripción.','Sigue el número de palabras indicado. En A1 y A2 completa también un formulario.','De A1 a B1 cada acierto vale un punto. Revisa tú mismo la expresión escrita y oral. B2 tiene su propia puntuación.'],
+ pl:['Rozwiąż pierwszych 15 zadań B2 bez logowania. Bezpłatne konto otwiera wszystkie poziomy. Zachowaj kod odzyskiwania.','Wybierz odpowiedź. Na B1 są też luki do uzupełnienia. Naciśnij „Weiter”.','Naciśnij „Abspielen”. Dla A1–B1 potrzebujesz niemieckiego głosu na urządzeniu. Tekst jest dostępny.','Zwróć uwagę na liczbę słów na ekranie. Na A1 i A2 wypełnij również formularz.','Na A1–B1 każda poprawna odpowiedź daje punkt. Pisanie i mówienie oceń samodzielnie. B2 ma odrębną punktację.']
+}
+for(const [id,lines] of Object.entries(generalHelp))guides[id].splice(3,5,...lines)
+
+const sample=[{"inst":"Ordne jedem Text eine Überschrift zu. Jede Überschrift passt höchstens einmal.","body":"","q":"Wer in Eichenberg eine Bohrmaschine braucht, muss sie nicht mehr kaufen. Mit einem gültigen Leseausweis lassen sich seit Mai neben Romanen auch Werkzeuge und sogar Nähmaschinen für eine Woche mitnehmen. Eine zusätzliche Gebühr fällt nur bei verspäteter Rückgabe an. Das Team nimmt bereits Vorschläge für weitere Anschaffungen entgegen.","o":["Neue Gebühr für geliehene Werkzeuge","Fahrgäste bestimmen über spätere Abfahrten","Gärten auf Zeit für Menschen ohne eigenes Grundstück","Mehr Platz für Fahrräder im Zug","Bücherei verleiht jetzt auch Alltagsgegenstände","Schüler helfen Senioren bei Onlinegeschäften","Günstige Wohnungen gegen Unterstützung im Alltag","Gemeinsames Kochen statt Lebensmittelverschwendung","Buslinie zum Bahnhof wird eingestellt","Verkaufsverbot für Obst mit Schönheitsfehlern"],"a":4,"tip":"Der Leseausweis eröffnet Zugang zu Geräten. Die Gebühr betrifft nur Verspätungen."},{"inst":"Ordne jedem Text eine Überschrift zu. Jede Überschrift passt höchstens einmal.","body":"","q":"Immer wieder verpassten Beschäftigte nach der Spätschicht den letzten Bus. Der Verkehrsbetrieb ließ daraufhin die Nutzer der Linie 8 zwischen drei Fahrplanvarianten wählen. Eine deutliche Mehrheit sprach sich dafür aus, die letzte Fahrt um vierzig Minuten zu verschieben. Der neue Plan gilt zunächst bis zum Herbst.","o":["Neue Gebühr für geliehene Werkzeuge","Fahrgäste bestimmen über spätere Abfahrten","Gärten auf Zeit für Menschen ohne eigenes Grundstück","Mehr Platz für Fahrräder im Zug","Bücherei verleiht jetzt auch Alltagsgegenstände","Schüler helfen Senioren bei Onlinegeschäften","Günstige Wohnungen gegen Unterstützung im Alltag","Gemeinsames Kochen statt Lebensmittelverschwendung","Buslinie zum Bahnhof wird eingestellt","Verkaufsverbot für Obst mit Schönheitsfehlern"],"a":1,"tip":"Die Abstimmung ändert die Uhrzeit, die Linie bleibt bestehen."},{"inst":"Ordne jedem Text eine Überschrift zu. Jede Überschrift passt höchstens einmal.","body":"","q":"In der Universitätsstadt ist ein Zimmer kaum noch zu bezahlen. Gleichzeitig leben viele ältere Menschen allein in großen Häusern. Eine Vermittlungsstelle bringt beide Gruppen zusammen. Für jeden Quadratmeter Wohnfläche übernehmen Studierende monatlich eine Stunde Hilfe, etwa beim Einkauf oder im Garten. Pflegeleistungen sind ausdrücklich ausgeschlossen.","o":["Neue Gebühr für geliehene Werkzeuge","Fahrgäste bestimmen über spätere Abfahrten","Gärten auf Zeit für Menschen ohne eigenes Grundstück","Mehr Platz für Fahrräder im Zug","Bücherei verleiht jetzt auch Alltagsgegenstände","Schüler helfen Senioren bei Onlinegeschäften","Günstige Wohnungen gegen Unterstützung im Alltag","Gemeinsames Kochen statt Lebensmittelverschwendung","Buslinie zum Bahnhof wird eingestellt","Verkaufsverbot für Obst mit Schönheitsfehlern"],"a":6,"tip":"Der Gegenwert für Wohnraum ist Zeit und praktische Hilfe."},{"inst":"Ordne jedem Text eine Überschrift zu. Jede Überschrift passt höchstens einmal.","body":"","q":"Was auf dem Wochenmarkt übrig bleibt, landet samstags in der Küche des Bürgerhauses. Ob krumme Möhren oder sehr reife Birnen – was noch genießbar ist, verarbeiten Nachbarn dort zu einem gemeinsamen Abendessen. Auf dem Speiseplan steht daher oft erst kurz vor Beginn, was es geben wird.","o":["Neue Gebühr für geliehene Werkzeuge","Fahrgäste bestimmen über spätere Abfahrten","Gärten auf Zeit für Menschen ohne eigenes Grundstück","Mehr Platz für Fahrräder im Zug","Bücherei verleiht jetzt auch Alltagsgegenstände","Schüler helfen Senioren bei Onlinegeschäften","Günstige Wohnungen gegen Unterstützung im Alltag","Gemeinsames Kochen statt Lebensmittelverschwendung","Buslinie zum Bahnhof wird eingestellt","Verkaufsverbot für Obst mit Schönheitsfehlern"],"a":7,"tip":"Verwertet werden unverkaufte Lebensmittel."},{"inst":"Ordne jedem Text eine Überschrift zu. Jede Überschrift passt höchstens einmal.","body":"","q":"Hinter dem alten Güterbahnhof können Stadtbewohner ab April kleine Parzellen übernehmen. Die Beete sind bereits vorbereitet, Geräte und Wasser stehen bereit. Nach der letzten Ernte im Oktober endet die Nutzung automatisch. Besonders gefragt ist das Angebot bei Familien, die zu Hause nicht einmal einen Balkon haben.","o":["Neue Gebühr für geliehene Werkzeuge","Fahrgäste bestimmen über spätere Abfahrten","Gärten auf Zeit für Menschen ohne eigenes Grundstück","Mehr Platz für Fahrräder im Zug","Bücherei verleiht jetzt auch Alltagsgegenstände","Schüler helfen Senioren bei Onlinegeschäften","Günstige Wohnungen gegen Unterstützung im Alltag","Gemeinsames Kochen statt Lebensmittelverschwendung","Buslinie zum Bahnhof wird eingestellt","Verkaufsverbot für Obst mit Schönheitsfehlern"],"a":2,"tip":"Die Nutzung ist auf eine Saison begrenzt."},{"inst":"Lies den Artikel und wähle jeweils a, b oder c.","body":"\u003ch3>Ein Büro zwischen Bäckerei und Bahnhof\u003c/h3>\nAls die letzte Bankfiliale in Lindenau schloss, wollte die Gemeinde dort zunächst eine Beratungsstelle einrichten. Eine Umfrage brachte den Gemeinderat jedoch auf eine andere Idee. Viele Beschäftigte durften inzwischen an einzelnen Tagen von zu Hause aus arbeiten. Was ihnen fehlte, war ein ruhiger Platz für konzentriertes Arbeiten. Seit einem Jahr stehen deshalb im ehemaligen Schalterraum zwölf Schreibtische zur Verfügung.\n\u003cp>Für die Projektleiterin Nora Berg kam die größte Überraschung nach den ersten drei Monaten. „Wir hatten vor allem mit Menschen gerechnet, die sonst täglich in die Großstadt fahren.“ Tatsächlich aber wohnt fast die Hälfte der regelmäßigen Gäste nur wenige Straßen vom eigenen Betrieb entfernt. Sie kommen, weil sie im Großraumbüro ständig angesprochen werden. Andere schätzen gerade den Austausch beim Mittagessen, der ihnen zu Hause fehlt.\u003c/p>\n\u003cp>Anfangs konnte man spontan vorbeikommen. Als sich im Herbst mehrfach vor der Tür eine Schlange bildete, führte die Gemeinde ein Buchungssystem ein. Zehn Plätze lassen sich nun bis zu zwei Wochen im Voraus reservieren. Die übrigen beiden werden erst morgens vor Ort vergeben. Damit will Berg auch Menschen berücksichtigen, die erst kurzfristig erfahren, ob sie den Raum benötigen.\u003c/p>\n\u003cp>Eine positive Bilanz zieht auch die benachbarte Bäckerin. Obwohl sie mittags kaum mehr belegte Brötchen verkauft als früher, lohnt sich für sie inzwischen das Öffnen am Nachmittag. Die Arbeitsgruppen bestellen regelmäßig Kaffee und Kuchen. Auf den Umsatz anderer Geschäfte lässt sich diese Beobachtung allerdings kaum übertragen. Der Buchhändler gegenüber hat bisher keinen Unterschied bemerkt.\u003c/p>\n\u003cp>Ob das Projekt fortgesetzt wird, entscheidet der Rat im Frühjahr. Die Einnahmen decken bislang nur die laufenden Betriebskosten. Für eine bessere Schalldämmung müsste die Gemeinde zusätzlich Geld bereitstellen. Bevor der Rat darüber abstimmt, soll ein Gutachten klären, ob sich derselbe Effekt mit beweglichen Trennwänden günstiger erzielen lässt.\u003c/p>","q":"Warum entstand in der früheren Bank ein Gemeinschaftsbüro?","o":["Die örtlichen Firmen mussten ihre Räume aufgeben.","Eine Befragung ergab Bedarf an ruhigen Arbeitsplätzen.","Die Beratungsstelle brauchte zusätzliche Büros."],"a":1,"tip":"Die Gemeinde änderte ihren Plan nach der Umfrage."},{"inst":"Lies den Artikel und wähle jeweils a, b oder c.","body":"\u003ch3>Ein Büro zwischen Bäckerei und Bahnhof\u003c/h3>\nAls die letzte Bankfiliale in Lindenau schloss, wollte die Gemeinde dort zunächst eine Beratungsstelle einrichten. Eine Umfrage brachte den Gemeinderat jedoch auf eine andere Idee. Viele Beschäftigte durften inzwischen an einzelnen Tagen von zu Hause aus arbeiten. Was ihnen fehlte, war ein ruhiger Platz für konzentriertes Arbeiten. Seit einem Jahr stehen deshalb im ehemaligen Schalterraum zwölf Schreibtische zur Verfügung.\n\u003cp>Für die Projektleiterin Nora Berg kam die größte Überraschung nach den ersten drei Monaten. „Wir hatten vor allem mit Menschen gerechnet, die sonst täglich in die Großstadt fahren.“ Tatsächlich aber wohnt fast die Hälfte der regelmäßigen Gäste nur wenige Straßen vom eigenen Betrieb entfernt. Sie kommen, weil sie im Großraumbüro ständig angesprochen werden. Andere schätzen gerade den Austausch beim Mittagessen, der ihnen zu Hause fehlt.\u003c/p>\n\u003cp>Anfangs konnte man spontan vorbeikommen. Als sich im Herbst mehrfach vor der Tür eine Schlange bildete, führte die Gemeinde ein Buchungssystem ein. Zehn Plätze lassen sich nun bis zu zwei Wochen im Voraus reservieren. Die übrigen beiden werden erst morgens vor Ort vergeben. Damit will Berg auch Menschen berücksichtigen, die erst kurzfristig erfahren, ob sie den Raum benötigen.\u003c/p>\n\u003cp>Eine positive Bilanz zieht auch die benachbarte Bäckerin. Obwohl sie mittags kaum mehr belegte Brötchen verkauft als früher, lohnt sich für sie inzwischen das Öffnen am Nachmittag. Die Arbeitsgruppen bestellen regelmäßig Kaffee und Kuchen. Auf den Umsatz anderer Geschäfte lässt sich diese Beobachtung allerdings kaum übertragen. Der Buchhändler gegenüber hat bisher keinen Unterschied bemerkt.\u003c/p>\n\u003cp>Ob das Projekt fortgesetzt wird, entscheidet der Rat im Frühjahr. Die Einnahmen decken bislang nur die laufenden Betriebskosten. Für eine bessere Schalldämmung müsste die Gemeinde zusätzlich Geld bereitstellen. Bevor der Rat darüber abstimmt, soll ein Gutachten klären, ob sich derselbe Effekt mit beweglichen Trennwänden günstiger erzielen lässt.\u003c/p>","q":"Was überraschte Nora Berg?","o":["Viele Gäste haben ohnehin einen kurzen Arbeitsweg.","Die meisten Gäste pendeln täglich in die Stadt.","Fast alle arbeiten lieber allein zu Hause."],"a":0,"tip":"Fast die Hälfte wohnt in der Nähe des eigenen Betriebs."},{"inst":"Lies den Artikel und wähle jeweils a, b oder c.","body":"\u003ch3>Ein Büro zwischen Bäckerei und Bahnhof\u003c/h3>\nAls die letzte Bankfiliale in Lindenau schloss, wollte die Gemeinde dort zunächst eine Beratungsstelle einrichten. Eine Umfrage brachte den Gemeinderat jedoch auf eine andere Idee. Viele Beschäftigte durften inzwischen an einzelnen Tagen von zu Hause aus arbeiten. Was ihnen fehlte, war ein ruhiger Platz für konzentriertes Arbeiten. Seit einem Jahr stehen deshalb im ehemaligen Schalterraum zwölf Schreibtische zur Verfügung.\n\u003cp>Für die Projektleiterin Nora Berg kam die größte Überraschung nach den ersten drei Monaten. „Wir hatten vor allem mit Menschen gerechnet, die sonst täglich in die Großstadt fahren.“ Tatsächlich aber wohnt fast die Hälfte der regelmäßigen Gäste nur wenige Straßen vom eigenen Betrieb entfernt. Sie kommen, weil sie im Großraumbüro ständig angesprochen werden. Andere schätzen gerade den Austausch beim Mittagessen, der ihnen zu Hause fehlt.\u003c/p>\n\u003cp>Anfangs konnte man spontan vorbeikommen. Als sich im Herbst mehrfach vor der Tür eine Schlange bildete, führte die Gemeinde ein Buchungssystem ein. Zehn Plätze lassen sich nun bis zu zwei Wochen im Voraus reservieren. Die übrigen beiden werden erst morgens vor Ort vergeben. Damit will Berg auch Menschen berücksichtigen, die erst kurzfristig erfahren, ob sie den Raum benötigen.\u003c/p>\n\u003cp>Eine positive Bilanz zieht auch die benachbarte Bäckerin. Obwohl sie mittags kaum mehr belegte Brötchen verkauft als früher, lohnt sich für sie inzwischen das Öffnen am Nachmittag. Die Arbeitsgruppen bestellen regelmäßig Kaffee und Kuchen. Auf den Umsatz anderer Geschäfte lässt sich diese Beobachtung allerdings kaum übertragen. Der Buchhändler gegenüber hat bisher keinen Unterschied bemerkt.\u003c/p>\n\u003cp>Ob das Projekt fortgesetzt wird, entscheidet der Rat im Frühjahr. Die Einnahmen decken bislang nur die laufenden Betriebskosten. Für eine bessere Schalldämmung müsste die Gemeinde zusätzlich Geld bereitstellen. Bevor der Rat darüber abstimmt, soll ein Gutachten klären, ob sich derselbe Effekt mit beweglichen Trennwänden günstiger erzielen lässt.\u003c/p>","q":"Wie berücksichtigt die Gemeinde kurzfristigen Bedarf?","o":["Reservierungen verfallen jeden Morgen.","Zwei Plätze sind nur online buchbar.","Zwei Plätze werden erst am jeweiligen Tag vor Ort vergeben."],"a":2,"tip":"Von zwölf Plätzen können nur zehn im Voraus gebucht werden."},{"inst":"Lies den Artikel und wähle jeweils a, b oder c.","body":"\u003ch3>Ein Büro zwischen Bäckerei und Bahnhof\u003c/h3>\nAls die letzte Bankfiliale in Lindenau schloss, wollte die Gemeinde dort zunächst eine Beratungsstelle einrichten. Eine Umfrage brachte den Gemeinderat jedoch auf eine andere Idee. Viele Beschäftigte durften inzwischen an einzelnen Tagen von zu Hause aus arbeiten. Was ihnen fehlte, war ein ruhiger Platz für konzentriertes Arbeiten. Seit einem Jahr stehen deshalb im ehemaligen Schalterraum zwölf Schreibtische zur Verfügung.\n\u003cp>Für die Projektleiterin Nora Berg kam die größte Überraschung nach den ersten drei Monaten. „Wir hatten vor allem mit Menschen gerechnet, die sonst täglich in die Großstadt fahren.“ Tatsächlich aber wohnt fast die Hälfte der regelmäßigen Gäste nur wenige Straßen vom eigenen Betrieb entfernt. Sie kommen, weil sie im Großraumbüro ständig angesprochen werden. Andere schätzen gerade den Austausch beim Mittagessen, der ihnen zu Hause fehlt.\u003c/p>\n\u003cp>Anfangs konnte man spontan vorbeikommen. Als sich im Herbst mehrfach vor der Tür eine Schlange bildete, führte die Gemeinde ein Buchungssystem ein. Zehn Plätze lassen sich nun bis zu zwei Wochen im Voraus reservieren. Die übrigen beiden werden erst morgens vor Ort vergeben. Damit will Berg auch Menschen berücksichtigen, die erst kurzfristig erfahren, ob sie den Raum benötigen.\u003c/p>\n\u003cp>Eine positive Bilanz zieht auch die benachbarte Bäckerin. Obwohl sie mittags kaum mehr belegte Brötchen verkauft als früher, lohnt sich für sie inzwischen das Öffnen am Nachmittag. Die Arbeitsgruppen bestellen regelmäßig Kaffee und Kuchen. Auf den Umsatz anderer Geschäfte lässt sich diese Beobachtung allerdings kaum übertragen. Der Buchhändler gegenüber hat bisher keinen Unterschied bemerkt.\u003c/p>\n\u003cp>Ob das Projekt fortgesetzt wird, entscheidet der Rat im Frühjahr. Die Einnahmen decken bislang nur die laufenden Betriebskosten. Für eine bessere Schalldämmung müsste die Gemeinde zusätzlich Geld bereitstellen. Bevor der Rat darüber abstimmt, soll ein Gutachten klären, ob sich derselbe Effekt mit beweglichen Trennwänden günstiger erzielen lässt.\u003c/p>","q":"Was berichtet die Bäckerin?","o":["Das Mittagsgeschäft hat deutlich zugelegt.","Die Nachfrage rechtfertigt längere Öffnungszeiten.","Auch der Buchladen profitiert vom Büro."],"a":1,"tip":"Die Bestellungen machen das Öffnen am Nachmittag rentabel."},{"inst":"Lies den Artikel und wähle jeweils a, b oder c.","body":"\u003ch3>Ein Büro zwischen Bäckerei und Bahnhof\u003c/h3>\nAls die letzte Bankfiliale in Lindenau schloss, wollte die Gemeinde dort zunächst eine Beratungsstelle einrichten. Eine Umfrage brachte den Gemeinderat jedoch auf eine andere Idee. Viele Beschäftigte durften inzwischen an einzelnen Tagen von zu Hause aus arbeiten. Was ihnen fehlte, war ein ruhiger Platz für konzentriertes Arbeiten. Seit einem Jahr stehen deshalb im ehemaligen Schalterraum zwölf Schreibtische zur Verfügung.\n\u003cp>Für die Projektleiterin Nora Berg kam die größte Überraschung nach den ersten drei Monaten. „Wir hatten vor allem mit Menschen gerechnet, die sonst täglich in die Großstadt fahren.“ Tatsächlich aber wohnt fast die Hälfte der regelmäßigen Gäste nur wenige Straßen vom eigenen Betrieb entfernt. Sie kommen, weil sie im Großraumbüro ständig angesprochen werden. Andere schätzen gerade den Austausch beim Mittagessen, der ihnen zu Hause fehlt.\u003c/p>\n\u003cp>Anfangs konnte man spontan vorbeikommen. Als sich im Herbst mehrfach vor der Tür eine Schlange bildete, führte die Gemeinde ein Buchungssystem ein. Zehn Plätze lassen sich nun bis zu zwei Wochen im Voraus reservieren. Die übrigen beiden werden erst morgens vor Ort vergeben. Damit will Berg auch Menschen berücksichtigen, die erst kurzfristig erfahren, ob sie den Raum benötigen.\u003c/p>\n\u003cp>Eine positive Bilanz zieht auch die benachbarte Bäckerin. Obwohl sie mittags kaum mehr belegte Brötchen verkauft als früher, lohnt sich für sie inzwischen das Öffnen am Nachmittag. Die Arbeitsgruppen bestellen regelmäßig Kaffee und Kuchen. Auf den Umsatz anderer Geschäfte lässt sich diese Beobachtung allerdings kaum übertragen. Der Buchhändler gegenüber hat bisher keinen Unterschied bemerkt.\u003c/p>\n\u003cp>Ob das Projekt fortgesetzt wird, entscheidet der Rat im Frühjahr. Die Einnahmen decken bislang nur die laufenden Betriebskosten. Für eine bessere Schalldämmung müsste die Gemeinde zusätzlich Geld bereitstellen. Bevor der Rat darüber abstimmt, soll ein Gutachten klären, ob sich derselbe Effekt mit beweglichen Trennwänden günstiger erzielen lässt.\u003c/p>","q":"Worauf wartet der Gemeinderat noch?","o":["Auf eine Prüfung einer preiswerteren Lösung für den Lärmschutz.","Auf die Zusage, dass die Gäste alle Umbaukosten tragen.","Auf eine neue Umfrage zur Zahl der Arbeitsplätze."],"a":0,"tip":"Das Gutachten soll die Wirkung und Kosten von Trennwänden klären."},{"inst":"Welche Anzeige passt? Jede Anzeige nur einmal. Falls nichts passt, wähle x. Mehrfach x ist möglich.","body":"","q":"Sie möchten eine alte Meldung aus der Lokalzeitung finden, ohne in die Stadt zu fahren.","o":["Radstation – Selbsthilfewerkstatt am Mittwochabend. Werkzeug und Anleitung kostenlos, Teile bitte selbst besorgen.","Bergsport – Geführte Wanderungen für Erwachsene. Hunde sind auf allen Touren willkommen. Eigene Anreise erforderlich.","Lernpunkt – Onlinekurse für Tabellenkalkulation mit Live-Unterricht dienstags ab 19 Uhr. Grundkenntnisse erforderlich.","Kulturpass – Jugendliche unter 18 besuchen städtische Museen gratis. Der Pass gilt nicht für Konzerte.","Nachbarschaft – Wir suchen Ehrenamtliche für wöchentliche Vorlesestunden in Seniorenheimen. Bücher werden gestellt.","Familienbad – Schwimmkurse für Anfänger von sechs bis zehn Jahren, ausschließlich in den Schulferien.","Atelier West – Töpfern für Familien am Sonntag. Kinder ab fünf nur in Begleitung. Material inklusive.","Stadtarchiv – Historische Ortszeitungen digital und von zu Hause aus kostenlos durchsuchbar. Anmeldung erforderlich.","Sprachbrücke – Tandemtreffen vor Ort jeden Donnerstag. Kein Unterricht, keine Prüfungen.","Radkurier – Fahrradreparatur mit Abholung zu Hause. Rückgabe innerhalb von drei Werktagen gegen Aufpreis.","Naturfreunde – Familienwanderung mit organisierter Busfahrt. Tiere dürfen nicht mitkommen.","Musikraum – Einzelunterricht am Klavier für Erwachsene ohne Vorkenntnisse, auch samstags.","Keine Anzeige passt"],"a":7,"tip":"Das Archiv ist online durchsuchbar."},{"inst":"Welche Anzeige passt? Jede Anzeige nur einmal. Falls nichts passt, wähle x. Mehrfach x ist möglich.","body":"","q":"Ihre Tochter ist fünf und möchte am Wochenende gemeinsam mit Ihnen etwas aus Ton gestalten.","o":["Radstation – Selbsthilfewerkstatt am Mittwochabend. Werkzeug und Anleitung kostenlos, Teile bitte selbst besorgen.","Bergsport – Geführte Wanderungen für Erwachsene. Hunde sind auf allen Touren willkommen. Eigene Anreise erforderlich.","Lernpunkt – Onlinekurse für Tabellenkalkulation mit Live-Unterricht dienstags ab 19 Uhr. Grundkenntnisse erforderlich.","Kulturpass – Jugendliche unter 18 besuchen städtische Museen gratis. Der Pass gilt nicht für Konzerte.","Nachbarschaft – Wir suchen Ehrenamtliche für wöchentliche Vorlesestunden in Seniorenheimen. Bücher werden gestellt.","Familienbad – Schwimmkurse für Anfänger von sechs bis zehn Jahren, ausschließlich in den Schulferien.","Atelier West – Töpfern für Familien am Sonntag. Kinder ab fünf nur in Begleitung. Material inklusive.","Stadtarchiv – Historische Ortszeitungen digital und von zu Hause aus kostenlos durchsuchbar. Anmeldung erforderlich.","Sprachbrücke – Tandemtreffen vor Ort jeden Donnerstag. Kein Unterricht, keine Prüfungen.","Radkurier – Fahrradreparatur mit Abholung zu Hause. Rückgabe innerhalb von drei Werktagen gegen Aufpreis.","Naturfreunde – Familienwanderung mit organisierter Busfahrt. Tiere dürfen nicht mitkommen.","Musikraum – Einzelunterricht am Klavier für Erwachsene ohne Vorkenntnisse, auch samstags.","Keine Anzeige passt"],"a":6,"tip":"Das Atelier erlaubt begleitete Kinder ab fünf."},{"inst":"Welche Anzeige passt? Jede Anzeige nur einmal. Falls nichts passt, wähle x. Mehrfach x ist möglich.","body":"","q":"Sie möchten Ihr Rad nicht transportieren und die Reparatur einem Fachmann überlassen.","o":["Radstation – Selbsthilfewerkstatt am Mittwochabend. Werkzeug und Anleitung kostenlos, Teile bitte selbst besorgen.","Bergsport – Geführte Wanderungen für Erwachsene. Hunde sind auf allen Touren willkommen. Eigene Anreise erforderlich.","Lernpunkt – Onlinekurse für Tabellenkalkulation mit Live-Unterricht dienstags ab 19 Uhr. Grundkenntnisse erforderlich.","Kulturpass – Jugendliche unter 18 besuchen städtische Museen gratis. Der Pass gilt nicht für Konzerte.","Nachbarschaft – Wir suchen Ehrenamtliche für wöchentliche Vorlesestunden in Seniorenheimen. Bücher werden gestellt.","Familienbad – Schwimmkurse für Anfänger von sechs bis zehn Jahren, ausschließlich in den Schulferien.","Atelier West – Töpfern für Familien am Sonntag. Kinder ab fünf nur in Begleitung. Material inklusive.","Stadtarchiv – Historische Ortszeitungen digital und von zu Hause aus kostenlos durchsuchbar. Anmeldung erforderlich.","Sprachbrücke – Tandemtreffen vor Ort jeden Donnerstag. Kein Unterricht, keine Prüfungen.","Radkurier – Fahrradreparatur mit Abholung zu Hause. Rückgabe innerhalb von drei Werktagen gegen Aufpreis.","Naturfreunde – Familienwanderung mit organisierter Busfahrt. Tiere dürfen nicht mitkommen.","Musikraum – Einzelunterricht am Klavier für Erwachsene ohne Vorkenntnisse, auch samstags.","Keine Anzeige passt"],"a":9,"tip":"Die Werkstatt holt das Rad ab."},{"inst":"Welche Anzeige passt? Jede Anzeige nur einmal. Falls nichts passt, wähle x. Mehrfach x ist möglich.","body":"","q":"Ihr achtjähriger Sohn soll während der Schulzeit jede Woche schwimmen lernen.","o":["Radstation – Selbsthilfewerkstatt am Mittwochabend. Werkzeug und Anleitung kostenlos, Teile bitte selbst besorgen.","Bergsport – Geführte Wanderungen für Erwachsene. Hunde sind auf allen Touren willkommen. Eigene Anreise erforderlich.","Lernpunkt – Onlinekurse für Tabellenkalkulation mit Live-Unterricht dienstags ab 19 Uhr. Grundkenntnisse erforderlich.","Kulturpass – Jugendliche unter 18 besuchen städtische Museen gratis. Der Pass gilt nicht für Konzerte.","Nachbarschaft – Wir suchen Ehrenamtliche für wöchentliche Vorlesestunden in Seniorenheimen. Bücher werden gestellt.","Familienbad – Schwimmkurse für Anfänger von sechs bis zehn Jahren, ausschließlich in den Schulferien.","Atelier West – Töpfern für Familien am Sonntag. Kinder ab fünf nur in Begleitung. Material inklusive.","Stadtarchiv – Historische Ortszeitungen digital und von zu Hause aus kostenlos durchsuchbar. Anmeldung erforderlich.","Sprachbrücke – Tandemtreffen vor Ort jeden Donnerstag. Kein Unterricht, keine Prüfungen.","Radkurier – Fahrradreparatur mit Abholung zu Hause. Rückgabe innerhalb von drei Werktagen gegen Aufpreis.","Naturfreunde – Familienwanderung mit organisierter Busfahrt. Tiere dürfen nicht mitkommen.","Musikraum – Einzelunterricht am Klavier für Erwachsene ohne Vorkenntnisse, auch samstags.","Keine Anzeige passt"],"a":12,"tip":"F bietet ausschließlich Ferienkurse an."},{"inst":"Welche Anzeige passt? Jede Anzeige nur einmal. Falls nichts passt, wähle x. Mehrfach x ist möglich.","body":"","q":"Sie arbeiten bereits mit Tabellen und möchten sich abends von zu Hause aus weiterbilden.","o":["Radstation – Selbsthilfewerkstatt am Mittwochabend. Werkzeug und Anleitung kostenlos, Teile bitte selbst besorgen.","Bergsport – Geführte Wanderungen für Erwachsene. Hunde sind auf allen Touren willkommen. Eigene Anreise erforderlich.","Lernpunkt – Onlinekurse für Tabellenkalkulation mit Live-Unterricht dienstags ab 19 Uhr. Grundkenntnisse erforderlich.","Kulturpass – Jugendliche unter 18 besuchen städtische Museen gratis. Der Pass gilt nicht für Konzerte.","Nachbarschaft – Wir suchen Ehrenamtliche für wöchentliche Vorlesestunden in Seniorenheimen. Bücher werden gestellt.","Familienbad – Schwimmkurse für Anfänger von sechs bis zehn Jahren, ausschließlich in den Schulferien.","Atelier West – Töpfern für Familien am Sonntag. Kinder ab fünf nur in Begleitung. Material inklusive.","Stadtarchiv – Historische Ortszeitungen digital und von zu Hause aus kostenlos durchsuchbar. Anmeldung erforderlich.","Sprachbrücke – Tandemtreffen vor Ort jeden Donnerstag. Kein Unterricht, keine Prüfungen.","Radkurier – Fahrradreparatur mit Abholung zu Hause. Rückgabe innerhalb von drei Werktagen gegen Aufpreis.","Naturfreunde – Familienwanderung mit organisierter Busfahrt. Tiere dürfen nicht mitkommen.","Musikraum – Einzelunterricht am Klavier für Erwachsene ohne Vorkenntnisse, auch samstags.","Keine Anzeige passt"],"a":2,"tip":"Der Onlinekurs setzt Grundkenntnisse voraus."}]
+const catalog={"A1":["Der erste Kurstag","Besuch am Wochenende","Einkaufen und kochen","Ein neues Zimmer","Sport und Freizeit"],"A2":["Der neue Arbeitsplatz","Unterwegs am See","Nachbarn und Pakete","Ein Kurs für die ganze Familie","Eine Einladung organisieren"],"B1":["Mobil zur Arbeit","Ein Wochenende im Verein","Eine Wohnung mit Garten","Weiterbildung neben dem Beruf","Nachhaltig einkaufen"]}
+let person=null,users=[],page=0,search='',pos=0,target=sessionStorage.getItem('dp:target')||''
+const back=()=>'<a href="/">← Alle Niveaus</a>'
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const role=u=>u.role==='owner'?'Inhaberin · Pro':u.pro?'Pro':'Mitglied'
+function err(s){$('status').textContent=s}
+async function api(endpoint,data){
+ const r=await fetch('/api/'+endpoint,{cache:'no-store',...(data?{method:'POST',headers:{'Content-Type':'application/json','X-DeutschPilot':'1'},body:JSON.stringify(data)}:{})})
+ const v=await r.json()
+ if(!r.ok)throw Error(v.error||'Bitte versuche es noch einmal.')
+ return v
+}
+function go(hash){if(location.hash===hash)render();else location.hash=hash}
+function notify(){localStorage.setItem('dp:auth',String(Date.now()))}
+function routeTarget(){
+ const t=sessionStorage.getItem('dp:target')||''
+ sessionStorage.removeItem('dp:target')
+ if(/^#(A1|A2|B1)$/.test(t))return go(t)
+ if(t==='/b2'||t==='/b2?weiter=1')return location.assign(t)
+ go('#home')
+}
+function header(){
+ $('actions').innerHTML=person?'<a href="#home">Alle Niveaus</a> <a class="button" href="#konto">Mein Konto'+(person.pro?' · Pro':'')+'</a><button onclick="logout()">Abmelden</button>':'<a href="#login">Anmelden</a><a href="#register" class="button primary">Kostenlos registrieren</a>'
+}
+async function logout(){
+ try{await api('logout',{});notify();sessionStorage.removeItem('dp:target');location.replace('/')}catch(e){err(e.message)}
+}
+function landing(){
+ const levels=[['A1','Erste Schritte','Einkaufen, Termine und einfache Nachrichten'],['A2','Im Alltag','Reisen, Wohnen und Gespräche bei der Arbeit'],['B1','Selbstständig','Erfahrungen, Meinungen und formelle E-Mails'],['B2','Fortgeschritten','Längere Texte, Interviews und Argumentation']]
+ const resume=person&&sessionStorage.getItem('dp:continue')==='1'
+ A.innerHTML='<section class="banner"><div><span class="eyebrow">DeutschPilot &nbsp; / &nbsp; A1 – B2</span><h1>'+(person?'Was möchtest du heute üben?':'Deutsch üben. Schritt für Schritt.')+'</h1><p>'+(person?'Wähle dein Niveau und einen Modelltest. Deine Übungen und Entwürfe bleiben in diesem Browser.':'Teste die ersten 15 Aufgaben im B2-Basistraining ohne Konto. Mit einem kostenlosen Konto kannst du auf allen vier Niveaus weiterlernen.')+'</p><div class="actions">'+(person?'<a class="button primary" href="'+(resume?'/b2?weiter=1':'#stufen')+'">'+(resume?'Weiter mit Aufgabe 16':'Niveau wählen')+' ↓</a><a class="button light" href="#konto">Mein Konto</a>':'<a href="#probe" class="button primary">15 Aufgaben testen →</a><a href="#login" class="button light">Anmelden</a>')+'</div></div><div><div class="row"><b>35</b><span>Modelltests</span></div><div class="row"><b>A1 – B2</b><span>4 Niveaus</span></div><div class="row"><b>8</b><span>Hilfesprachen</span></div></div></section><div class="row"><h2 id="stufen">Dein Sprachniveau</h2><small>'+(person?esc(person.name)+' · '+role(person):'Alle Modelltests mit kostenlosem Konto')+'</small></div><div class="levels">'+levels.map(([l,t,d])=>'<a href="'+(l==='B2'?'/b2':'#'+l)+'" '+(person?'':'onclick="lock(event)"')+'><span class="leveltag">'+l+'</span><span>'+t+'</span><small>'+d+'</small><strong>'+(l==='B2'?'20':'5')+' Modelltests →</strong></a>').join('')+'</div><article><h2>So lernst du mit DeutschPilot</h2><p>Wähle einen Test, lies die Aufgaben und höre dir die Aufnahmen an. Nach der Abgabe kannst du deine Antworten mit den Lösungen vergleichen. Die Hilfe oben erklärt dir das Training in deiner Sprache.</p><p>Mit Pro erhältst du zusätzlich KI-Feedback zu deinen B2-Briefen und einen persönlichen B2-Lernplan.</p></article>'
+ if(location.hash==='#stufen')$('stufen').scrollIntoView()
+}
+function lock(e){e.preventDefault();sessionStorage.setItem('dp:target',e.currentTarget.getAttribute('href'));go('#register')}
+function listLevel(l){
+ A.innerHTML=back()+'<h1>'+l+' · Modelltests</h1><p>Lesen, Hören, Schreiben und Sprechen'+(l==='B1'?' mit Sprachbausteinen':'')+'. Die Aufgaben sind unabhängig entwickelt. Für das Hörtraining brauchst du eine deutsche Stimme auf deinem Gerät.</p>'+catalog[l].map((t,j)=>{
+ const s=JSON.parse(localStorage.getItem('course:'+person.id+':'+l+'-'+(j+1))||'null')
+ return '<article class="row"><div><span class="eyebrow">'+l+' · Modelltest 0'+(j+1)+'</span><h2>'+esc(t)+'</h2><small>'+(s?.done?'Abgegeben · Ergebnis ansehen':s?'In Arbeit':'Noch offen')+'</small></div><a class="button primary" href="/test/'+l+'/'+(j+1)+'">'+(s?.done?'Ergebnis':s?'Weiter':'Öffnen')+' →</a></article>'
+ }).join('')
+}
+function samplePage(){
+ const answers=JSON.parse(sessionStorage.getItem('dp:probe')||'{}')
+ const done=pos===15
+ const q=sample[pos]
+ if(done){
+  const n=sample.filter((x,i)=>x.a===answers[i]).length
+  sessionStorage.setItem('dp:continue','1')
+  sessionStorage.setItem('dp:target','/b2?weiter=1')
+  A.innerHTML='<article><span class="eyebrow">B2 · Probetraining</span><h1>'+n+' von 15 richtig</h1><p>Ab Aufgabe 16 brauchst du ein kostenloses Konto. Deine bisherigen Antworten kannst du in diesem Tab mitnehmen.</p><div class="actions">'+(person?'<a class="button primary" href="/b2?weiter=1">Weiter mit Aufgabe 16 →</a>':'<a class="button primary" href="#register">Kostenlos registrieren →</a><a href="#login">Schon ein Konto? Anmelden</a>')+'</div></article><article><h2>Lösungen</h2>'+sample.map((x,i)=>'<p class="'+(x.a===answers[i]?'ok':'bad')+'">'+(i+1)+' · '+(x.a===answers[i]?'✓ ':'✗ ')+esc(x.o[x.a])+'<br><small>'+esc(x.tip)+'</small></p>').join('')+'<button onclick="jump(0)">Erneut ansehen</button></article>'
+  return
+ }
+ if(!q)return
+ view='quiz'
+ A.innerHTML='<div style="max-width:780px;margin:auto">'+back()+'<article><div class="row"><b>Probetraining · B2</b><span>Aufgabe '+(pos+1)+' / 15</span></div><progress max="15" value="'+(pos+1)+'"></progress><p>'+esc(q.inst)+'</p>'+(q.body?'<details open><summary>Lesetext</summary><div class="stem">'+esc(q.body)+'</div></details>':'')+'<div class="stem">'+esc(q.q)+'</div>'+q.o.map((t,i)=>'<label class="option"><input type="radio" name="probe" onchange="pickSample('+i+')" '+(answers[pos]===i?'checked':'')+'><span>'+esc(t)+'</span></label>').join('')+'<div class="row"><button '+(pos?'':'disabled')+' onclick="jump(pos-1)">← Zurück</button><button class="primary" onclick="jump(pos+1)">'+(pos===14?'Auswerten':'Weiter →')+'</button></div></article></div>'
+}
+function jump(i){pos=Math.min(15,Math.max(i,0));samplePage();scrollTo(0,0)}
+function pickSample(i){const a=JSON.parse(sessionStorage.getItem('dp:probe')||'{}');a[pos]=i;sessionStorage.setItem('dp:probe',JSON.stringify(a))}
+const newPassword='<label for="password">Neues Passwort</label><input id="password" name="password" type="password" required autocomplete="new-password" minlength="12" maxlength="128"><small>12 bis 128 Zeichen. Bitte wähle ein eigenes Passwort.</small><label for="repeat">Passwort wiederholen</label><input id="repeat" name="repeat" type="password" required autocomplete="new-password" minlength="12" maxlength="128">'
+const currentPassword='<label for="current">Aktuelles Passwort</label><input id="current" type="password" name="current" required autocomplete="current-password">'
+function authForm(action){
+ const [title,subtitle,button]=({
+ login:['Anmelden','Willkommen zurück.','Anmelden'],
+ register:['Kostenlos registrieren','Alle 35 Modelltests und das B2-Basistraining. Ohne Abo und ohne E-Mail.','Konto erstellen'],
+ recover:['Passwort zurücksetzen','Nutze den Code, den du bei der Registrierung erhalten hast.','Neues Passwort speichern'],
+ owner:['Zugang aktivieren','Einmalige Einrichtung für das reservierte Inhaberkonto mit Pro-Zugang.','Zugang aktivieren'],
+ change:['Passwort ändern','Alle anderen Sitzungen und der alte Wiederherstellungscode werden ungültig.','Passwort ändern'],
+ delete:['Konto löschen','Dein Konto und alle aktiven Sitzungen werden endgültig gelöscht. Deine lokalen Übungsdaten auf diesem Gerät werden ebenfalls entfernt.','Konto endgültig löschen']
+ })[action]
+ const normal=!['change','delete'].includes(action)
+ A.innerHTML='<div class="narrow">'+back()+'<article><span class="eyebrow">DeutschPilot · Konto</span><h1>'+title+'</h1><p>'+subtitle+'</p><form id="auth" method="post">'+(normal?'<label for="name">Benutzername</label><input id="name" name="name" required minlength="3" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" '+(action==='owner'?'readonly value="deutschpilot"':'')+'>'+(action==='register'?'<small>3–32 Zeichen. Bitte wähle ein Pseudonym, keine E-Mail-Adresse.</small>':''):currentPassword)+(['owner','recover'].includes(action)?'<label for="code">'+(action==='owner'?'Aktivierungscode':'Wiederherstellungscode')+'</label><input type="password" id="code" name="code" required autocomplete="off" spellcheck="false">':'')+(action==='login'?'<label for="password">Passwort</label><input id="password" name="password" type="password" required autocomplete="current-password">':action==='delete'?'<label for="confirm">Gib zur Bestätigung deinen Benutzernamen ein</label><input id="confirm" name="confirm" required>':newPassword)+(action==='register'?'<p><small>Serverseitig speichern wir deinen Benutzernamen, einen Passwort-Prüfwert und Kontodaten. <a href="#daten" target="_blank" rel="noopener">Mehr zum Datenschutz</a></small></p>':'')+'<p class="status" id="formError" role="alert"></p><button type="submit" class="primary">'+button+'</button></form>'+(action==='login'?'<p><a href="#recover">Passwort vergessen?</a></p><a href="#register">Kostenlos registrieren</a>':normal?'<a href="#login">Zur Anmeldung</a>':'<a href="#konto">Abbrechen</a>')+'</article></div>'
+ $('auth').onsubmit=async e=>{
+  e.preventDefault();const f=e.currentTarget,msg=$('formError'),btn=f.querySelector('button')
+  const d=Object.fromEntries(new FormData(f))
+  if('repeat' in d&&d.password!==d.repeat){msg.textContent='Die Passwörter stimmen nicht überein.';return}
+  delete d.repeat
+  if(action==='delete'&&!confirm('Konto für immer löschen?'))return
+  btn.disabled=true;msg.textContent='Bitte warten …'
+  try{
+   const r=await api(action,d)
+   f.reset();notify()
+   if(action==='delete'){
+    for(let k of Object.keys(localStorage))if(k.startsWith('dp:'+person.id+':')||k.startsWith('course:'+person.id+':'))localStorage.removeItem(k)
+    location.replace('/');return
+   }
+   person=r.user;header()
+   if(!r.recovery)return routeTarget()
+   history.replaceState(null,'','/#konto')
+   A.innerHTML='<div class="narrow"><article><span class="eyebrow">'+role(person)+'</span><h1>Konto bereit</h1><p>Benutzername <b>'+esc(person.name)+'</b></p><p>Speichere diesen persönlichen Wiederherstellungscode sicher, zum Beispiel im Passwortmanager. Du siehst ihn nur einmal. Damit kannst du ein vergessenes Passwort zurücksetzen.</p><label for="recovery">Wiederherstellungscode</label><input id="recovery" readonly autocomplete="off"><div class="actions"><button onclick="copyCode(this)">Code kopieren</button><button class="primary" onclick="routeTarget()">Zum Training →</button></div></article></div>'
+   $('recovery').value=r.recovery;scrollTo(0,0)
+  }catch(x){msg.textContent=x.message;btn.disabled=false}
+ }
+}
+async function copyCode(el){try{await navigator.clipboard.writeText($('recovery').value);el.textContent='Kopiert'}catch{$('recovery').select();el.textContent='Bitte manuell kopieren'}}
+function account(){
+ A.innerHTML=back()+'<article><span class="eyebrow">Mein Konto</span><h1>'+esc(person.name)+'</h1><span class="badge">'+role(person)+'</span><p>'+(person.pro?'Alle Modelltests, KI-Briefkorrektur und KI-Lernplan für B2 sind freigeschaltet.':'Alle Modelltests sind freigeschaltet.')+'</p><div class="actions"><a href="#change">Passwort ändern</a><button onclick="logout()">Abmelden</button>'+(person.role==='owner'?'':'<a href="#delete">Konto löschen</a>')+'</div></article>'+(person.role==='owner'?'<article><div class="row"><h2>Mitglieder</h2><button onclick="members()">Aktualisieren</button></div><div id="counts" class="numbers"></div><p><small>Ohne dein Inhaberkonto. Die Statistik beginnt mit dem Start der Registrierung.</small></p><form id="find"><label for="findName">Benutzername suchen</label><div class="row"><input id="findName" style="flex:1" maxlength="32"><button>Suchen</button></div></form><div id="users"></div><small>Eine Pro-Freischaltung löst keine Zahlung aus.</small></article>':'')
+ if(person.role==='owner'){
+  $('find').onsubmit=e=>{e.preventDefault();search=$('findName').value;page=0;members()}
+  page=0;search='';members()
+ }
+}
+async function members(){
+ try{
+  const v=await api('members?page='+page+'&name='+encodeURIComponent(search))
+  if(!$('counts'))return
+  users=v.users
+  $('counts').innerHTML=[['total','Registriert'],['recent','Neu · 7 Tage'],['active','Aktiv · 30 Tage'],['pro','Pro']].map(([k,t])=>'<div><b>'+v.counts[k]+'</b>'+t+'</div>').join('')
+  $('users').innerHTML=(users.length?users.map((u,i)=>'<div class="row member"><div><b>'+esc(u.name)+'</b><small>'+new Date(u.created).toLocaleDateString('de-DE')+' · '+(u.role==='pro'?'Pro':'Mitglied')+'</small></div><button onclick="setRole('+i+')">'+(u.role==='pro'?'Pro beenden':'Pro freischalten')+'</button></div>').join(''):'<p>Keine Mitglieder gefunden.</p>')+'<p>'+(page?'<button onclick="page--;members()">Zurück</button>':'')+(v.more?'<button onclick="page++;members()">Weiter</button>':'')+'</p>'
+ }catch(e){err(e.message)}
+}
+async function setRole(i){
+ const u=users[i],active=u.role==='pro'
+ if(!confirm('Pro für „'+u.name+'“ '+(active?'beenden':'freischalten')+'?'))return
+ try{await api('role',{name:u.name,id:u.id,role:active?'member':'pro'});await members()}catch(e){err(e.message)}
+}
+function privacy(){
+ A.innerHTML=back()+'<article><h1>Deine Daten</h1><p>Für die Probe ist kein Konto erforderlich. Deine Antworten bleiben für diesen Tab erhalten. Wähle bei der Registrierung ein Pseudonym. Wir brauchen weder E-Mail-Adresse noch Klarnamen.</p><p>Für Anmeldung und Mitgliedschaft speichert DeutschPilot bei Cloudflare den Benutzernamen, Prüfwerte für Passwort und Wiederherstellungscode, Kontokennung, Berechtigungen, Anmeldesitzungen sowie Registrierung und letzte Nutzung. Zur Begrenzung von Anmeldeversuchen nutzen wir kurzzeitig gehashte Kennungen aus Netzwerkadresse oder Benutzername. Die Kontoverwaltung sieht Nutzernamen, Registrierungsdaten und Mitgliedsstatus.</p><p>Das notwendige Sitzungscookie gilt bis zur Abmeldung, maximal 30 Tage. Fortschritt und Texte bleiben in diesem Browser. Nutze auf gemeinsam verwendeten Geräten ein eigenes Browserprofil. In „Mein Konto“ kannst du dein Konto löschen. Entferne auf anderen Geräten bei Bedarf die Websitedaten.</p><p>Nur wenn du die KI-Funktion aufrufst, wird dein Brief mit der Aufgabe bzw. dein Lernstand mit Zeitbudget zur Verarbeitung an Cloudflare Workers AI übertragen. Verwende keine persönlichen Daten. KI-Ergebnisse können Fehler enthalten.</p></article>'
+}
+function render(){
+ const k=location.hash.slice(1)
+ view='home';err('');header();scrollTo(0,0)
+ if(k==='daten')return privacy()
+ if(k==='probe')return samplePage()
+ if(!person&&['login','register','recover','owner'].includes(k))return authForm(k)
+ if(['A1','A2','B1'].includes(k)){if(!person){sessionStorage.setItem('dp:target','#'+k);return authForm('register')}return listLevel(k)}
+ if(person&&['change','delete'].includes(k))return authForm(k)
+ if(k==='konto')return person?account():authForm('login')
+ landing()
+}
+window.onhashchange=render
+window.addEventListener('storage',e=>{if(e.key==='dp:auth')location.reload()})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+api('me').then(r=>{person=r.user;render()}).catch(()=>{render();err('Der Kontodienst ist nicht erreichbar. Die Probe ist verfügbar.')})
+
+</script></html>

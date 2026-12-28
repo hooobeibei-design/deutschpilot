@@ -1,0 +1,788 @@
+<!doctype html><html lang="de"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Übe Deutsch auf B2-Niveau mit 20 Modelltests für Lesen, Sprachbausteine, Hören und Schreiben. Mit Lernplan und Hilfe in acht Sprachen."><meta name="theme-color" content="#2044ca"><title>DeutschPilot · Deutsch B2 üben</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#142e50;font:16px/1.55 system-ui}header{background:white;border-bottom:1px solid #dfe6ef}nav,main{max-width:1160px;margin:auto;padding:16px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:21px;letter-spacing:-.6px}button,input,textarea,select{font:inherit;border:1px solid #cedbeb;border-radius:10px;padding:10px 14px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,.selected{background:#e2efff;border-color:#457aec}.primary{background:#245bc5;color:white;border-color:transparent}.primary:hover{background:#173f90}article{border:1px solid #dae4f1;background:white;border-radius:18px;padding:24px;margin:12px 0}small{font-size:13px;font-weight:600;color:#526b86}h1{font-size:clamp(28px,4vw,47px);line-height:1.13;letter-spacing:-1px;margin:15px 0}h2,h3{line-height:1.3;margin:10px 0 16px}.grid,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}.pair{grid-template-columns:1.12fr 1fr}.source{position:relative;white-space:pre-line;line-height:1.74;max-height:65vh;overflow:auto}.pick{display:block;width:100%;margin:7px 0;text-align:left;font-weight:400}.ok{color:#08745a}.bad{color:#b43e27}.num{width:44px;padding:8px 0;margin:3px}.marked{box-shadow:inset 0 -4px #f4ac34}.active{outline:2px solid #245bc5}.bar{position:sticky;top:0;background:#f2f6fb;padding:8px 0;z-index:2}details{margin:10px 0}summary{cursor:pointer;font-weight:600}mark{background:#fff1b1}textarea{width:100%;min-height:300px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}footer{text-align:center;padding:30px;font-size:13px}progress{width:100%;accent-color:#2872d7;height:8px}#msg{color:#a03922}button:disabled{opacity:.55}dialog{border:none;border-radius:16px;max-width:min(440px,93vw);color:inherit}dialog::backdrop{background:#13274866}@media(max-width:740px){.pair{display:block}.source{max-height:34vh}article{padding:16px}button{padding:9px}main{padding:10px}.bar{font-size:14px}nav{padding:10px}.grid{gap:0}}
+select{width:100%;margin:8px 0;white-space:normal}.question{padding:14px 0;border-bottom:1px solid #e1e9f4}.flag{float:right;padding:0 10px;color:#946500;font-size:21px}.floating{position:fixed;z-index:20}.tabs{display:flex;gap:6px;overflow:auto;margin:8px 0 20px}.tabs button{flex:none;font-size:14px}.sheet .source{position:sticky;top:76px;max-height:calc(100vh - 106px)}.answers{margin-top:12px}.question label{display:inline-block;padding:10px 0}mark{padding:2px 4px}article{min-width:0}nav{justify-content:flex-start}nav strong{margin-right:auto}.sheet .pair{align-items:start}@media(max-width:740px){.sheet .source{max-height:32vh;top:62px;z-index:1;box-shadow:0 6px 12px #16365412}nav{font-size:14px}nav strong{width:100%}.tabs button{padding:8px}.question{scroll-margin-top:44vh}} .signal{border-radius:10px;background:#ffedb5;color:#664000;font-weight:700;padding:10px 12px;margin:6px 0}.signal.playing{background:#ddebff;color:#133f81}.signal.ended{background:#d5f7e9;color:#095744}.signal.paused,.signal.error{background:#ffe5db;color:#842400}#clock{font-variant-numeric:tabular-nums}.bar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar button{margin:0}.bar [hidden]{display:none}
+.testgrid{display:grid}.testtile{text-align:left;display:flex;flex-direction:column}.testtile span{font-size:13px;font-weight:400}
+:root{--accent:#2044ca;--ink:#12284a;--muted:#4b617c;--rule:#d8e2f0;--paper:#f5f8fc}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{min-height:44px}
+button,input,textarea,select{border-color:#cdd9e9}
+button{transition:background .14s,color .14s,border-color .14s;line-height:1.35}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #477cf2;outline-offset:3px}
+button:disabled{cursor:default}
+.primary{background:var(--accent)}
+nav,main{max-width:1192px;padding:18px 24px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;padding-block:13px}
+nav .logo,nav .help,nav .links{display:flex;align-items:center;gap:9px}
+nav .logo,nav .links button{border:none;background:none;white-space:nowrap}
+nav .logo{font-size:21px;font-weight:780;letter-spacing:-.7px;padding:0;justify-self:start}
+nav .links{gap:4px;justify-content:center}
+nav .links button{padding:9px 13px;color:var(--muted);font-size:15px}
+nav .links button[aria-current],nav .links button:hover{background:#edf2ff;color:#183fb8}
+nav .help{justify-self:end;padding:8px 11px;font-size:14px}
+#guideCode{color:var(--accent);font-size:12px}
+#guide{padding:22px;width:540px;max-width:94vw;max-height:88dvh}
+#guide::backdrop{background:#0b1c42a8}
+#guide .row{font-weight:700}#guide .row button{padding:2px 12px;font-size:22px;border:none}
+#guide select{background:#f5f8ff}#guideContent{text-align:start;overflow-wrap:anywhere}
+#guideContent[dir=rtl]{font-size:18px;line-height:1.8}
+#guide details{border-top:1px solid var(--rule);margin:0;padding:11px 0}
+#guide summary{color:#193fae}#guide details p{margin:8px 0 0}
+#guide form{margin-top:14px}
+.guideChoice{display:block;color:var(--accent);margin:10px 0 12px;padding:5px 0;border:none;text-align:left;background:none}
+.guideChoice:hover{text-decoration:underline}
+.launch{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:32px 38px;border-radius:22px;background:linear-gradient(112deg,#112957,#1e3eaf 64%,#2248d2);color:white;margin:8px 0 26px}
+.launch small,article>small:first-child{font-size:12px;letter-spacing:1.05px;font-weight:680}
+.launch small{color:#dee7ff}
+.launch h1{font-size:clamp(34px,4vw,47px);letter-spacing:-1.6px;margin:12px 0 8px}
+.lead p{margin:0 0 23px;color:#e3ebff}
+.startButtons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.startButtons button{color:white;background:transparent;border-color:#95ade9;padding:12px 16px}
+.startButtons button:hover{background:#ffffff19}
+.startButtons .primary{font-weight:720;color:#162c50;background:#ffdd5f;border-color:#ffdd5f}
+.startButtons .primary:hover{background:#ffe897}
+.lead #time{color:#ffe784}
+.lead .startButtons+p{margin:12px 0 0}
+.blocks{display:grid;gap:8px}
+.blocks small{display:none}
+.blocks button{display:grid;grid-template-columns:28px 1fr auto 20px;align-items:center;gap:12px;border:0;border-radius:12px;font-size:16px;text-align:left;color:var(--ink);padding:12px 17px}
+.blocks button:hover{background:#edf3ff}
+.indexNo,.blocks button span:last-child{color:var(--accent);font-size:15px;font-weight:700}
+.blocks button span:last-child{font-size:20px;line-height:1}
+.blocks em,.mins{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.blocks em{display:block;font-weight:400;font-style:normal;margin-top:3px}
+.library{scroll-margin:20px;margin:0 0 18px}
+.library h2{margin:0;font-size:25px;letter-spacing:-.6px}
+.library .row>span{font-size:14px;font-weight:550;color:var(--muted)}
+.library p{margin:5px 0 14px;font-size:15px;color:var(--muted)}
+.testgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.testtile{position:relative;justify-content:center;padding:11px 12px;gap:4px;min-width:0;min-height:77px;border-radius:12px}
+.testtile b{font-size:15px;letter-spacing:-.26px}
+.testtile span{color:var(--muted);font-variant-numeric:tabular-nums}
+.testtile.selected{outline:0;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#163eb4;background:#e8efff}
+.testtile.selected span{font-weight:600;color:#193fae}
+.testtile:focus-visible{outline:3px solid #477cf2}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.overview article,.training article{margin:0 0 16px}
+article{overflow-wrap:anywhere}
+article>small:first-child{display:block;color:#365478}
+article :is(p,li),.library,.launch{line-height:1.52}
+article :is(input[type=password],input[type=number]){margin:5px 6px 6px 0}
+article :is(input[type=checkbox],input[type=radio]){min-height:unset;accent-color:var(--accent)}
+article summary{min-height:32px}
+article details input[type=file]{font-size:14px}
+.question label{margin-inline-end:18px}
+.question select{min-width:0}
+.source{overflow-wrap:anywhere}
+progress{accent-color:var(--accent)}
+.bar{background:var(--paper)}
+a{color:var(--accent)}
+.tip{border-inline-start:3px solid #93adf8;background:#f2f6ff;padding:11px 14px;margin:8px 0}
+footer{color:var(--muted);padding:14px 18px 30px}
+#key{display:inline-block}
+@media(max-width:1050px){
+ .testgrid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+ .launch{gap:22px;padding:24px}
+ .blocks button{padding-inline:13px;gap:7px}
+ nav{grid-template-columns:auto 1fr auto}
+ nav .links button{padding-inline:8px}
+}
+@media(max-width:870px){
+ nav{grid-template-columns:1fr auto;gap:8px;padding:10px 18px}
+ nav .links{grid-area:2/1/3/3;justify-content:flex-start;flex-wrap:wrap}
+ nav .links button{min-height:40px}
+ .launch{grid-template-columns:1fr;gap:18px}
+ .lead p{margin-bottom:14px}
+ .blocks button{grid-template-columns:28px 1fr auto 20px}
+ .overview{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+}
+@media(max-width:650px){
+ main{padding:9px 12px}nav{padding:8px 12px 6px}
+ nav .logo{font-size:19px}nav .logo svg{width:33px;height:33px}
+ nav .links{gap:1px;justify-content:space-between}
+ nav .links button{padding:6px 4px;min-height:38px;font-size:clamp(12px,3.35vw,15px);letter-spacing:-.3px}
+ nav .help{min-height:39px;padding:6px 9px;gap:6px}
+ .launch{padding:18px 14px 14px;margin:4px 0 22px;border-radius:16px}
+ .lead{padding-inline:3px}
+ .lead p,.library p,.library .row>span{font-size:13px}
+ .launch h1{font-size:32px;letter-spacing:-1px;margin-block:7px 5px}
+ .startButtons{gap:7px}
+ .startButtons button{font-size:14px;padding:10px 12px}
+ .launch small{font-size:11px}
+ .blocks button{padding:9px 11px;grid-template-columns:21px minmax(0,1fr) auto 15px;gap:7px;font-size:14px}
+ .blocks em,.mins{font-size:12px}
+ .indexNo{font-size:13px}
+ .library h2{font-size:21px}
+ .testgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .testtile{padding:9px 7px;min-height:66px;gap:4px}
+ .testtile b{font-size:clamp(12px,3.15vw,14px);letter-spacing:-.4px}
+ .testtile span{font-size:12px}
+ #guide{padding:15px}
+ .sheet .bar{max-width:100%}
+ article .row>button{font-size:14px}
+ .grid{gap:2px}
+ .bar .row{gap:5px}
+ .bar .row button{font-size:14px}
+}
+@media(max-width:369px){
+ .testgrid{grid-template-columns:1fr 1fr}
+ .testtile b{font-size:14px}
+ nav .links{display:grid;grid-template-columns:repeat(3,1fr)}
+ .startButtons button{padding-inline:8px;font-size:13px}
+ .blocks button{padding:9px 8px;grid-template-columns:minmax(0,1fr) auto 15px}
+ .blocks .indexNo{display:none}
+}
+#guide .row label{flex:1}
+#guide .row button{flex:none}
+#guide summary bdi{font-size:.92em}
+#guide select{direction:ltr}
+#guide[dir=rtl] select{direction:rtl}
+@media(min-width:370px) and (max-width:430px){
+ nav .links button{font-size:clamp(11.5px,3.16vw,13.5px);padding-inline:3px}
+}
+</style>
+<header>
+<nav aria-label="Hauptmenü">
+ <button class="logo" onclick="location.assign('/')"  aria-label="DeutschPilot – Startseite">
+ <svg width="37" height="37" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+ <rect width="42" height="42" rx="12" fill="#2045d6"/>
+ <path d="M22 24Q13 37 7 30C4 27 7 23 10 26C11 21 17 23 14 28L11 32" stroke="#fffaf0" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M12 17L35 8L27 27L22 23L18 26L17 20Z" fill="#ffdd55"/>
+ <path d="M17 20L35 8L20 22L18 26Z" fill="#fa9a17"/></svg>
+ DeutschPilot</button>
+ <div class="links"><button onclick="location.assign('/')">A1 – B2</button>
+ <button data-page="home" onclick="route(home)">Übersicht</button>
+ <button data-page="hear" onclick="route(hear)">Hören</button>
+ <button data-page="write" onclick="route(writePage)">Schreiben</button>
+ <button data-page="words" onclick="route(words)">Wortschatz</button>
+ <button data-page="plan" onclick="route(plan)">Lernplan</button>
+ </div>
+ <button class="help" type="button" aria-haspopup="dialog" title="Hilfe und Sprache für KI-Feedback" onclick="showHelp()">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12H21"/></svg>Hilfe <span id="guideCode">DE</span></button>
+</nav>
+</header>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="row"><label for="guideLang" id="guideLabel">Hilfe & KI-Feedback</label><button id="guideClose" aria-label="Schließen" onclick="$('guide').close()">×</button></div>
+ <select id="guideLang" onchange="changeHelp(this.value)"></select>
+ <section id="guideContent"></section>
+ <form method="dialog"><button id="guideBack" class="primary">Zurück zum Training</button></form>
+</dialog>
+<main id="app"></main><footer>DeutschPilot · Deutsch B2 · Unabhängige Übungen, keine offizielle telc-Prüfung.<br>Fortschritt und Entwürfe bleiben in diesem Browser.</footer>
+<dialog id="dialog"><form method="dialog"><p id="promptText"></p><div class=row><button value="cancel">Zurück</button><button value="yes" class=primary>Abgeben</button></div></form></dialog>
+<script>
+const readingNames=['Basistraining',...Array.from({length:20},(_,i)=>'Modelltest '+String(i+1).padStart(2,'0'))]
+const profile=/*PROFILE*/null,pack=/*PACK*/null
+const readingBank=pack.reading
+const prefix=profile.role==='owner'?'':'dp:'+profile.id+':'
+const db={getItem:k=>localStorage.getItem(k==='dp3guideLanguage'?k:prefix+k),setItem:(k,v)=>localStorage.setItem(k==='dp3guideLanguage'?k:prefix+k,v)}
+const carry=new URLSearchParams(location.search).get('weiter')==='1'
+let book=carry?0:Number(db.getItem('dp3book'))||0
+function protectPage(profile){
+ async function validate(){
+  try{
+   const r=await fetch('/api/me',{cache:'no-store'})
+   if(!r.ok||((await r.json()).user?.id)!==profile.id)location.replace('/#login')
+  }catch{location.replace('/#login')}
+ }
+ window.addEventListener('pageshow',e=>{if(e.persisted)validate()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)validate()})
+ window.addEventListener('storage',e=>{if(e.key==='dp:auth')validate()})
+}
+protectPage(profile)
+
+if(!Number.isInteger(book)||!readingBank[book])book=0
+const sections=readingBank[book]
+const bookKey=(k,n=book)=>'dp3'+(n&&['exam','last','wrong','stars','perf','hearing','audioMisses','paper','plan','full','history'].includes(k)?'set'+n+':':'')+k
+function switchBook(n){
+ if(exam||hearing?.running||paper?.running)return alert('Bitte zuerst den laufenden Block abgeben.')
+ if(n===book)return home()
+ stopAudio();history.scrollRestoration='manual';scrollTo(0,0);db.setItem('dp3book',String(n));location.reload()
+}
+function oralPage(){stopAudio();screen('oral',`<article><small>${readingNames[book]} · SPRECHEN</small><h2>Vorbereitung 20 Min · Partnerprüfung ca. 15 Min</h2>${edition.oral.split(/^Teil /m).slice(1).map(x=>'<h3>Teil '+x.split('\n')[0]+'</h3><p>'+x.split('\n').slice(1).join(' ')+'</p>').join('')}<button onclick="home()">Zurück</button></article>`)}
+function fullStart(){
+ if(exam)return start(-1)
+ if(hearing?.running)return listenScreen()
+ if(paper?.running)return writingExam()
+ if(read('full',false)&&last){
+ if(!hearing?.done)return hear()
+ if(!paper?.done)return letter()
+ }
+ if(last||hearing?.done||paper?.done){
+ if(!confirm('Neue Prüfung starten? Die letzten Punktzahlen bleiben im Verlauf. Die bisherigen Antworten und der Prüfungsbrief werden ersetzt.'))return
+ save('history',[new Date().toLocaleDateString('de-DE')+' · Lesen + Grammatik '+(last?score(last):'–')+'/105 · Hören '+(hearing?.score??'–')+'/75 · Schreiben '+(paper?.score??'–')+'/45',...read('history',[])])
+ }
+ last=hearing=paper=null;for(let k of ['last','hearing','paper'])save(k,null)
+ save('full',true);start(-1)
+}
+function readerMenu(){
+ const lock=exam||hearing?.running||paper?.running?'disabled':''
+ const history=read('history',[])
+ const ongoing=!!lock||read('full',false)
+ const fullLabel=ongoing?'Prüfung fortsetzen':last||hearing?.done||paper?.done?'Neue Prüfung starten':'Prüfung starten'
+ const title=readingNames[book]
+ const blocks=[
+  ['Lesen & Sprachbausteine','Aufgaben 1–40','90','start(-1)'],
+  ['Hören','Aufgaben 41–60','20','hear()'],
+  ['Schreiben','Eine von zwei Aufgaben','30','letter()']
+ ]
+ return `<section class="launch" aria-labelledby="current">
+ <div class="lead">
+  <small>DEUTSCH B2 &nbsp; / &nbsp; PRÜFUNGSTRAINING</small>
+  <h1 id="current">${escapeText(title)}</h1>
+  <p>Schriftliche Prüfung · 140 Min. · 225 Punkte</p>
+  <div class="startButtons"><button class="primary" onclick="fullStart()">${fullLabel} →</button><button onclick="chooseTest()" ${lock}>Test wechseln ↓</button></div>
+  ${exam?'<p>Verbleibende Lesezeit <b id="time"></b></p>':''}
+ </div>
+ <div class="blocks">
+  <small>EINZELNE TEILE STARTEN</small>
+  ${blocks.map(([label,info,time,action],i)=>`<button onclick="${action}" ${lock}><span class="indexNo">0${i+1}</span><span>${label}<em>${info}</em></span><span class="mins">${time} Min.</span><span aria-hidden="true">→</span></button>`).join('')}
+  ${edition?.oral?'<button onclick="oralPage()" '+lock+'><span class="indexNo">+</span><span>Sprechen<em>Partnerübung</em></span><span class="mins">ca. 15 Min.</span><span aria-hidden="true">→</span></button>':''}
+ </div>
+ </section>
+ <section class="library" id="tests" aria-labelledby="libtitle">
+  <div class="row"><h2 id="libtitle">Testauswahl</h2><span>${readingNames.length-1} Modelltests + Basistraining</span></div>
+  <p>${lock?'Gib zuerst den laufenden Teil ab, um den Test zu wechseln.':'Wähle einen Test. Dieser Browser speichert deinen Fortschritt für jeden Test getrennt.'}</p>
+  <div class="testgrid">${readingNames.map((x,i)=>{
+    const state=k=>JSON.parse(db.getItem(bookKey(k,i))||'null')
+    const h=state('hearing'),w=state('paper')
+    const count=Number(!!state('last'))+Number(!!h?.done)+Number(!!w?.done)
+    const active=state('exam')||h?.running||w?.running
+    const label=active?'In Arbeit':count===3?'✓ Abgegeben':count?count+' von 3 Teilen':book===i?'Ausgewählt':'Noch offen'
+    return `<button class="testtile ${book===i?'selected':''}" ${lock} onclick="switchBook(${i})" aria-pressed="${book===i}"><b>${escapeText(x)}</b><span>${label}</span></button>`
+  }).join('')}</div>
+  ${history.length?'<details><summary>Frühere Ergebnisse · '+escapeText(title)+'</summary>'+history.map(h=>'<p>'+escapeText(h)+'</p>').join('')+'</details>':''}
+ </section>`
+}
+function chooseTest(){
+ const el=$('tests')
+ el.querySelector('.selected')?.focus({preventScroll:true})
+ el.scrollIntoView({block:'start'})
+}
+const edition=pack.editions[book]
+const tracks=edition?.tracks??pack.base.tracks
+const listen=edition?.q??pack.base.listen
+const reasons=edition?.why??pack.base.reasons
+const keys=edition?.keys??pack.base.keys
+const $=id=>document.getElementById(id), A=$('app'), read=(k,d)=>JSON.parse(db.getItem(bookKey(k))||'null')??d,save=(k,v)=>db.setItem(bookKey(k),JSON.stringify(v)),escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),optionLetter=n=>String.fromCharCode(97+n)
+const Q=sections.flatMap(([name,inst,body,items,pts],s)=>items.map(([q,o,c,de])=>({name,inst,body,q,o:s===2?[...o,'Keine Anzeige passt']:o,c,de,pts,s})))
+const all=Q.map((_,i)=>i),ids=s=>all.filter(i=>Q[i].s===s),sum=list=>list.reduce((v,i)=>v+Q[i].pts,0), name=s=>sections[s][0]
+let exam=read('exam',null),last=read('last',null),wrong=read('wrong',[]),stars=read('stars',[]),perf=read('perf',{}),r,view,topic=0,pro='',pending=false
+// The exam stays in German. Only the guide and the optional coach use this preference.
+const guides = {
+ de: [
+  'Deutsch', 'So funktioniert das Training',
+  'Du kannst die Sprache für diese Hilfe und das KI-Feedback wählen. Die Aufgaben bleiben auf Deutsch.',
+  'Wähle einen Modelltest. Starte die ganze Prüfung oder übe einen Teil. Dein Fortschritt bleibt für jeden Test in diesem Browser gespeichert.',
+  'Für Lesen und Sprachbausteine hast du zusammen 90 Minuten. Wähle die Antworten aus. Mit dem Stern markierst du eine Aufgabe. „Abgeben“ zeigt die Lösungen.',
+  'Teste den Ton. Lies die Aussagen und drücke auf „Abspielen“. Entscheide jeweils, ob die Aussage richtig oder falsch ist. „Pause“ hält auch die Zeit an.',
+  'Wähle eine Beschwerde oder eine Anfrage. Ab der Auswahl hast du 30 Minuten für mindestens 150 Wörter. Im Brieftraining kannst du ohne Zeitdruck üben.',
+  'Für den schriftlichen Teil brauchst du 135 von 225 Punkten. Ein Strich bedeutet, dass ein Ergebnis noch fehlt. Der mündliche Teil zählt separat.',
+  'Markiere ein Wort im Text und wähle „Wort speichern“. Du kannst dir die Bedeutung in deiner Sprache notieren.',
+  'Wähle dein Prüfungsdatum und die Lernzeit pro Tag. Der Plan schlägt Übungen für die nächsten sieben Tage vor.'
+ ],
+ en: [
+  'English', 'How to use DeutschPilot',
+  'Choose a language for this guide and AI feedback. The exercises and test interface stay in German.',
+  'Choose a practice test. Take the whole exam or practise one section. This browser saves progress separately for each test.',
+  'Reading and grammar share 90 minutes. Select an answer or use the star to flag a question. Choose “Abgeben” to submit and see the answers.',
+  'Check your sound, read the statements and press “Abspielen”. Choose true (Richtig) or false (Falsch). Pausing the audio also stops the timer.',
+  'Choose a complaint (Beschwerde) or a request for information (Anfrage). You then have 30 minutes to write at least 150 words. For untimed practice, use “Brieftraining”.',
+  'You need 135 out of 225 points for the written part. A dash means a score is still missing. Speaking is scored separately.',
+  'Select a word in the text, then choose “Wort speichern”. Add a note in your own language.',
+  'Set your exam date and daily study time to get a plan for the next seven days.'
+ ],
+ tr: [
+  'Türkçe', 'DeutschPilot nasıl kullanılır?',
+  'Bu rehber ve yapay zekâ geri bildirimi için dil seçebilirsin. Sorular ve sınav ekranı Almanca kalır.',
+  'Bir deneme sınavı seç. Tüm sınavı çözebilir veya tek bir bölümü çalışabilirsin. Her sınavdaki ilerlemen bu tarayıcıda ayrı ayrı kaydedilir.',
+  'Okuma ve dil bilgisi için toplam 90 dakikan var. Cevabını seç. Tekrar bakmak istediğin soruları yıldızla işaretle. Cevaplarını göndermek ve çözümleri görmek için “Abgeben”e bas.',
+  'Sesi kontrol et, ifadeleri oku ve “Abspielen”e bas. Her ifade için doğru (Richtig) veya yanlış (Falsch) seçeneğini işaretle. Sesi duraklattığında süre de durur.',
+  'Şikâyet (Beschwerde) veya bilgi talebi (Anfrage) seç. Seçimden sonra en az 150 kelime yazmak için 30 dakikan var. Süresiz çalışmak için “Brieftraining”i kullan.',
+  'Yazılı bölüm için 225 üzerinden 135 puan gerekir. Çizgi, bir sonucun henüz eksik olduğunu gösterir. Konuşma ayrı değerlendirilir.',
+  'Metinde bir kelime seç ve “Wort speichern”e bas. Kendi dilinde not ekleyebilirsin.',
+  'Sınav tarihini ve günlük çalışma süreni belirle. Önümüzdeki yedi gün için alıştırmalar önerilir.'
+ ],
+ ar: [
+  'العربية', 'كيف تستخدم DeutschPilot؟',
+  'اختر لغة هذا الدليل وملاحظات الذكاء الاصطناعي. تبقى الأسئلة وواجهة الاختبار بالألمانية.',
+  'اختر نموذجًا للاختبار. يمكنك حلّه كاملًا أو التدرّب على قسم واحد. يحفظ هذا المتصفح تقدّمك في كل نموذج على حدة.',
+  'لديك ٩٠ دقيقة للقراءة والقواعد معًا. اختر الإجابة واستخدم النجمة لتحديد سؤال تودّ مراجعته. اضغط على «Abgeben» لتسليم الإجابات ورؤية الحلول.',
+  'اختبر الصوت واقرأ العبارات ثم اضغط على «Abspielen». حدّد إن كانت كل عبارة صحيحة (Richtig) أم خاطئة (Falsch). عند إيقاف الصوت مؤقتًا يتوقف المؤقت أيضًا.',
+  'اختر رسالة شكوى (Beschwerde) أو طلب معلومات (Anfrage). بعد الاختيار لديك ٣٠ دقيقة لكتابة ١٥٠ كلمة على الأقل. للتدرّب دون مؤقت اختر «Brieftraining».',
+  'يلزمك الحصول على ١٣٥ نقطة من أصل ٢٢٥ لاجتياز القسم الكتابي. تعني الشرطة أن إحدى النتائج لم تظهر بعد. يُقيّم القسم الشفهي بشكل منفصل.',
+  'حدّد كلمة في النص واضغط على «Wort speichern». يمكنك إضافة ملاحظة بلغتك.',
+  'حدّد تاريخ الاختبار ووقت الدراسة اليومي للحصول على تمارين مقترحة للأيام السبعة المقبلة.'
+ ],
+ uk: [
+  'Українська', 'Як користуватися DeutschPilot',
+  'Вибери мову підказок і відгуків ШІ. Завдання й інтерфейс іспиту залишаться німецькою.',
+  'Вибери пробний тест. Можна скласти весь іспит або потренуватися в одному розділі. Прогрес кожного тесту зберігається окремо в цьому браузері.',
+  'На читання і граматику разом є 90 хвилин. Вибери відповідь. Зірочкою можна позначити завдання для повторного перегляду. Натисни «Abgeben», щоб здати роботу й побачити відповіді.',
+  'Перевір звук, прочитай твердження й натисни «Abspielen». Вибери «Richtig» для правильного твердження або «Falsch» для хибного. Пауза зупиняє і звук, і таймер.',
+  'Вибери скаргу (Beschwerde) або запит інформації (Anfrage). Після вибору матимеш 30 хвилин, щоб написати щонайменше 150 слів. Для практики без таймера обери «Brieftraining».',
+  'Для письмової частини потрібно 135 із 225 балів. Риска означає, що оцінки ще немає. Усну частину оцінюють окремо.',
+  'Виділи слово в тексті й натисни «Wort speichern». Можна додати нотатку своєю мовою.',
+  'Укажи дату іспиту й час для щоденних занять, щоб отримати план на наступні сім днів.'
+ ],
+ fr: [
+  'Français', 'Comment utiliser DeutschPilot',
+  'Choisis la langue de ce guide et des commentaires de l’IA. Les exercices et les menus de l’examen restent en allemand.',
+  'Choisis un examen blanc. Tu peux faire tout le test ou travailler une seule partie. Ce navigateur enregistre ta progression pour chaque test.',
+  'Tu disposes de 90 minutes pour la lecture et la grammaire. Choisis tes réponses et marque les questions à revoir avec une étoile. Clique sur « Abgeben » pour rendre ta copie et voir les solutions.',
+  'Teste le son, lis les affirmations et clique sur « Abspielen ». Indique si chacune est vraie (Richtig) ou fausse (Falsch). La pause arrête aussi le chronomètre.',
+  'Choisis une réclamation (Beschwerde) ou une demande de renseignements (Anfrage). Tu as alors 30 minutes pour écrire au moins 150 mots. « Brieftraining » permet de t’entraîner sans limite de temps.',
+  'Il faut obtenir 135 points sur 225 à l’écrit. Un tiret indique qu’une note manque encore. L’oral est évalué séparément.',
+  'Sélectionne un mot dans le texte puis clique sur « Wort speichern ». Ajoute une note dans ta langue.',
+  'Indique la date de ton examen et le temps disponible chaque jour pour obtenir un programme sur sept jours.'
+ ],
+ es: [
+  'Español', 'Cómo usar DeutschPilot',
+  'Elige el idioma de esta guía y de los comentarios de la IA. Los ejercicios y los menús del examen seguirán en alemán.',
+  'Elige un simulacro. Puedes hacer el examen completo o practicar una sola parte. Este navegador guarda tu progreso por separado para cada simulacro.',
+  'Tienes 90 minutos en total para lectura y gramática. Elige tus respuestas y marca con una estrella las preguntas que quieras revisar. Pulsa «Abgeben» para entregar y ver las soluciones.',
+  'Comprueba el sonido, lee las afirmaciones y pulsa «Abspielen». Indica si cada afirmación es verdadera (Richtig) o falsa (Falsch). Al pausar el audio también se detiene el reloj.',
+  'Elige una reclamación (Beschwerde) o una solicitud de información (Anfrage). A partir de ese momento tendrás 30 minutos para escribir al menos 150 palabras. En «Brieftraining» puedes practicar sin límite de tiempo.',
+  'Para aprobar la parte escrita necesitas 135 puntos de 225. Una raya indica que falta una nota. La prueba oral se evalúa por separado.',
+  'Selecciona una palabra del texto y pulsa «Wort speichern». Puedes añadir una nota en tu idioma.',
+  'Indica la fecha del examen y el tiempo de estudio diario para obtener un plan de siete días.'
+ ],
+ pl: [
+  'Polski', 'Jak korzystać z DeutschPilot',
+  'Wybierz język tej pomocy i komentarzy AI. Zadania i menu egzaminu pozostają po niemiecku.',
+  'Wybierz próbny egzamin. Możesz rozwiązać cały test lub przećwiczyć jedną część. Przeglądarka zapisuje postępy osobno dla każdego testu.',
+  'Na czytanie i gramatykę masz łącznie 90 minut. Wybierz odpowiedzi. Gwiazdką oznacz pytania, do których chcesz wrócić. Kliknij „Abgeben”, aby oddać pracę i zobaczyć rozwiązania.',
+  'Sprawdź dźwięk, przeczytaj zdania i kliknij „Abspielen”. Wybierz prawdę (Richtig) lub fałsz (Falsch). Pauza zatrzymuje też zegar.',
+  'Wybierz reklamację (Beschwerde) lub prośbę o informacje (Anfrage). Od tej chwili masz 30 minut na napisanie co najmniej 150 słów. W sekcji „Brieftraining” możesz ćwiczyć bez limitu czasu.',
+  'Do zaliczenia części pisemnej potrzebujesz 135 punktów na 225. Kreska oznacza, że brakuje wyniku. Część ustna jest oceniana osobno.',
+  'Zaznacz słowo w tekście i wybierz „Wort speichern”. Możesz dodać notatkę w swoim języku.',
+  'Ustaw datę egzaminu i dzienny czas nauki, aby uzyskać plan na najbliższe siedem dni.'
+ ]
+}
+const guideTopics=['Übersicht','Lesen & Sprachbausteine','Hören','Schreiben','Ergebnis','Wortschatz','Lernplan']
+const helpLabels={
+ de:[...guideTopics,'Zurück zum Training','Hilfe & KI-Feedback','Schließen'],
+ en:['Overview','Reading & grammar','Listening','Writing','Results','Vocabulary','Study plan','Back to practice','Help & AI feedback','Close'],
+ tr:['Genel bakış','Okuma ve dil bilgisi','Dinleme','Yazma','Sonuç','Kelime bilgisi','Çalışma planı','Çalışmaya dön','Yardım ve yapay zekâ geri bildirimi','Kapat'],
+ ar:['نظرة عامة','القراءة والقواعد','الاستماع','الكتابة','النتيجة','المفردات','خطة الدراسة','العودة إلى التدريب','المساعدة وملاحظات الذكاء الاصطناعي','إغلاق'],
+ uk:['Огляд','Читання та граматика','Аудіювання','Письмо','Результат','Словник','План навчання','До тренування','Допомога й відгук ШІ','Закрити'],
+ fr:['Aperçu','Lecture et grammaire','Compréhension orale','Expression écrite','Résultat','Vocabulaire','Programme de révision','Reprendre l’entraînement','Aide et commentaires de l’IA','Fermer'],
+ es:['Resumen','Lectura y gramática','Comprensión auditiva','Expresión escrita','Resultado','Vocabulario','Plan de estudio','Volver a practicar','Ayuda y comentarios de la IA','Cerrar'],
+ pl:['Przegląd','Czytanie i gramatyka','Słuchanie','Pisanie','Wynik','Słownictwo','Plan nauki','Wróć do ćwiczeń','Pomoc i uwagi od AI','Zamknij']
+}
+const supported=lang=>typeof lang==='string'&&Object.hasOwn(guides,lang)?lang:'de'
+let guidance=supported(read('guideLanguage','de'))
+function syncLanguage(){
+ $('guideCode').textContent=guidance.toUpperCase()
+ document.querySelectorAll('.guideName').forEach(el=>{el.textContent=guides[guidance][0];el.lang=guidance})
+}
+function showHelp(){
+ const sel=$('guideLang')
+ sel.replaceChildren()
+ for(const [code,[name]] of Object.entries(guides)){
+   const opt=new Option(name,code); opt.lang=code;sel.add(opt)
+ }
+ sel.value=guidance
+ renderHelp()
+ $('guide').showModal()
+ $('guide').scrollTop=0
+}
+function renderHelp(){
+ const [,title,intro,...text]=guides[guidance]
+ const content=$('guideContent'),labels=helpLabels[guidance]
+ $('guide').lang=guidance
+ $('guide').dir=guidance==='ar'?'rtl':'ltr'
+ $('guideBack').textContent=labels[7]
+ $('guideLabel').textContent=labels[8]
+ $('guideClose').setAttribute('aria-label',labels[9])
+ content.lang=guidance;content.dir=guidance==='ar'?'rtl':'ltr'
+ const current=({quiz:1,audio:2,practice:2,hear:2,write:3,letter:3,writingExam:3,result:4,review:4,words:5,plan:6})[view]??0
+ content.innerHTML='<h2 id="guideTitle">'+title+'</h2><p>'+intro+'</p>'+guideTopics.map((topic,i)=>
+  '<details '+(current===i?'open':'')+'><summary>'+(guidance==='de'?'':labels[i]+' · ')+'<bdi lang="de">'+topic+'</bdi></summary><p>'+text[i]+'</p></details>').join('')
+}
+function changeHelp(lang){
+ guidance=supported(lang);save('guideLanguage',guidance);syncLanguage();renderHelp()
+}
+function feedbackChoice(){
+ return '<button type="button" class="guideChoice" onclick="showHelp()">Sprache für KI-Feedback · <bdi class="guideName" lang="'+guidance+'">'+guides[guidance][0]+'</bdi></button>'
+}
+function showResponse(el,content,lang){
+ if(!content)return
+ const l=supported(lang)
+ el.lang=l;el.dir=l==='ar'?'rtl':'ltr';el.textContent=content
+}
+syncLanguage()
+function screen(v,html){
+ if($('guide').open&&view!==v)$('guide').close()
+ view=v;A.innerHTML=html;scrollTo(0,0)
+ const page=({quiz:'home',review:'home',oral:'home',audio:'hear',practice:'hear',result:'hear',letter:'write',writingExam:'write'})[v]||v
+ for(const btn of document.querySelectorAll('nav [data-page]')){
+  if(btn.dataset.page===page)btn.setAttribute('aria-current','page')
+  else btn.removeAttribute('aria-current')
+ }
+}
+function audioCorrect(i,a,c){return a===+c||(a!=null&&((book===8&&i===47)||(book===9&&i===44)))}
+function audioMisses(){return read('audioMisses',hearing?.done?keys.join('').split('').flatMap((x,k)=>audioCorrect(k+41,hearing.a[k+41],x)?[]:[41+k]):[])}
+function recordAudio(j,a,complete=false){
+ const missed=new Set(audioMisses())
+ for(let i=41;i<=60;i++){
+ if(j!==null&&j!==(i<46?0:i<56?1:2))continue
+ if(!complete&&a[i]==null)continue
+ if(audioCorrect(i,a[i],keys.join('')[i-41]))missed.delete(i);else missed.add(i)
+ }
+ save('audioMisses',[...missed])
+}
+function learningStep(){
+ const misses=audioMisses(), n=wrong.length+misses.length
+ const [action,title,why]=exam?['start(-1)','Prüfung fortsetzen','Deine Lesezeit läuft.']:wrong.length?['start(-2)','Lesefehler wiederholen','Übe Lesen und Sprachbausteine erneut.']:misses.length?['hear()','Hörfehler wiederholen','Höre den Abschnitt noch einmal und prüfe die markierten Aussagen.']:!last?['start(0)','Lesen 1 üben','Starte mit den Überschriften oder starte die schriftliche Prüfung.']:!hearing?.done?['hear()','Hören starten','Trainiere Nachrichten, Interviews und Durchsagen.']:!paper?.done?['letter()','Brief schreiben','Trainiere eine Beschwerde oder eine Anfrage.']:paper.score==null?['letter()','Brief bewerten','Ergänze deine Bewertung für das Gesamtergebnis.']:['plan()','Lernplan öffnen','Plane deine nächste Übungseinheit.']
+ return `<article><small>B2 · DEIN LERNWEG</small><h2>Dein nächster Schritt</h2><p>${why}</p><button class=primary onclick="${action}">${title} →</button><p>Zur Wiederholung · Lesen & Grammatik ${wrong.length} · Hören ${misses.length}</p><small>Fortschritt nur in diesem Browser gespeichert.</small></article>`
+}
+function hearingReview(){
+ const m=audioMisses()
+ if(!m.length)return ''
+ return `<article><small>WIEDERHOLUNG</small><h2>Hörfehler · ${m.length}</h2><p>Höre den ganzen Teil. Korrigiere die markierten Aufgaben und wähle „Auswerten“. Dein Prüfungsergebnis bleibt erhalten.</p>${[0,1,2].map(j=>{let ids=m.filter(i=>(i<46?0:i<56?1:2)===j);return ids.length?'<button onclick="practiceAudio('+j+')">Teil '+(j+1)+' · '+ids.join(', ')+'</button> ':''}).join('')}</article>`
+}
+function home(){
+ screen('home',readerMenu()+`<div class="overview">${learningStep()}${report()}</div>
+ <div class="grid training">
+ <article><small>01 / EINZELÜBUNGEN</small><h2>Gezielt üben</h2>${sections.map((s,j)=>`<button class=pick onclick="start(${j})">${s[0]} · ${ids(j)[0]+1}–${ids(j).at(-1)+1} →</button>`).join('')}</article>
+ <article><small>02 / WIEDERHOLUNG</small><h2>Deine Aufgaben</h2><button class=pick onclick="start(-2)" ${wrong.length?'':'disabled'}>Fehler · ${wrong.length}</button><button class=pick onclick="start(-3)" ${stars.length?'':'disabled'}>★ Merkliste · ${stars.length}</button>${last?`<button class=pick onclick="review(last)">Letzte Prüfung · ${score(last)} / 105</button>`:''}<p>Nach der Abgabe siehst du die Lösungen.</p><button onclick="plan()">Zum Lernplan →</button></article>
+ <article><small>03 / SCHREIBEN</small><h2>Brieftraining</h2><p>Schreibe eine Beschwerde oder eine Anfrage ohne Zeitlimit. Dein Entwurf bleibt in diesem Browser.</p><button class=primary onclick="writePage()">Brief schreiben →</button><p>Mit Pro kannst du deinen Brief von der KI korrigieren lassen.</p></article></div>`)
+ tick()
+}
+function start(m){
+if(m===-1){exam??={list:all,a:{},flags:[],pos:0,end:Date.now()+5400000};r=exam;save('exam',r)}
+else{if(exam)return alert('Bitte gib zuerst die laufende Prüfung ab.');r={list:m===-2?[...wrong]:m===-3?[...stars]:ids(m),a:{},flags:[],pos:0}}
+if(m===-1||m>=0)showSection(Q[r.list[r.pos]].s);else draw();tick()}
+function tick(){if(!exam)return;let t=Math.ceil((exam.end-Date.now())/1000);if(t<=0){$('dialog').close();finish(exam);return}if($('time'))$('time').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+setInterval(tick,500)
+function persist(){if(r===exam)save('exam',exam)}
+function toggle(a,i){a.includes(i)?a.splice(a.indexOf(i),1):a.push(i)}
+function go(p){r.pos=p;persist();draw()}
+function pick(j){if(r.end&&Date.now()>=r.end)return tick()
+let i=r.list[r.pos],s=Q[i].s,old=$('source').scrollTop,y=scrollY
+if(r.a[i]===j)delete r.a[i];else{
+let other=r.list.find(k=>Q[k].s===s&&r.a[k]===j)
+if(other!=null&&[0,2,4].includes(s)&&!(s===2&&j===12)){alert('Schon in Aufgabe '+(other+1)+' gewählt. Klicke dort erneut, um die Zuordnung zu lösen.');return}
+r.a[i]=j}
+persist();draw();$('source').scrollTop=old;scrollTo(0,y)}
+function draw(){let p=r.pos,i=r.list[p],x=Q[i],n=r.list.length,count=Object.keys(r.a).length
+let source=x.body?x.body.replace(/\[(\d+)\]/g,(_,k)=>{let v=r.a[k-1],w=v==null?k:Q[k-1].o[v];return +k===i+1?'<mark>['+w+']</mark>':'<b>['+w+']</b>'}):x.q
+screen('quiz',`<div class="row bar"><b>${x.name} · ${count}/${n}</b><b id=time>${r.end?'…':'Übung'}</b><button onclick="submitQuiz()">Abgeben</button><progress value="${count}" max="${n}"></progress></div>
+<details open><summary>Antwortbogen · Blau beantwortet · Gelb markiert</summary>${r.list.map((k,j)=>`<button class="num ${r.a[k]!=null?'selected':''} ${j===p?'active':''} ${r.flags.includes(k)?'marked':''}" onclick="go(${j})">${k+1}</button>`).join('')}</details>
+<div class=pair><article><small>${x.inst}</small><div class=source id=source>${source}</div></article><article><div class=row><b>Aufgabe ${i+1}</b><button onclick="toggle(r.flags,${i});persist();draw()">${r.flags.includes(i)?'★ Markiert':'☆ Markieren'}</button></div>${x.s===1?'<h3>'+x.q+'</h3>':''}
+${x.o.map((o,j)=>`<button aria-pressed="${r.a[i]===j}" class="pick ${r.a[i]===j?'selected':''}" onclick="pick(${j})"><b>${x.s===2&&j===12?"x":optionLetter(j)}</b> · ${o}</button>`).join('')}
+<div class=row><button ${p?'':'disabled'} onclick="go(${p-1})">← Zurück</button><button class=primary onclick="${p===n-1?'submitQuiz()':'go('+(p+1)+')'}">${p===n-1?'Abgeben':'Weiter →'}</button></div></article></div>`)
+let mark=$('source').querySelector('mark');if(mark)$('source').scrollTop=mark.offsetTop-$('source').offsetTop-50;tick()}
+function submitQuiz(){let d=$('dialog');$('promptText').textContent='Jetzt abgeben? Offen: '+(r.list.length-Object.keys(r.a).length)+' · Markiert: '+r.flags.length;d.returnValue='';d.onclose=()=>{if(d.returnValue==='yes'&&view==='quiz')finish(r)};d.showModal()}
+function right(t,i){return t.a[i]===Q[i].c}
+function score(t,l=t.list){return sum(l.filter(i=>right(t,i)))}
+function finish(t){if(t.end){last=t;save('last',last);exam=null;save('exam',null)}
+for(let i of t.list){perf[i]=right(t,i);if(wrong.includes(i)===perf[i])toggle(wrong,i);if(t.flags.includes(i)&&!stars.includes(i))stars.push(i)}
+save('perf',perf);save('wrong',wrong);save('stars',stars);review(t)}
+function review(t){if(exam&&t!==exam)return alert('Bitte gib zuerst die laufende Prüfung ab.');screen('review',`${t.end?'<button class=primary onclick="hear()">Weiter zum Hören →</button>':''} <button onclick="home()">Zur Testauswahl</button>${t.end?report():''}<article><small>${t.end?'PRÜFUNG · LESEN & SPRACHBAUSTEINE':'ÜBUNG'}</small><h1>${score(t)} / ${sum(t.list)} Punkte</h1>${sections.map((s,j)=>{let l=t.list.filter(i=>Q[i].s===j);return l.length?'<p>'+name(j)+' · '+score(t,l)+' / '+sum(l)+'</p>':''}).join('')}<p>Hören und Schreiben sind nicht eingerechnet.</p><button onclick="plan()">Lernplan →</button></article>`+t.list.map(i=>{let x=Q[i];return `<article><div class=row><b class=${right(t,i)?'ok':'bad'}>${i+1} · ${right(t,i)?'Richtig':'Noch üben'}</b><button onclick="toggle(stars,${i});save('stars',stars);this.textContent=stars.includes(${i})?'★ Gespeichert':'☆ Speichern'">${stars.includes(i)?'★ Gespeichert':'☆ Speichern'}</button></div><p>${x.q}</p>${x.body?'<details><summary>Text</summary><div class=source>'+x.body+'</div></details>':''}Deine Antwort · ${x.o[t.a[i]]??'—'}<p class=ok>Lösung · ${x.o[x.c]}</p>${x.de?'<p class="tip">'+escapeText(x.de)+'</p>':''}</article>`}).join(''))}
+const prompts=edition?.w.map(a=>a[0])??pack.base.prompts
+const tasks=edition?.w.map(a=>a.slice(1))??pack.base.tasks
+function box(kind){return `<article><small>PRO · KI</small><h2>${kind==='plan'?'Persönlicher KI-Lernplan':'Brief korrigieren lassen'}</h2><p>${kind==='plan'?'Nur Lernstand und Zeitbudget werden':'Aufgabe und Brief werden'} nach Freischaltung zur Verarbeitung an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten eingeben. KI-Hinweise können Fehler enthalten.</p>${feedbackChoice()}${profile.pro?'<span class="ok">Pro aktiv · </span>':''}<input ${profile.pro?'hidden':''} aria-label="Persönlicher Pro-Code" id=key type=password autocomplete=off placeholder="Persönlicher Pro-Code"><button id=send class=primary onclick="ask('${kind}')">${profile.pro?(kind==='plan'?'Lernplan erstellen':'Brief korrigieren'):'Mit Pro freischalten'}</button><pre id=answer role=status></pre></article>`}
+function writePage(j=topic){topic=j;screen('write',`<article><small>BRIEF · 30 MINUTEN EMPFOHLEN</small><h2>Schriftlicher Ausdruck</h2><select aria-label="Art des Briefs" onchange="writePage(+this.value)"><option value=0>Beschwerde</option><option value=1>Anfrage</option></select><p>${prompts[j]}</p>Bearbeite drei Punkte oder zwei und einen passenden eigenen Aspekt. Schreibe mindestens 150 Wörter mit Betreff, Anrede und Gruß.<ul>${tasks[j].map(x=>'<li>'+x+'</li>').join('')}</ul><textarea id=draft aria-label="Brief" oninput="storeDraft()"></textarea><div id=count></div></article>`+box('letter'));A.querySelector('select').value=j;$('draft').value=db.getItem(draftKey(j))||'';storeDraft()}
+function draftKey(j){return (book?'set'+book+':':'')+(j?'dp-request':'dp-draft')}
+function storeDraft(){let v=$('draft').value;db.setItem(draftKey(topic),v);$('count').textContent=(v.trim()?v.trim().split(/\s+/).length:0)+' / 150 Wörter · lokal gespeichert'}
+function day(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function future(n){let d=new Date();d.setDate(d.getDate()+n);return day(d)}
+function stats(){return sections.map((s,j)=>{let l=ids(j),done=l.filter(i=>i in perf).length,good=l.filter(i=>perf[i]).length;return {j,teil:s[0],done,good,total:l.length,rank:done?good/done:0.45}}).sort((a,b)=>a.rank-b.rank)}
+function plan(){let date=read('date',''),min=read('min',30);if(date<=future(0)){date=future(14);save('date',date)}
+let days=Math.round((Date.parse(date)-Date.parse(future(0)))/86400000),order=stats(),saved=read('plan',{})
+screen('plan',`<article><small>DEIN LERNPLAN · ${days} TAGE BIS ZUM TERMIN</small><h2>Die nächsten sieben Tage</h2><label>Prüfung <input type=date id=date min="${future(1)}" value="${date}" onchange="if(this.value&&this.checkValidity()){save('date',this.value);plan()}"></label> <label>Minuten pro Tag <select id=min onchange="save('min',+this.value);plan()">${[15,30,45,60,90].map(m=>'<option '+(m===min?'selected':'')+'>'+m+'</option>').join('')}</select></label><p>Lokaler Vorschlag nach deinen letzten Antworten. Ohne Termin rechnen wir mit 14 Tagen.</p>${order.map(x=>x.teil+' · '+(x.done?x.good+'/'+x.done:'offen')).join(' ‧ ')}</article>`+
+Array.from({length:Math.min(7,days)},(_,j)=>{let k=future(j),m=wrong.length&&j===0?-2:j===2?-4:order[(j-(wrong.length&&j!==0?1:0)-(j>2?1:0))%5].j,task=m===-2?'Fehler wiederholen':m===-4?'Brief schreiben':name(m),done=read(k+task,false)
+return `<div class=row style="margin:12px 0"><label><input type=checkbox ${done?'checked':''} onchange="save('${k+task}',this.checked)"> ${k} · ${task} · ${min} min</label><button onclick="${m===-4?'writePage()':'start('+m+')'}">Start →</button></div>`}).join('')+box('plan')+'<article><h3>Import & eigene Notizen</h3>Füge einen Lernplan als Text ein. Er bleibt auf diesem Gerät.<textarea id=notes dir="auto" aria-label="Eigene Notizen" oninput="save(\'notes\',this.value)"></textarea></article>')
+$('notes').value=read('notes','');if(saved.date===date&&saved.min===min&&saved.lang===guidance)showResponse($('answer'),saved.text,saved.lang)}
+async function ask(kind){let out=$('answer'),btn=$('send'),key=$('key').value.trim();const lang=guidance;out.lang='de';out.dir='ltr';if(!profile.pro&&!key){out.textContent='Ein persönlicher Pro-Code ist erforderlich.';return}
+let target=paper;let date=$('date')?.value,min=+$('min')?.value,content=kind==='paper'?{task:prompts[paper.j],points:tasks[paper.j],text:paper.text}:kind==='plan'?{date,min,today:future(0),results:stats()}:{task:prompts[topic],points:tasks[topic],text:$('draft').value}
+if(kind!=='plan'&&!content.text.trim()){out.textContent='Schreibe zuerst deinen Brief.';return}
+btn.disabled=true;out.textContent='Anfrage läuft …'
+try{let res=await fetch('/api/coach',{method:'POST',headers:{'Content-Type':'application/json','X-DeutschPilot':'1',...(key?{'Authorization':'Bearer '+key}:{})},body:JSON.stringify({kind:kind==='paper'?'letter':kind,content,lang})})
+if(res.status===401){out.textContent='Bitte melde dich erneut an.';return}if(res.status===403){out.textContent='Pro-Code ungültig oder abgelaufen.';return}
+if(!res.ok)throw Error()
+let data=await res.json();if(!data.text)throw Error();showResponse(out,data.text,lang);if(kind==='paper'&&target===paper&&Number.isInteger(data.score)&&data.score>=0&&data.score<=45){paper.score=data.score;paper.feedback=data.text;paper.feedbackLang=lang;paper.ai=true;save('paper',paper);if(view==='letter')letter()}if(kind==='plan')save('plan',{date,min,text:data.text,lang})
+}catch{out.textContent='KI-Dienst derzeit nicht verfügbar. Dein Entwurf bleibt lokal gespeichert.'}finally{btn.disabled=false}}
+let vocab=read('vocab',[]),chosen='',hearing=read('hearing',null),paper=read('paper',null),files=[],player=null,seq=0,activeSpeech,mode='de'
+const popup=document.createElement('button')
+popup.textContent='+ Wort speichern';popup.className='primary floating';popup.hidden=true;document.body.append(popup)
+function selection(e){
+ let sel=getSelection(),word=sel.toString().trim()
+ if(!A.contains(sel.anchorNode)||!word||word.length>110){popup.hidden=true;return}
+ let rect=sel.getRangeAt(0).getBoundingClientRect()
+ chosen=word;popup.hidden=false;popup.style.left=Math.max(5,Math.min(innerWidth-190,rect.left))+'px';popup.style.top=Math.max(4,rect.top-52)+'px'
+ if(e?.type==='contextmenu')e.preventDefault()
+}
+document.addEventListener('contextmenu',e=>{
+ if(!e.target.closest('.sheet,.source,.question,article p,article li'))return
+ if(!getSelection().toString().trim()){
+ let pos=document.caretPositionFromPoint?.(e.clientX,e.clientY),range=document.caretRangeFromPoint?.(e.clientX,e.clientY),node=pos?.offsetNode||range?.startContainer,offset=pos?.offset??range?.startOffset
+ if(node?.nodeType===3){for(let m of node.data.matchAll(/[\p{L}ß-]+/gu))if(m.index<=offset&&offset<=m.index+m[0].length){getSelection().setBaseAndExtent(node,m.index,node,m.index+m[0].length);break}}
+ }selection(e)})
+document.addEventListener('selectionchange',()=>{if(!getSelection().isCollapsed)selection()})
+document.addEventListener('pointerdown',e=>{if(e.target!==popup)popup.hidden=true})
+popup.onpointerdown=e=>e.preventDefault()
+popup.onclick=()=>{if(!vocab.some(v=>v.w.toLowerCase()===chosen.toLowerCase())){vocab.unshift({w:chosen,n:''});save('vocab',vocab)}getSelection().removeAllRanges();popup.textContent='✓ Gespeichert';setTimeout(()=>{popup.hidden=true;popup.textContent='+ Wort speichern'},800)}
+function words(){screen('words','<article><h2>Wortschatz · '+vocab.length+'</h2>Markiere Wörter oder nutze die rechte Maustaste. Deine Notizen bleiben auf diesem Gerät.</article>'+vocab.map((v,i)=>`<article><div class=row><bdi><b>${escapeText(v.w)}</b></bdi><button onclick="vocab.splice(${i},1);save('vocab',vocab);words()">Entfernen</button></div><textarea aria-label="Notiz" dir="auto" style="min-height:70px" placeholder="Bedeutung oder Beispielsatz" oninput="vocab[${i}].n=this.value;save('vocab',vocab)">${escapeText(v.n)}</textarea></article>`).join(''))}
+function styleFor(k){return (r.a[k]!=null?'selected ':'')+(r.flags.includes(k)?'marked':'')}
+function badge(k){$('badge'+k).className='num '+styleFor(k);let tab=$('tab'+Q[k].s);if(tab)tab.textContent=name(Q[k].s)+' · '+ids(Q[k].s).filter(i=>r.a[i]!=null).length+'/'+ids(Q[k].s).length}
+function group(s){
+ let list=ids(s),x=Q[list[0]],grammar=s>=3,opts=x.o
+ let bank=[0,2,4].includes(s)?opts.map((o,j)=>`<p><b>${s===2&&j===12?"x":optionLetter(j)}</b> · ${o}</p>`).join(''):''
+ let body=x.body||bank
+ let choices=list.map(i=>{let q=Q[i];return `<div class="question" id="q${i}"><button class="flag" onclick="toggle(r.flags,${i});persist();badge(${i});this.textContent=r.flags.includes(${i})?'★':'☆'">${r.flags.includes(i)?'★':'☆'}</button><b>${i+1}.</b> ${grammar?'':q.q}
+<select aria-label="Aufgabe ${i+1}" onchange="choose(this,${i})"><option value="">–</option>${q.o.map((o,j)=>`<option value="${j}" ${r.a[i]===j?'selected':''}>${s===2&&j===12?"x":optionLetter(j)} · ${o}</option>`).join('')}</select></div>`}).join('')
+ return `<div class=sheet><small>${x.inst}</small><div class=pair><article class=source>${body.replace(/\[(\d+)\]/g,(_,n)=>'<mark id="gap'+n+'">'+gap(+n-1)+'</mark>')}${s===4?bank:''}</article><article class=answers>${choices}</article></div></div>`
+}
+function gap(i){return '['+(i+1)+(r.a[i]!=null?' '+Q[i].o[r.a[i]]:'')+']'}
+function choose(el,i){
+ let j=el.value===''?null:+el.value,s=Q[i].s
+ let other=ids(s).find(k=>k!==i&&r.a[k]===j)
+ if(j!==null&&other!=null&&[0,2,4].includes(s)&&!(s===2&&j===12)){el.value=r.a[i]??'';alert('Bereits bei Aufgabe '+(other+1)+' gewählt.');return}
+ if(j==null)delete r.a[i];else r.a[i]=j
+ persist();badge(i);if($('gap'+(i+1)))$('gap'+(i+1)).textContent=gap(i)
+ $('progress').textContent=Object.keys(r.a).length+' / '+r.list.length
+}
+function showSection(s){
+ r.pos=r.list.indexOf(ids(s)[0]);persist()
+ let options=(r.end||r.carry)?[0,1,2,3,4]:[s]
+ screen('quiz',`<div class="row bar"><b id=progress>${Object.keys(r.a).length} / ${r.list.length}</b><b id=time>${r.end?'90:00':'Übung'}</b><button onclick="submitQuiz()">Block abgeben</button></div>
+ <div class=tabs>${options.map(k=>`<button id="tab${k}" class="${s===k?'primary':''}" onclick="showSection(${k})">${name(k)} · ${ids(k).filter(i=>r.a[i]!=null).length}/${ids(k).length}</button>`).join('')}</div>
+ <details><summary>Antwortbogen · ${s<3?'Lesen':'Sprachbausteine'}</summary>${r.list.filter(k=>(Q[k].s<3)===(s<3)).map(k=>`<button id="badge${k}" class="num ${styleFor(k)}" onclick="showSection(${Q[k].s});$('q${k}').scrollIntoView({block:'center'})">${k+1}</button>`).join('')}</details>
+ <h2>${s<3?'Leseverstehen':'Sprachbausteine'} · Teil ${s<3?s+1:s-2}</h2>${group(s)}
+ <div class=row>${(r.end||r.carry)&&s?'<button onclick="showSection('+(s-1)+')">← Zurück</button>':''}<button class=primary onclick="${(r.end||r.carry)&&s<4?'showSection('+(s+1)+')':'submitQuiz()'}">${(r.end||r.carry)&&s<4?name(s+1)+' →':'Block abgeben'}</button></div>`)
+ tick()
+}
+function report(){
+ let l=last?score(last):null,h=hearing?.done?hearing.score:null,w=paper?.done?paper.score:null
+ let a=[l,h,w],total=a.reduce((n,x)=>n+(x??0),0),left=[105,75,45].reduce((n,x,i)=>n+(a[i]==null?x:0),0)
+ let msg=left===225?'Noch keine Ergebnisse':!left?(total>=135?'Bestanden':'Nicht bestanden'):total>=135?'Punkteschwelle erreicht · Bewertung offen':total+left<135?'135 Punkte nicht mehr erreichbar':'Noch '+(135-total)+' Punkte bis zur Schwelle'
+ return `<article><small>${readingNames[book]} · SCHRIFTLICH · SIMULATION</small><h2>${total} / 225 · ${msg}</h2><progress aria-label="Erreichte Punkte" max=225 value="${total}"></progress><p>Lesen & Grammatik ${l??'–'}/105 · Hören ${h??'–'}/75 · Schreiben ${w??'–'}/45</p>
+ <small>135 Punkte erforderlich. Es zählt das letzte Ergebnis jedes Teils. Keine amtliche Bewertung. ${w!=null?(paper.ai?'KI-Schätzung':'Eigene Eingabe'):''} Die mündliche Prüfung zählt separat (45/75).</small>
+ <p><button onclick="hear()">Hören · 20 Min. →</button> <button onclick="letter()">Schreiben · 30 Min. →</button></p></article>`
+}
+function hear(){stopAudio();
+ if(exam)return alert('Bitte zuerst Lesen und Sprachbausteine abgeben.')
+ if(hearing?.running)return listenScreen()
+ screen('hear',`${hearingReview()}<article><small>${readingNames[book]} · HÖRVERSTEHEN ${book>5?"· Systemstimme":book?"· MP3":""}</small><h2>Nachrichten · Interview · Durchsagen</h2><p>Du hast 5 Minuten für Teil 1, 8 für Teil 2 und 7 für Teil 3. Die Aufnahme startet erst mit ▶ Abspielen. Pause hält auch die Uhr an. Am Zeitlimit wechselt der Teil automatisch.</p>${book>5?'<p>Dein Gerät liest die Texte vor. Aktiviere dafür eine deutsche Stimme in den Spracheinstellungen.</p>':book?'<p>Alle drei Teile sind als MP3 verfügbar. Interview mit zwei KI-Stimmen.</p>':''}${book>0&&book<=5?'':'<details><summary>Deutsche Stimme wählen</summary><select aria-label="Deutsche Stimme" id=voiceList style="max-width:100%" onchange="save(&quot;germanVoice&quot;,this.value)"></select><button onclick="voiceDemo()">Anhören</button></details>'}
+ <button onclick="sample()">Ton testen</button> <span role="status" id=previewStatus></span> <button class=primary onclick="beginAudio()">Hörtest starten</button><details><summary>Eigene Aufnahme pro Teil (optional)</summary>Passende MP3-Datei ohne Vorlesepause lokal auswählen. Kein Upload. Die Aufgaben bleiben unverändert.${[0,1,2].map(j=>`<p>Teil ${j+1} <input type=file accept="audio/*" onchange="files[${j}]=this.files[0]"></p>`).join('')}</details></article>
+ ${[0,1,2].map(j=>`<button onclick="practiceAudio(${j})">Teil ${j+1} üben</button>`).join(' ')}${book?'':`<article><small>VERTIEFUNG 02</small><h2>20 neue Fragen</h2><p>Gleiche Aufnahmen · andere Details. Ohne Zeitlimit und getrennt vom Prüfungsergebnis.</p>${[0,1,2].map(j=>`<button onclick="practiceAudio(${j},1)">Teil ${j+1} →</button>`).join('')}</article>`}${hearing?.done?audioResult():''}`);fillVoices()
+}
+let phase='ready',waiting=null,practiceSet=0
+function voicesDE(){
+ const rank=v=>(/premium|enhanced|verbessert|hochwertig|natural|neural/i.test(v.name)?100:0)+(/markus|yannick|martin|stefan|florian|conrad|hans|daniel/i.test(v.name)?10:0)+(/de.de/i.test(v.lang)?5:0)
+ return (window.speechSynthesis?.getVoices()||[]).filter(v=>/^de[-_]/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a))
+}
+function fillVoices(){
+ const box=$('voiceList');if(!box)return
+ box.innerHTML='<option value="">Automatisch · beste verfügbare Stimme</option>'
+ for(const v of voicesDE())box.add(new Option(v.name+' · '+v.lang,v.voiceURI))
+ box.value=read('germanVoice','');if(box.selectedIndex<0)box.selectedIndex=0
+}
+window.speechSynthesis?.addEventListener?.('voiceschanged',fillVoices)
+function setVoice(u){
+ u.lang='de-DE';const vs=voicesDE(),v=vs.find(v=>v.voiceURI===read('germanVoice',''))||vs[0]
+ if(v)u.voice=v
+ u.rate=.95
+}
+function voiceDemo(){
+ stopAudio();if(!window.speechSynthesis)return alert('Keine Systemstimme verfügbar.')
+ let u=activeSpeech=new SpeechSynthesisUtterance('Guten Morgen! Hier ist der Besucherservice. Die nächste Führung beginnt in fünf Minuten.')
+ setVoice(u);speechSynthesis.speak(u)
+}
+function stopAudio(){
+ seq++;waiting=null;phase='ready'
+ if(player){player.pause();if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);player=null}
+ activeSpeech=null;window.speechSynthesis?.cancel()
+}
+function holdTime(){
+ if(!hearing?.running||hearing.hold)return
+ hearing.hold=Date.now();save('hearing',hearing)
+}
+function releaseTime(){
+ if(!hearing?.hold)return
+ hearing.start+=Date.now()-hearing.hold;delete hearing.hold;save('hearing',hearing)
+}
+function paint(){
+ const b=$('listenBtn'),box=$('sound');if(!b||!box)return
+ const running=hearing?.running,j=running?part():0
+ const ms=running?[30000,360000,810000][j]-elapsed():0
+ b.textContent=phase==='playing'?'Ⅱ Pause':phase==='paused'?'▶ Fortsetzen':phase==='ended'?'↻ Noch einmal':phase==='error'?'▶ Erneut versuchen':'▶ Abspielen'
+ b.hidden=!!running&&phase==='ended'
+ box.className='signal '+phase
+ box.textContent=phase==='playing'?'● Wiedergabe':phase==='paused'?'Pause · '+(running?'Zeit angehalten':'Audio angehalten'):phase==='ended'?'✓ Teil beendet':phase==='error'?'Audio unterbrochen · bitte erneut starten':running&&ms>0?'Lesezeit · '+clock(ms)+' · Start jederzeit möglich':'Bereit · ▶ Abspielen drücken'
+ if($('holdBtn'))$('holdBtn').hidden=phase==='playing'||phase==='paused'
+ if($('holdBtn')&&hearing?.hold&&phase!=='paused')$('holdBtn').textContent='Zeit fortsetzen'
+ else if($('holdBtn'))$('holdBtn').textContent='Zeit pausieren'
+ if(running&&hearing.hold&&phase!=='paused'&&phase!=='error')box.textContent='Pause · Zeit angehalten'
+}
+function pauseClock(){if(hearing.hold)releaseTime();else holdTime();paint()}
+function directSpeech(j){
+ stopAudio();releaseTime();const token=seq;phase='playing';paint()
+ const lines=tracks[j];if(!window.speechSynthesis||!Array.isArray(lines)||!lines.length){phase='error';holdTime();paint();return}
+ const chunks=lines.flatMap(t=>String(t).match(/[^.!?]+[.!?]+[“”»"]?|[^.!?]+$/g)||[String(t)]).filter(t=>t.trim());let k=0
+ function next(){
+ if(token!==seq)return
+ if(phase==='paused'){waiting=next;return}
+ if(k>=chunks.length){activeSpeech=null;phase='ended';releaseTime();paint();return}
+ const u=activeSpeech=new SpeechSynthesisUtterance(chunks[k].trim());setVoice(u)
+ u.onend=()=>{if(token===seq){activeSpeech=null;k++;next()}}
+ u.onerror=e=>{if(token===seq){phase='error';holdTime();paint();const b=$('sound');if(b)b.textContent='Sprachausgabe: '+e.error}}
+ speechSynthesis.speak(u)
+ }
+ speechSynthesis.resume();next()
+}
+const audioRoot=location.hostname.endsWith('.workers.dev')?'/':'./public/'
+function directAudioUrl(j){return audioRoot+(book?'b2-set'+book+'-part'+(j+1):'b2-'+(j+1)+'-v1')+'.mp3'}
+function audioAlternatives(j){return '<div style="margin:8px 0"><button onclick="directSpeech('+j+')">▶ Mit Gerätestimme abspielen</button> '+(book&&book<=5||!book&&j<2?'<a target="_blank" rel="noopener" href="'+directAudioUrl(j)+'">MP3 direkt öffnen</a>':'')+'</div>'}
+function audioToggle(j){
+ if(phase==='playing'){
+ phase='paused';holdTime()
+ if(activeSpeech)window.speechSynthesis.pause();else player?.pause()
+ }else if(phase==='paused'){
+ phase='playing';releaseTime()
+ if(waiting){let fn=waiting;waiting=null;fn()}
+ else if(activeSpeech)window.speechSynthesis.resume()
+ else if(player&&!player.ended){const a=player;a.play().catch(()=>{if(player===a)a.onerror()})}
+ }else{releaseTime();play(j)}
+ paint()
+}
+function sample(){play(0,null)}
+function play(j,lines=tracks[j]){
+ if(book>5&&lines&&!files[j])return directSpeech(j)
+ stopAudio();const token=seq,multi=lines&&!book&&j===2&&!files[j]
+ let i=0
+ phase='playing';paint()
+ function step(){
+ if(token!==seq)return
+ if(phase==='paused'){waiting=step;return}
+ let settled=false
+ function fail(){
+ if(token!==seq||settled)return
+ settled=true;phase='error';holdTime();paint()
+ if(!lines&&$('previewStatus'))$('previewStatus').textContent='Audio nicht verfügbar.'
+ }
+ function done(){
+ if(token!==seq||settled)return
+ settled=true;activeSpeech=null
+ if(multi&&++i<lines.length){setTimeout(step,j===1?420:book?5500:2800);return}
+ phase='ended';releaseTime();paint()
+ }
+ if(multi&&i!==0&&i!==2){
+ if(!window.speechSynthesis)return fail()
+ const phrases=lines[i].match(/[^.!?]+[.!?]+[“”»"]?|[^.!?]+$/g)||[lines[i]]
+ let chunk=0
+ function speakChunk(){
+ if(token!==seq||settled)return
+ if(phase==='paused'){waiting=speakChunk;return}
+ const u=activeSpeech=new SpeechSynthesisUtterance(phrases[chunk].trim());setVoice(u)
+ if(book&&j===1&&i%2){const other=voicesDE().find(v=>v.voiceURI!==u.voice?.voiceURI);if(other)u.voice=other}
+ u.onend=()=>{if(token!==seq||settled)return;activeSpeech=null;if(++chunk<phrases.length)setTimeout(speakChunk,100);else done()}
+ u.onerror=fail;speechSynthesis.speak(u)
+ }
+ speakChunk();return
+ }
+ const src=lines&&files[j]?URL.createObjectURL(files[j]):book&&lines?audioRoot+'b2-set'+book+'-part'+(j+1)+'.mp3':audioRoot+'b2-'+(multi?'3-'+i:lines?j+1:'test')+'-v1.mp3'
+ let fallbackStarted=false
+ function fallback(){
+ if(token!==seq||settled||fallbackStarted)return
+ fallbackStarted=true
+ if(player){player.onended=null;player.onerror=null;player.pause();player=null}
+ if(!window.speechSynthesis||!lines)return fail()
+ const phrases=(multi?[lines[i]]:lines).flatMap(t=>String(t).match(/[^.!?]+[.!?]+[“”»"]?|[^.!?]+$/g)||[String(t)]).filter(t=>t.trim())
+ let k=0
+ function next(){
+ if(token!==seq||settled)return
+ if(phase==='paused'){waiting=next;return}
+ if(k>=phrases.length)return done()
+ const u=activeSpeech=new SpeechSynthesisUtterance(phrases[k].trim());setVoice(u)
+ u.onend=()=>{if(token!==seq||settled)return;activeSpeech=null;k++;next()}
+ u.onerror=fail;speechSynthesis.speak(u)
+ }
+ next()
+ }
+ let a=player=new Audio(src);a.onended=done;a.onerror=fallback;a.play().catch(fallback)
+ }
+ step()
+}
+function elapsed(){return (hearing.hold||Date.now())-hearing.start}
+function advanceAudio(){
+ const j=part()
+ if(phase!=='ended'&&!confirm('Diesen Teil jetzt verlassen? Eine Rückkehr ist nicht möglich.'))return
+ if(j===2)return endAudio()
+ stopAudio();delete hearing.hold;hearing.start=Date.now()-[300000,780000][j];save('hearing',hearing);listenScreen()
+}
+function listenScreen(){
+ const j=part();stopAudio()
+ screen('audio',`<article><div class=bar><div class=row><b id=part data-j="${j}">Hören · ${j+1}/3</b><b id=clock></b><button onclick="if(confirm('Alle drei Hörteile jetzt abgeben?'))endAudio()">Abgeben</button></div><div id=sound></div>${audioAlternatives(j)}<div class=row><button class=primary id=listenBtn onclick="audioToggle(${j})"></button><button id=holdBtn onclick="pauseClock()">Zeit pausieren</button><button onclick="advanceAudio()">${j<2?'Teil '+(j+2)+' →':'Auswerten'}</button></div></div>${rows(j,hearing.a)}<button class=primary onclick="advanceAudio()">${j<2?'Weiter zu Teil '+(j+2)+' →':'Auswerten'}</button></article>`);timers()
+}
+function beginAudio(){save('audioMisses',audioMisses());if(!book&&!files[2]&&!window.speechSynthesis)return alert('Der Hörtest benötigt eine deutsche Systemstimme oder eine eigene Aufnahme.');if(hearing?.done&&!confirm('Bisheriges Hörergebnis ersetzen?'))return
+
+ stopAudio();hearing={running:true,start:Date.now(),a:{},played:{}};save('hearing',hearing);listenScreen()}
+function part(){let t=elapsed();return t<300000?0:t<780000?1:2}
+function rows(j,a,practice=false){return (practice&&practiceSet?extra:listen)[j].map((q,k)=>{let i=[41,46,56][j]+k;return `<div class=question><b>${i}</b> ${practice&&!practiceSet&&audioMisses().includes(i)?'<mark>Wiederholen</mark> ':''}${q}<div>${['Richtig','Falsch'].map((l,n)=>`<label><input type=radio name=h${i} ${a[i]===1-n?'checked':''} onchange="${practice?'trial':'hearing.a'}[${i}]=${1-n};${practice?'':"save('hearing',hearing)"}"> ${l}</label>`).join('')}</div></div>`}).join('')}
+let trial={}
+const {extra,extraKeys,extraWhy}=pack.base
+function practiceAudio(j,set=0){
+ stopAudio();trial={};practiceSet=set
+ screen('practice',`<article><div class=bar><b>${set?'Vertiefung 02':readingNames[book]} · Teil ${j+1}</b><div id=sound></div>${audioAlternatives(j)}<div class=row><button class=primary id=listenBtn onclick="audioToggle(${j})"></button><button onclick="hear()">Zurück</button>${j<2?'<button onclick="practiceAudio('+(j+1)+','+set+')">Teil '+(j+2)+' →</button>':''}</div></div>${rows(j,trial,true)}<button onclick="gradePractice(${j})">Auswerten</button><div id=feedback></div></article>`);paint()
+}
+function gradePractice(j){
+ if(!practiceSet)recordAudio(j,trial)
+ const list=practiceSet?extraKeys:keys
+ const count=[...list[j]].filter((c,k)=>audioCorrect([41,46,56][j]+k,trial[[41,46,56][j]+k],c)).length
+ let next=j<2?`<button onclick="practiceAudio(${j+1},${practiceSet})">Weiter zu Teil ${j+2} →</button>`:practiceSet||book?'':'<button onclick="practiceAudio(0,1)">Vertiefung 02 →</button>'
+ $('feedback').innerHTML='<h2>'+count+' / '+list[j].length+' richtig</h2>'+feedback(j,trial)+next+'<button onclick="hear()">Zur Übersicht</button>'
+}
+function feedback(j,a){const more=a===trial&&practiceSet;return (more?extra:listen)[j].map((q,k)=>{let i=[41,46,56][j]+k,c=+(more?extraKeys:keys)[j][k];if(a===trial&&a[i]==null)return '<p>'+i+' · Offen</p>';return '<p>'+i+' · '+(audioCorrect(i,a[i],c)?'✓':'✗')+' '+(audioCorrect(i,1-c,c)?'Beides akzeptiert':c?'Richtig':'Falsch')+' · '+(more?extraWhy:reasons)[i-41]+'</p>'}).join('')+'<details><summary>Transkript</summary>'+tracks[j].map(x=>'<p>'+x+'</p>').join('')+'</details>'}
+function audioResult(){return '<article><h2>'+hearing.score+' / 75 Punkte</h2>'+(book?'':'<button class=primary onclick="practiceAudio(0,1)">Vertiefung 02 · 20 neue Fragen zum selben Audio →</button>')+[0,1,2].map(j=>feedback(j,hearing.a)).join('')+'</article>'}
+function endAudio(){recordAudio(null,hearing.a,true);stopAudio();hearing.running=false;hearing.done=true;hearing.score=keys.join('').split('').reduce((n,c,k)=>n+(audioCorrect(41+k,hearing.a[41+k],c)?(k>=5&&k<15?2.5:5):0),0);save('hearing',hearing);screen('result','<button class=primary onclick="letter()">Weiter zum Schreiben →</button>'+report()+audioResult())}
+function clock(ms){let n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function timers(){
+ if(hearing?.running){
+ const j=part(),t=elapsed()
+ if(t>=1200000)return endAudio()
+ if(view!=='audio'||+$('part').dataset.j!==j)return listenScreen()
+ $('clock').textContent=clock([300000,780000,1200000][j]-t)
+ paint()
+ }
+ if(paper?.running){if(Date.now()>=paper.end)return finishLetter();if($('wc'))$('wc').textContent=clock(paper.end-Date.now())}
+}
+function letter(){
+ if(exam)return alert('Bitte zuerst Lesen und Sprachbausteine abgeben.')
+ if(paper?.running)return writingExam()
+ screen('letter',`<article><small>${readingNames[book]}</small><h2>Schreiben · 30 Minuten</h2>Wähle eine Aufgabe. Die Zeit läuft ab der Auswahl.${prompts.map((p,j)=>`<p>${p}</p><button class=primary onclick="beginLetter(${j})">${j?'Anfrage':'Beschwerde'} starten</button>`).join('')}</article>`+(paper?.done?letterResult():'')+report())
+}
+function beginLetter(j){if(paper?.done&&!confirm('Letzten Prüfungsbrief ersetzen?'))return;paper={j,text:'',running:true,end:Date.now()+1800000};save('paper',paper);writingExam()}
+function writingExam(){screen('writingExam',`<article><div class="row bar"><b>Schreiben</b><b id=wc></b><button onclick="if(confirm('Brief endgültig abgeben?'))finishLetter()">Abgeben</button></div><p>${prompts[paper.j]}</p><ul>${tasks[paper.j].map(t=>'<li>'+t+'</li>').join('')}</ul>Mindestens 150 Wörter. Bearbeite drei Punkte oder zwei und einen passenden eigenen Aspekt. Denke an Betreff, Anrede und Gruß.<textarea aria-label="Prüfungsbrief" id=brief oninput="paper.text=this.value;save('paper',paper);wordCount()"></textarea><span id=words></span>${feedbackChoice()}${profile.pro?'<label><input id="autoCoach" type="checkbox"> Bei Abgabe mit Pro korrigieren lassen</label><p>Wenn du diese Option wählst, werden Aufgabe und Text an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten verwenden.</p>':'<p>Optional · Mit einem Pro-Code werden Brief und Aufgabe bei der Abgabe an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten eingeben.</p><input type=password id=autoKey aria-label="Pro-Code für KI-Schätzung" autocomplete="off" placeholder="Pro-Code">'}</article>`);$('brief').value=paper.text;wordCount();timers()}
+function wordCount(){$('words').textContent=(paper.text.match(/\S+/g)||[]).length+' Wörter'}
+function savedFeedback(){
+ if(!paper.feedback)return ''
+ if(!paper.feedbackLang)return '<details><summary>Früheres KI-Feedback anzeigen</summary><pre dir="auto">'+escapeText(paper.feedback)+'</pre></details>'
+ const lang=supported(paper.feedbackLang)
+ return '<pre dir="'+(lang==='ar'?'rtl':'ltr')+'" lang="'+lang+'">'+escapeText(paper.feedback)+'</pre>'
+}
+function letterResult(){return `<article><h2>Prüfungsbrief · ${paper.score??'offen'} / 45</h2><pre>${escapeText(paper.text)}</pre>${savedFeedback()}<label>Extern bewertete Punkte <input type=number min=0 max=45 step=3 id=manual></label><button onclick="manualGrade()">Übernehmen</button></article>`+box('paper')}
+function manualGrade(){let v=$('manual');if(!v.value||!v.checkValidity())return alert('0–45 in Dreierschritten');paper.score=+v.value;paper.ai=false;paper.feedback='';save('paper',paper);letter()}
+function finishLetter(){save("full",false);let code=$('autoKey')?.value?.trim();let auto=$('autoCoach')?.checked;paper.running=false;paper.done=true;save('paper',paper);letter();if(code||auto){$('key').value=code||'';ask('paper')}}
+function route(f){if(hearing?.running||paper?.running)return alert('Bitte zuerst den laufenden Block abgeben.');stopAudio();f()}
+setInterval(timers,500)
+home();if(hearing?.running)listenScreen();else if(paper?.running)writingExam()
+if(carry){
+ history.replaceState(null,'','/b2')
+ if(!exam&&!paper?.running&&!hearing?.running){
+  const guest=JSON.parse(sessionStorage.getItem('dp:probe')||'{}')
+  const a={}
+  for(let i=0;i<15;i++)if(Number.isInteger(guest[i])&&guest[i]>=0&&guest[i]<Q[i].o.length)a[i]=guest[i]
+  r={list:all,a,flags:[],pos:15,carry:true}
+  sessionStorage.removeItem('dp:continue')
+  sessionStorage.removeItem('dp:target')
+  showSection(2)
+  $('q15').scrollIntoView({block:'center'})
+  $('q15').querySelector('select').focus({preventScroll:true})
+ }
+}
+
+</script></html>
