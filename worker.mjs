@@ -138,7 +138,23 @@ export class Members {
    const ip=req.headers.get('CF-Connecting-IP')||'unknown'
    if(req.method!=='GET'&&!post)return fail('Methode nicht erlaubt.',405)
    if(post&&(req.headers.get('Origin')!==HOST||req.headers.get('X-DeutschPilot')!=='1'||req.headers.get('content-type')?.split(';')[0]!=='application/json'))return noAccess()
-   /*IMPORT_ROUTE*/
+   if(path==='/api/load-quick-v1'&&post){
+    if(this.row("SELECT k FROM papers WHERE k='kurz-v1'"))return fail('Bereits installiert.',409)
+    if(+req.headers.get('content-length')!==1793447)return fail('Unerwartete Größe.')
+    const raw=await req.text()
+    if(!equal(hash(raw),'1520e6996b36b5eee9a2237df07c97385aef2b76f231561821edfe2704da0279'))return fail('Datei passt nicht zur Freigabe.',403)
+    const {drills,audio}=JSON.parse(raw)
+    const saved=this.state.storage.transactionSync(()=>{
+      this.sql.exec("INSERT INTO papers(k,payload) VALUES(?,?)",'kurz-v1',safeData(drills))
+      for(const [name,v] of Object.entries(audio))this.sql.exec("INSERT INTO papers(k,payload) VALUES(?,?)",'kurz-audio-'+name,v)
+      const db=JSON.parse(this.row("SELECT payload FROM papers WHERE k='kurz-v1'").payload)
+      if(JSON.stringify(db)!==JSON.stringify(drills))throw Error()
+      const clips=Object.keys(audio).filter(name=>this.row('SELECT payload FROM papers WHERE k=?','kurz-audio-'+name)?.payload===audio[name]).length
+      if(clips!==4)throw Error()
+      return {groups:db.length,items:db.reduce((n,x)=>n+x.qs.length,0),clips}
+    })
+    return json({ok:true,saved})
+   }
    if(post){
     const len=Number(req.headers.get('content-length'))
     if(!Number.isInteger(len)||len<1||len>(path==='/api/coach'?16000:3200))return fail()
@@ -174,7 +190,14 @@ export default {async fetch(req,env){
   const url=new URL(req.url),path=url.pathname
   if(url.origin!==HOST)return missing()
   const obj=env.MEMBERS.get(env.MEMBERS.idFromName('school-v1'),{locationHint:'weur'})
-  /*STAGE_ENTRY*/
+  if(path==='/material-v1'&&req.method==='GET')return html(`<!doctype html><html lang="de"><meta charset=utf-8><title>DeutschPilot · Kurztraining</title><style>body{max-width:680px;margin:12vh auto;font:18px/1.6 system-ui;color:#12294b}button,input{font:inherit;padding:12px}</style>
+  <h1>Kurztraining · Import</h1><p>Nur das freigegebene Paket v1 kann einmalig hinzugefügt werden. Bestehende Konten und Modelltests bleiben unverändert.</p>
+  <input type=file accept=".json"><button disabled>Importieren</button><p role=status id=state>Bitte wähle das Paket aus.</p><a href="/">Zum Training</a>
+  <script>
+  const f=document.querySelector('input'),b=document.querySelector('button'),v=document.querySelector('#state')
+  f.onchange=()=>{b.disabled=!f.files.length;v.textContent=f.files[0]?.name||'Keine Datei'}
+  b.onclick=async()=>{b.disabled=true;v.textContent='Import läuft …';try{const r=await fetch('/api/load-quick-v1',{method:'POST',headers:{'X-DeutschPilot':'1','Content-Type':'application/json'},body:f.files[0]});const d=await r.json();v.textContent=d.ok?'Gespeichert und geprüft · '+d.saved.groups+' Übungen · '+d.saved.items+' Aufgaben · '+d.saved.clips+' Audios':d.error}catch{v.textContent='Bitte Status prüfen.'}}
+  </script></html>`)
   if(['/', '/DeutschPilot.html','/index.html'].includes(path)&&req.method==='GET')return html(portal)
   if(/^\/b2-[a-zA-Z0-9-]+\.mp3$/.test(path)&&['GET','HEAD'].includes(req.method)){
    const result=await obj.fetch(new Request(url.origin+'/api/media',{headers:req.headers}))
