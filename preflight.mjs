@@ -1,3 +1,4 @@
+import {createHash,randomBytes,scryptSync,timingSafeEqual} from 'node:crypto'
 import old from './worker.mjs'
 const portal='',training='',levels=''
 const claimHash='6e9cd796876312853c79777facd77e17339861940f747f2c49baa2a940865628'
@@ -190,7 +191,7 @@ export default {async fetch(req,env){
   const url=new URL(req.url),path=url.pathname
   if(url.origin!==HOST)return missing()
   const obj=env.MEMBERS.get(env.MEMBERS.idFromName('school-v1'),{locationHint:'weur'})
-  if(path==='/api/readiness'||path==='/api/load-bank')return obj.fetch(req)
+  if(path==='/api/readiness'||path==='/api/load-bank')return await obj.fetch(req)
   if(path==='/datenimport')return html(`<!doctype html><html lang="de"><meta charset=utf-8><title>DeutschPilot · Datenimport</title><style>body{max-width:640px;margin:9vh auto;font:18px/1.5 system-ui;color:#12294b}button,input{font:inherit;padding:12px;margin:12px 0}button{background:#1642cd;color:white;border:0;border-radius:12px}</style><h1>DeutschPilot · Datenimport</h1><p>Eine freigegebene Prüfungsdatei wird in den geschützten Speicher übernommen. Kein Überschreiben vorhandener Tests.</p><input type=file accept=".json"><br><button disabled>Tests übernehmen</button><p role=status id=state>Kontodienst wird geprüft …</p><script>
   const f=document.querySelector('input'),b=document.querySelector('button'),v=document.querySelector('#state')
   fetch('/api/readiness').then(r=>r.json()).then(s=>v.textContent=s.ready?'Bereit · Inhaberkonto reserviert: '+(s.ownerReserved?'ja':'nein'):(s.error||'Nicht bereit')).catch(()=>v.textContent='Dienst nicht erreichbar')
