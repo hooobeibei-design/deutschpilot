@@ -456,7 +456,7 @@ const skillInfo={
  lesen:['Lesen 2','Details verstehen','Lies den Artikel. Entscheide dich bei jeder Frage für eine Antwort.'],
  titel:['Lesen 1','Überschriften zuordnen','Finde für jeden kurzen Text die passende Überschrift. Zwei bleiben übrig.'],
  anzeigen:['Lesen 3','Anzeigen & Situationen','Welche Anzeige passt zur Situation? Wähle X, falls es keine passende Anzeige gibt.'],
- hoeren:['Hören','Kurze Mitteilungen','Lies die Fragen und höre die Aufnahme. Du kannst pausieren und erneut hören.'],
+ hoeren:['Hören','Durchsagen & Interviews','Lies zuerst die Aussagen. Höre die Aufnahme und entscheide Richtig oder Falsch. Du kannst pausieren und erneut hören.'],
  schreiben:['Schreiben','Briefe & Stellungnahmen','Welche Formulierung erfüllt das Ziel? Wähle zuerst aus und schreibe dann selbst weiter.'],
  sprechen:['Sprechen','Gespräche führen','Wähle die passende Reaktion. Sprich danach frei.']
 }
@@ -674,7 +674,7 @@ function resultNav(d){
 }
 function story(d){
  const txt='<div class="k-story'+(isGap(d)?' k-gap':'')+'">'+esc(d.text).replace(/\[(\d+)\]/g,(_,n)=>gapMenu(+n-1))+'</div>'
- if(d.cat==='hoeren')return '<audio id="clip" controls preload="metadata" playsinline src="/kurz-audio/'+d.id+'.mp3" aria-label="Hörtext" onerror="audioIssue()"></audio><small>KI-Stimme · <button type="button" onclick="replay()">Von vorn hören</button></small><p class="status" role="status" id="soundIssue"></p><details id="transcript" '+(done?'open':'')+'><summary>Hörtext anzeigen</summary>'+txt+'</details>'
+ if(d.cat==='hoeren')return '<audio id="clip" controls preload="metadata" playsinline src="'+esc(d.audio||'/kurz-audio/'+d.id+'.mp3')+'" aria-label="Hörtext" onerror="audioIssue()"></audio><small>KI-Stimme · <button type="button" onclick="replay()">Von vorn hören</button></small><p class="status" role="status" id="soundIssue"></p><details id="transcript" '+(done?'open':'')+'><summary>Hörtext anzeigen</summary>'+txt+'</details>'
  if(d.cat==='wort'&&!done)return '<div class="k-bank">'+d.qs[0][1].map((x,i)=>'<span id="pool'+i+'">'+esc(x)+'</span>').join('')+'</div>'+txt
  return d.text?txt:''
 }

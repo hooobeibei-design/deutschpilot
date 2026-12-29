@@ -5,6 +5,8 @@ import levels from './levels.html'
 import kurz from './kurz.html'
 import newsPage from './nachrichten.html'
 import newsBank from './news-data.js'
+import newListening from './quick-listening.js'
+const withListening=old=>{const ids=new Set(old.map(d=>d.id));return [...old,...newListening.filter(d=>!ids.has(d.id))]}
 const claimHash='6e9cd796876312853c79777facd77e17339861940f747f2c49baa2a940865628'
 const HOST='https://deutschpilot.hooobeibei.workers.dev'
 const owner='deutschpilot', cookie='__Host-dp_session', life=2592000
@@ -192,7 +194,7 @@ export class Members {
   if(!body.progress||typeof body.progress!=='object'||Array.isArray(body.progress))return fail()
   const file=this.row("SELECT payload FROM papers WHERE k='kurz-v1'")
   if(!file)return fail('Das Kurztraining wird gerade vorbereitet.',503)
-  const drills=JSON.parse(file.payload),entries=Object.entries(body.progress),byId=new Map(drills.map(d=>[d.id,d]))
+  const drills=withListening(JSON.parse(file.payload)),entries=Object.entries(body.progress),byId=new Map(drills.map(d=>[d.id,d]))
   if(entries.length>Math.max(300,drills.length))return fail()
   const saved=this.readQuickProgress(u.uid)
   for(const [id,raw] of entries){
@@ -251,7 +253,7 @@ export class Members {
     if(!u)return quickLogin(url)
     const file=this.row("SELECT payload FROM papers WHERE k='kurz-v1'")
     if(!file)return fail('Das Kurztraining wird gerade vorbereitet.',503)
-    return html(kurz.replace('/*PROFILE*/null',()=>safeData(info(u))).replace('/*PROGRESS*/null',()=>safeData(this.readQuickProgress(u.uid))).replace('/*PACK*/null',()=>file.payload))
+    return html(kurz.replace('/*PROFILE*/null',()=>safeData(info(u))).replace('/*PROGRESS*/null',()=>safeData(this.readQuickProgress(u.uid))).replace('/*PACK*/null',()=>safeData(withListening(JSON.parse(file.payload)))))
    }
    if(!u)return loginPage()
    const sub=path.match(/^\/test\/(A1|A2|B1)\/([1-5])$/)
