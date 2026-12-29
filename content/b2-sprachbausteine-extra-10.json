@@ -1,0 +1,347 @@
+{
+  "title": "B2 Sprachbausteine – Zusatztraining 01–10",
+  "format": "single-choice cloze",
+  "note": "Original practice materials, not official telc questions. Not wired to Cloudflare deployment.",
+  "sets": [
+    {
+      "id": "b2-sb-extra-01",
+      "title": "Arbeitszeit im Wandel",
+      "text": "Viele Unternehmen bieten inzwischen flexible Arbeitszeiten an. Mitarbeitende können ihren Arbeitstag selbst gestalten, ___ sie bestimmte Kernzeiten einhalten. Diese Regelung trägt ___ bei, Beruf und Familie besser zu vereinbaren. Allerdings müssen Teams darauf achten, ___ wichtige Informationen rechtzeitig weitergegeben werden.",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "sofern",
+            "obwohl",
+            "damit"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "dazu",
+            "darauf",
+            "davon"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "dass",
+            "ob",
+            "als"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-02",
+      "title": "Eine neue Wohnung",
+      "text": "Wer eine Wohnung sucht, sollte sich frühzeitig ___ die erforderlichen Unterlagen kümmern. Vermieter verlangen häufig einen Nachweis ___ das Einkommen. Vor der Unterschrift empfiehlt es sich, den Mietvertrag sorgfältig ___ prüfen.",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "um",
+            "für",
+            "an"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "über",
+            "auf",
+            "von"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "zu",
+            "bei",
+            "mit"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-03",
+      "title": "Fortbildung im Beruf",
+      "text": "Eine Fortbildung kann sich lohnen, ___ man bereits viele Jahre Berufserfahrung hat. Besonders wichtig ist es, ein Angebot zu wählen, das ___ den eigenen Zielen passt. Einige Arbeitgeber beteiligen sich ___ den Kosten.",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "auch wenn",
+            "sobald",
+            "indem"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "zu",
+            "mit",
+            "bei"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "an",
+            "auf",
+            "für"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-04",
+      "title": "Nachhaltig einkaufen",
+      "text": "Immer mehr Menschen achten ___ die Herkunft ihrer Lebensmittel. Regionale Produkte haben häufig kürzere Transportwege, ___ nicht jedes regionale Produkt automatisch umweltfreundlich ist. Entscheidend ist auch, ___ es hergestellt wurde.",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "auf",
+            "über",
+            "für"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "obwohl",
+            "damit",
+            "sobald"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "wie",
+            "wer",
+            "wohin"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-05",
+      "title": "Ein Termin beim Amt",
+      "text": "Wer einen Termin beim Bürgerbüro vereinbart hat, sollte rechtzeitig erscheinen. Falls man verhindert ist, sollte man den Termin möglichst früh ___ . Auf diese Weise steht er anderen Personen ___ Verfügung. Welche Dokumente benötigt werden, lässt sich meist auf der Internetseite ___ .",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "absagen",
+            "aufsagen",
+            "aussagen"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "zur",
+            "in",
+            "bei"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "nachlesen",
+            "vorlesen",
+            "mitlesen"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-06",
+      "title": "Gesundheit am Arbeitsplatz",
+      "text": "Langes Sitzen kann zu Beschwerden führen. Deshalb wird empfohlen, regelmäßig Pausen ___ machen. Schon kurze Bewegungsphasen können dazu beitragen, Verspannungen ___ vermeiden. Wichtig ist, dass Bewegung in den Alltag ___ wird.",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "zu",
+            "für",
+            "an"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "zu",
+            "mit",
+            "bei"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "integriert",
+            "integrieren",
+            "integrierte"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-07",
+      "title": "Öffentliche Verkehrsmittel",
+      "text": "Aufgrund von Bauarbeiten wird die Bahnlinie vorübergehend ___ . Fahrgäste werden gebeten, sich vor Reisebeginn ___ mögliche Änderungen zu informieren. Als Ersatz stehen Busse ___ Verfügung.",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "umgeleitet",
+            "umgeleiten",
+            "umleiten"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "über",
+            "an",
+            "mit"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "zur",
+            "zu",
+            "in"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-08",
+      "title": "Ehrenamtliche Arbeit",
+      "text": "Viele Vereine sind auf Menschen angewiesen, die sich freiwillig ___ . Wer mithelfen möchte, kann sich direkt ___ den Verein wenden. Oft sind keine besonderen Vorkenntnisse erforderlich, ___ Zuverlässigkeit ist wichtig.",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "engagieren",
+            "engagiert",
+            "engagierte"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "an",
+            "bei",
+            "über"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "aber",
+            "denn",
+            "weil"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-09",
+      "title": "Digitale Weiterbildung",
+      "text": "Onlinekurse ermöglichen es, unabhängig ___ Wohnort zu lernen. Allerdings setzt erfolgreiches Lernen voraus, ___ man seine Zeit gut einteilt. Wer regelmäßig übt, kann das Gelernte besser ___ .",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "vom",
+            "am",
+            "zum"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "dass",
+            "ob",
+            "als"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "behalten",
+            "erhalten",
+            "verhalten"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "b2-sb-extra-10",
+      "title": "Reisen mit Kindern",
+      "text": "Bei längeren Fahrten ist es sinnvoll, ausreichend Pausen ___ . Kinder können sich währenddessen bewegen, ___ die Weiterfahrt angenehmer wird. Außerdem sollte man Getränke und kleine Snacks ___ .",
+      "questions": [
+        {
+          "number": 1,
+          "options": [
+            "einzuplanen",
+            "einplanen",
+            "eingeplant"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 2,
+          "options": [
+            "sodass",
+            "obwohl",
+            "während"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "number": 3,
+          "options": [
+            "mitnehmen",
+            "mitgenommen",
+            "mitzunehmen"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    }
+  ]
+}
