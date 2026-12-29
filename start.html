@@ -553,7 +553,7 @@ function privacy(){
 function render(){
  const k=location.hash.slice(1)
  view='home';err('');header();scrollTo(0,0)
- const short=k.match(/^kurz-(A1|A2|B1|B2)(?:-(gram|wort|lesen|titel|anzeigen|hoeren|schreiben|sprechen))?$/)
+ const short=k.match(/^kurz-(A1|A2|B1|B2)(?:-(gram|wort|lesen|titel|anzeigen|hoeren|schreiben|sprechen|dotlesen))?$/)
  if(short){
   const to='/kurz?niveau='+short[1]+(short[2]?'&teil='+short[2]:'')
   if(person)return location.replace(to)
