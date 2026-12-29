@@ -451,6 +451,7 @@ for(const [id,lines] of Object.entries(generalHelp))guides[id].splice(3,5,...lin
 
 const profile=/*PROFILE*/null, drills=/*PACK*/null, serverProgress=/*PROGRESS*/null
 const skillInfo={
+ dotlesen:['Dot · Tagestraining','B2 · Gezieltes Lesetraining 26','20 Originalaufgaben: Überschriften, Textverständnis und Anzeigen. Lies zuerst die Frage, finde den Beleg und prüfe dann deine Antwort.'],
  gram:['Sprachbausteine 1','Grammatik im Text','Wähle für jede Lücke eine von drei Lösungen.'],
  wort:['Sprachbausteine 2','Wortschatz & Wendungen','Ergänze jede Lücke mit einem Wort aus der Liste. Jedes Wort passt höchstens einmal. Drei bleiben übrig.'],
  lesen:['Lesen 2','Details verstehen','Lies den Artikel. Entscheide dich bei jeder Frage für eine Antwort.'],
@@ -557,6 +558,8 @@ const isSkipped=d=>!isDone(d)&&data[d.id]?.skipped===true
 const isOpen=d=>!isDone(d)&&!isSkipped(d)
 const isOk=(d,i)=>data[d.id]?.lastDone?.[i]===d.qs[i][2]
 const score=d=>d.qs.reduce((n,_,i)=>n+Number(isOk(d,i)),0)
+const dotStats=()=>{const all=sets('dotlesen');return {total:all.length,graded:all.filter(wasGraded).length,points:all.reduce((n,d)=>n+(isOk(d,0)?d.points:0),0),max:all.reduce((n,d)=>n+d.points,0),wrong:all.filter(d=>wasGraded(d)&&!isOk(d,0)).length}}
+const dotScore=()=>{const s=dotStats();return '<p class="k-status-note"><strong>'+s.points+' / '+s.max+' Punkte</strong> · '+s.graded+' / '+s.total+' bewertet · '+s.wrong+' Fehler · unabhängig vom Modelltest</p>'}
 const inProgress=d=>isOpen(d)&&!!data[d.id]?.ans?.some(x=>Number.isInteger(x))
 const byId=id=>drills.find(d=>d.id===id&&d.level===level)
 const skillName=d=>d.level==='B2'?skillInfo[d.cat][0]:d.cat==='gram'?'Grammatik':'Lesen'
@@ -601,10 +604,10 @@ function move(id){
 function landingQuick(){
  const set=sets(),completed=set.filter(isDone).length,opened=set.filter(inProgress).sort((a,b)=>data[b.id].when-data[a.id].when)[0],mistakes=set.filter(x=>wasGraded(x)&&score(x)<x.qs.length)
  const info=guidance!=='de'?'<div class="k-help" lang="'+esc(guidance)+'" dir="auto">'+esc(helpQuick[guidance])+'</div>':''
- A.innerHTML='<section class="k-lead"><div><span class="eyebrow">DeutschPilot · '+level+'</span><h1>Kurztraining</h1><p>Eine Übung, direktes Feedback. Neue Texte außerhalb der Modelltests.</p></div><div class="k-stats"><b>'+completed+' / '+set.length+'</b> Übungen geschafft</div></section><div class="k-actions"><div class="k-nav" aria-label="Sprachniveau">'+levels.map(l=>'<a '+(level===l?'aria-current="page"':'')+' href="/kurz?niveau='+l+'">'+l+'</a>').join('')+'</div>'+(mistakes.length?'<a href="#fehler">Zum Wiederholen ('+mistakes.length+') →</a>':'')+'</div>'+info+(level==='B2'?'<a class="k-jump" href="/nachrichten">Nachrichten hören →<small>Aktuelle Hörtexte, direkte Auswertung und Wortschatz</small></a>':'')+(opened?'<a class="k-jump" href="'+lessonURL(opened)+'">Fortsetzen · '+esc(opened.title)+' →<small>'+skillName(opened)+' · '+data[opened.id].ans.filter(Number.isInteger).length+' von '+opened.qs.length+' beantwortet</small></a>':'')+'<div class="k-grid">'+Object.keys(skillInfo).map(cat=>{
+ A.innerHTML='<section class="k-lead"><div><span class="eyebrow">DeutschPilot · '+level+'</span><h1>Kurztraining</h1><p>Eine Übung, direktes Feedback. Wähle unabhängige Übungen oder das Dot-Tagestraining.</p></div><div class="k-stats"><b>'+completed+' / '+set.length+'</b> Übungen geschafft</div></section><div class="k-actions"><div class="k-nav" aria-label="Sprachniveau">'+levels.map(l=>'<a '+(level===l?'aria-current="page"':'')+' href="/kurz?niveau='+l+'">'+l+'</a>').join('')+'</div>'+(mistakes.length?'<a href="#fehler">Zum Wiederholen ('+mistakes.length+') →</a>':'')+'</div>'+info+(level==='B2'?'<a class="k-jump" href="/nachrichten">Nachrichten hören →<small>Aktuelle Hörtexte, direkte Auswertung und Wortschatz</small></a>':'')+(opened?'<a class="k-jump" href="'+lessonURL(opened)+'">Fortsetzen · '+esc(opened.title)+' →<small>'+skillName(opened)+' · '+data[opened.id].ans.filter(Number.isInteger).length+' von '+opened.qs.length+' beantwortet</small></a>':'')+'<div class="k-grid">'+Object.keys(skillInfo).map(cat=>{
  const list=sets(cat);if(!list.length)return ''
  const first=list[0],n=list.filter(isDone).length,d=next(cat),open=list.filter(isOpen).length,skipped=list.filter(isSkipped).length,url=d?lessonURL(d):listURL(cat,'alle')
- return '<section class="k-tile"><div class="row"><span class="k-tag">'+skillName(first)+'</span><small>'+n+' / '+list.length+' erledigt</small></div><div><h2>'+titleFor(first)+'</h2><p>'+skillInfo[cat][2]+'</p></div><div class="k-meter"><i style="width:'+n/list.length*100+'%"></i></div><div class="k-status-note">'+open+' offen'+(skipped?' · '+skipped+' übersprungen':'')+'</div><div class="k-foot"><a class="button primary" href="'+url+'">'+(d?inProgress(d)?'Fortsetzen':'Offene starten':'Übersicht')+' →</a><a href="'+listURL(cat)+'">Übungen &amp; Fortschritt</a></div></section>'
+ return '<section class="k-tile"><div class="row"><span class="k-tag">'+skillName(first)+'</span><small>'+n+' / '+list.length+' erledigt</small></div><div><h2>'+titleFor(first)+'</h2><p>'+skillInfo[cat][2]+'</p>'+(cat==='dotlesen'?dotScore()+'<a href="'+listURL(cat,'teil2')+'">Teil 2 · Fragen 6–10 →</a>':'')+'</div><div class="k-meter"><i style="width:'+n/list.length*100+'%"></i></div><div class="k-status-note">'+open+' offen'+(skipped?' · '+skipped+' übersprungen':'')+'</div><div class="k-foot"><a class="button primary" href="'+url+'">'+(d?inProgress(d)?'Fortsetzen':'Offene starten':'Übersicht')+' →</a><a href="'+listURL(cat)+'">Übungen &amp; Fortschritt</a></div></section>'
  }).join('')+'</div><p class="k-info">Dein Fortschritt wird automatisch mit deinem Konto synchronisiert. Erledigte und übersprungene Aufgaben werden beim Start ausgelassen. Du kannst sie jederzeit wieder öffnen.</p>'
 }
 function backToList(cat){
@@ -612,13 +615,13 @@ function backToList(cat){
 }
 function listOf(cat,filter='offen'){
  const all=cat?sets(cat):sets().filter(d=>wasGraded(d)&&score(d)<d.qs.length)
- const choices=[['offen','Offen',isOpen],['erledigt','Erledigt',isDone],['skip','Übersprungen',isSkipped],['alle','Alle',()=>true]]
+ const choices=[['offen','Offen',isOpen],['erledigt','Erledigt',isDone],['skip','Übersprungen',isSkipped],['alle','Alle',()=>true]];if(cat==='dotlesen')choices.push(['fehler','Fehler',d=>wasGraded(d)&&!isOk(d,0)],...([1,2,3].map(p=>['teil'+p,'Teil '+p,d=>d.part===p])))
  const choice=choices.find(x=>x[0]===filter)||choices[0]
  const rows=cat?all.filter(choice[2]).sort((a,b)=>Number(inProgress(b))-Number(inProgress(a))):all
  const tabs=cat?'<nav class="k-filter" aria-label="Übungen filtern">'+choices.map(([id,label,fn])=>'<a href="'+listURL(cat,id)+'" '+(id===choice[0]?'aria-current="page"':'')+'>'+label+' ('+all.filter(fn).length+')</a>').join('')+'</nav>':''
  const cards=rows.map(d=>'<div class="k-entry"><a class="k-lesson" href="'+lessonURL(d)+'"><span>'+String(all.indexOf(d)+1).padStart(2,'0')+' · '+esc(d.title)+'<small>'+(cat?'':skillName(d)+' · ')+d.qs.length+' Aufgaben · '+d.minutes+' Min.</small></span><em>'+esc(statusLabel(d))+' →</em></a><div class="k-entry-actions">'+manageButtons(d)+'</div></div>').join('')
  const empty=cat?'<p class="k-empty">'+(choice[0]==='offen'?'Keine offenen Aufgaben. Du kannst erledigte oder übersprungene Übungen über die Filter oben wieder öffnen.':'In diesem Filter gibt es keine Übungen.')+'</p>':'<p class="k-empty">Du hast keine offenen Fehler.</p>'
- A.innerHTML='<div class="k-wrap">'+backToList()+'<article><span class="eyebrow">'+level+(cat?' · '+skillName(all[0]):'')+'</span><h1>'+(cat?titleFor(all[0]):'Zum Wiederholen')+'</h1><p>'+(cat?'Wähle eine offene Übung. Erledigte und übersprungene Übungen bleiben gespeichert. Markiere ältere, bereits gelöste Aufgaben bei Bedarf als erledigt.':'Hier findest du Übungen mit Fehlern. Öffne eine Auswertung, um gezielt zu wiederholen.')+'</p>'+tabs+cards+(!rows.length?empty:'')+'</article></div>'
+ A.innerHTML='<div class="k-wrap">'+backToList()+'<article><span class="eyebrow">'+level+(cat?' · '+skillName(all[0]):'')+'</span><h1>'+(cat?titleFor(all[0]):'Zum Wiederholen')+'</h1><p>'+(cat?'Wähle eine offene Übung. Erledigte und übersprungene Übungen bleiben gespeichert. Markiere ältere, bereits gelöste Aufgaben bei Bedarf als erledigt.':'Hier findest du Übungen mit Fehlern. Öffne eine Auswertung, um gezielt zu wiederholen.')+'</p>'+(cat==='dotlesen'?dotScore():'')+tabs+cards+(!rows.length?empty:'')+'</article></div>'
 }
 function gapMenu(i){
  const [q,opts,right]=current.qs[i]
@@ -629,9 +632,9 @@ function question(i){
  const [q,opts,right,why]=current.qs[i]
  if(done){
   const ok=ans[i]===right
-  return '<div id="review'+i+'" class="k-check '+(ok?'good':'wrong')+'"><b>'+(ok?'✓ Richtig':'✕ Falsch')+' · '+(isGap(current)?esc(q):String(i+1))+'</b>'+(isGap(current)?'':'<p>'+esc(q)+'</p>')+(ok?'':'<p>Deine Antwort · <del>'+esc(opts[ans[i]])+'</del></p>')+'<p><strong>'+(ok?'':'Lösung · ')+esc(opts[right])+'</strong></p><p class="reason">'+esc(why)+'</p></div>'
+  return '<div id="review'+i+'" class="k-check '+(ok?'good':'wrong')+'"><b>'+(ok?'✓ Richtig':'✕ Falsch')+' · '+(isGap(current)?esc(q):String(current.number??i+1))+'</b>'+(isGap(current)?'':'<p>'+esc(q)+'</p>')+(ok?'':'<p>Deine Antwort · <del>'+esc(opts[ans[i]])+'</del></p>')+'<p><strong>'+(ok?'':'Lösung · ')+esc(opts[right])+'</strong></p><p class="reason">'+esc(why)+'</p></div>'
  }
- return '<fieldset><legend>'+(i+1)+' · '+esc(q)+'</legend>'+opts.map((x,j)=>'<label class="option"><input type="radio" name="q'+i+'" '+(j===0?'id="answer'+i+'"':'')+' value="'+j+'" onchange="pick('+i+','+j+')" '+(ans[i]===j?'checked':'')+'><span>'+esc(x==='X'&&current.cat==='anzeigen'?'X · Keine passende Anzeige':x)+'</span></label>').join('')+'</fieldset>'
+ return '<fieldset><legend>'+(current.number??i+1)+' · '+esc(q)+'</legend>'+opts.map((x,j)=>'<label class="option"><input type="radio" name="q'+i+'" '+(j===0?'id="answer'+i+'"':'')+' value="'+j+'" onchange="pick('+i+','+j+')" '+(ans[i]===j?'checked':'')+'><span>'+esc(x==='X'&&current.cat==='anzeigen'?'X · Keine passende Anzeige':x)+'</span></label>').join('')+'</fieldset>'
 }
 function updateAnswered(){
  if(done)return
@@ -650,13 +653,14 @@ function pick(i,value){
  const j=value===''?null:Number(value)
  if(j!==null&&(!Number.isInteger(j)||!current.qs[i][1][j]))return
  if(current.cat==='wort'&&j!==null&&ans.some((v,k)=>v===j&&k!==i))return
- ans[i]=j;commit();updateAnswered()
+ ans[i]=j;if(current.cat==='dotlesen'&&j!==null){grade();return}commit();updateAnswered()
  $('missing').textContent=''
 }
 function grade(){
  if(done)return
  const blank=current.qs.findIndex((q,i)=>!Number.isInteger(ans[i]))
  if(blank>=0){
+  if(current.cat==='dotlesen'&&current.part===2)$('answer'+blank)?.closest('details')?.setAttribute('open','');
   $('missing').textContent='Bitte beantworte noch Aufgabe '+(blank+1)+'.'
   const f=$('answer'+blank);f.scrollIntoView({block:'center'});f.focus({preventScroll:true});return
  }
@@ -670,7 +674,8 @@ function retry(wrongOnly){
 }
 function resultNav(d){
  const n=next(d.cat,d)
- return n?'<a class="button primary" href="'+lessonURL(n)+'">Nächste offene Übung · '+esc(n.title)+' →</a>':'<a class="button primary" href="'+listURL(d.cat)+'">Keine offenen Aufgaben · Übersicht →</a>'
+ const wrong=d.cat==='dotlesen'&&dotStats().wrong?'<a href="'+listURL(d.cat,'fehler')+'">Fehler gezielt wiederholen →</a> ':''
+ return wrong+(n?'<a class="button primary" href="'+lessonURL(n)+'">Nächste offene Übung · '+esc(n.title)+' →</a>':'<a class="button primary" href="'+listURL(d.cat)+'">Keine offenen Aufgaben · Übersicht →</a>')
 }
 function story(d){
  const txt='<div class="k-story'+(isGap(d)?' k-gap':'')+'">'+esc(d.text).replace(/\[(\d+)\]/g,(_,n)=>gapMenu(+n-1))+'</div>'
@@ -687,11 +692,11 @@ function replay(){
 function paint(){
  const d=current,same=sets(d.cat),n=same.indexOf(d)+1,num=score(d),miss=d.qs.length-num
  const top=backToList(d.cat)+'<article class="k-ex"><span class="eyebrow">'+skillName(d)+' · '+n+' / '+same.length+' · ca. '+d.minutes+' Min.</span><h1>'+esc(d.title)+'</h1>'+(isDone(d)&&!done?'<p class="k-status-note">Bereits erledigt · Wiederholung</p>':isSkipped(d)?'<p class="k-status-note">Übersprungen · du kannst jetzt wieder üben.</p>':'')
- const intro='<p>'+skillInfo[d.cat][2]+'</p>'+(d.task?'<small>Die Auswahl wird bewertet. Die freie Aufgabe ist zum Selbstüben.</small>':'')
+ const intro='<p>'+skillInfo[d.cat][2]+'</p>'+(d.cat==='dotlesen'?'<p>'+esc(d.inst)+'</p>'+(d.part===2?'<h2>Frage '+d.number+': '+esc(d.qs[0][0])+'</h2><p>Bestimme den Fragetyp (Ursache, Haltung oder Folge) und suche einen Beleg im Text. Öffne erst dann die Antwortoptionen.</p>':''):'')+(d.task?'<small>Die Auswahl wird bewertet. Die freie Aufgabe ist zum Selbstüben.</small>':'')
  const solve='<div class="k-result" id="summary" tabindex="-1" role="status"><strong>'+num+' / '+d.qs.length+' richtig</strong><div class="k-actions">'+(miss?'<button onclick="retry(true)">Fehler wiederholen ('+miss+')</button>':'<span>Alles richtig!</span>')+resultNav(d)+'</div></div>'
- const answers=(isGap(d)&&!done?'':d.qs.map((q,i)=>question(i)).join(''))
- const end=done?(d.task?'<div class="notice"><b>Jetzt selbst üben</b><p>'+esc(d.task)+'</p></div>':'')+'<div class="k-actions"><button onclick="retry(false)">Noch einmal</button>'+resultNav(d)+'</div>':'<p id="missing" role="alert" class="status"></p><div class="k-actions"><small id="answered" aria-live="polite"></small><button class="primary" onclick="grade()">Jetzt prüfen ✓</button></div><div class="k-actions">'+manageButtons(d,true)+resultNav(d)+'</div>'
- A.innerHTML='<div class="k-wrap">'+top+(done?solve:intro)+story(d)+answers+end+'</article><p class="k-info">Automatische Fortschrittsspeicherung · Kein Zeitlimit</p></div>'
+ const rawAnswers=(isGap(d)&&!done?'':d.qs.map((q,i)=>question(i)).join(''));const answers=d.cat==='dotlesen'&&d.part===2&&!done?'<details '+(ans.some(Number.isInteger)?'open':'')+'><summary>Antwortoptionen anzeigen</summary>'+rawAnswers+'</details>':rawAnswers
+ const end=done?(d.task?'<div class="notice"><b>Jetzt selbst üben</b><p>'+esc(d.task)+'</p></div>':'')+'<div class="k-actions"><button onclick="retry(false)">Noch einmal</button>'+resultNav(d)+'</div>':'<p id="missing" role="alert" class="status"></p><div class="k-actions"><small id="answered" aria-live="polite"></small>'+(d.cat==='dotlesen'?'<small>Die Auswahl wird sofort bewertet.</small>':'<button class="primary" onclick="grade()">Jetzt prüfen ✓</button>')+'</div><div class="k-actions">'+manageButtons(d,true)+resultNav(d)+'</div>'
+ A.innerHTML='<div class="k-wrap">'+top+(done?solve:intro)+story(d)+answers+(d.cat==='dotlesen'?dotScore():'')+end+'</article><p class="k-info">Automatische Fortschrittsspeicherung · Kein Zeitlimit</p></div>'
  updateAnswered()
 }
 function show(){

@@ -6,7 +6,8 @@ import kurz from './kurz.html'
 import newsPage from './nachrichten.html'
 import newsBank from './news-data.js'
 import newListening from './quick-listening.js'
-const withListening=old=>{const ids=new Set(old.map(d=>d.id));return [...old,...newListening.filter(d=>!ids.has(d.id))]}
+import {sections26,dotReading} from './dot-reading-26.js'
+const withListening=old=>{const ids=new Set(old.map(d=>d.id));return [...old,...newListening.filter(d=>!ids.has(d.id)),...dotReading.filter(d=>!ids.has(d.id))]}
 const claimHash='6e9cd796876312853c79777facd77e17339861940f747f2c49baa2a940865628'
 const HOST='https://deutschpilot.hooobeibei.workers.dev'
 const owner='deutschpilot', cookie='__Host-dp_session', life=2592000
@@ -55,7 +56,7 @@ function playClip(req,encoded){
 function quickLogin(url){
  const l=url.searchParams.get('niveau'),t=url.searchParams.get('teil')
  const level=['A1','A2','B1','B2'].includes(l)?l:'B2'
- const part=['gram','wort','lesen','titel','anzeigen','hoeren','schreiben','sprechen'].includes(t)?'-'+t:''
+ const part=['gram','wort','lesen','titel','anzeigen','hoeren','schreiben','sprechen','dotlesen'].includes(t)?'-'+t:''
  return new Response(null,{status:303,headers:{...headers,location:'/#kurz-'+level+part}})
 }
 
@@ -262,7 +263,7 @@ export class Members {
    const row=this.row('SELECT payload FROM papers WHERE k=?',name)
    if(!row)return fail('Der Test wird gerade eingerichtet.',503)
    const source=sub?levels:training
-   return html(source.replace('/*PROFILE*/null',()=>safeData(info(u))).replace('/*PACK*/null',()=>row.payload))
+   return html(source.replace('/*PROFILE*/null',()=>safeData(info(u))).replace('/*PACK*/null',()=>row.payload).replace('/*DOT26*/null',()=>safeData(sections26)))
   }catch{return fail('Dienst vorübergehend nicht verfügbar. Bitte versuche es noch einmal.',503)}
  }
 }
