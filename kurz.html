@@ -276,6 +276,19 @@ main{max-width:1020px}
 .k-result strong{font-size:22px}
 .k-nav{width:100%}
 }
+.dpHeadline{display:grid;grid-template-columns:1.55em minmax(0,1fr);align-items:baseline;text-align:left;white-space:normal;overflow-wrap:anywhere;flex:1}
+.dpHeadline>b{font:700 15px/1.45 system-ui;color:#2547a0}
+.dpHeadline>span{line-height:1.32}
+.dpHeadline.h0>span{font:700 19px/1.3 Georgia,serif}
+.dpHeadline.h1>span{font:700 17px/1.35 Arial,sans-serif;letter-spacing:.025em}
+.dpHeadline.h2>span{font:italic 700 20px/1.3 "Times New Roman",serif}
+.dpHeadline.h3>span{font:800 17px/1.35 system-ui;letter-spacing:-.025em}
+.dpHeadline.h4>span{font:18px/1.4 Palatino,Georgia,serif}
+.dpHeadline.h5>span{font:italic 700 17px/1.35 Arial,sans-serif}
+.dpHeadline.h6>span{font:700 20px/1.28 "Times New Roman",serif;letter-spacing:.015em}
+.dpHeadline.h7>span{font:600 16px/1.4 Verdana,sans-serif;letter-spacing:.035em}
+.dpHeadline.h8>span{font:italic 19px/1.35 Georgia,serif}
+.dpHeadline.h9>span{font:900 17px/1.32 "Arial Black",Arial,sans-serif;letter-spacing:-.01em}
 </style><header><nav class="public" aria-label="Hauptmenü"><a class="logo" href="/"> <svg width="37" height="37" viewBox="0 0 42 42" fill="none" aria-hidden="true">
  <rect width="42" height="42" rx="12" fill="#2045d6"/>
  <path d="M22 24Q13 37 7 30C4 27 7 23 10 26C11 21 17 23 14 28L11 32" stroke="#fffaf0" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
@@ -628,13 +641,16 @@ function gapMenu(i){
  if(done)return (ans[i]===right?'':'<del>'+esc(opts[ans[i]])+'</del> ')+'<mark>'+esc(opts[right])+'</mark>'
  return '<select aria-label="'+q+'" id="answer'+i+'" onchange="pick('+i+',this.value)"><option value="">'+(i+1)+' …</option>'+opts.map((x,j)=>'<option value="'+j+'" '+(ans[i]===j?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>'
 }
+function dpHeadline(i,label){
+ return '<span class="dpHeadline h'+i+'"><b>'+String.fromCharCode(97+i)+'</b><span>'+label.replace(/^[a-j][.)]\s+/i,'')+'</span></span>'
+}
 function question(i){
  const [q,opts,right,why]=current.qs[i]
  if(done){
   const ok=ans[i]===right
   return '<div id="review'+i+'" class="k-check '+(ok?'good':'wrong')+'"><b>'+(ok?'✓ Richtig':'✕ Falsch')+' · '+(isGap(current)?esc(q):String(current.number??i+1))+'</b>'+(isGap(current)?'':'<p>'+esc(q)+'</p>')+(ok?'':'<p>Deine Antwort · <del>'+esc(opts[ans[i]])+'</del></p>')+'<p><strong>'+(ok?'':'Lösung · ')+esc(opts[right])+'</strong></p><p class="reason">'+esc(why)+'</p></div>'
  }
- return '<fieldset><legend>'+(current.number??i+1)+' · '+esc(q)+'</legend>'+opts.map((x,j)=>'<label class="option"><input type="radio" name="q'+i+'" '+(j===0?'id="answer'+i+'"':'')+' value="'+j+'" onchange="pick('+i+','+j+')" '+(ans[i]===j?'checked':'')+'><span>'+esc(x==='X'&&current.cat==='anzeigen'?'X · Keine passende Anzeige':x)+'</span></label>').join('')+'</fieldset>'
+ return '<fieldset><legend>'+(current.number??i+1)+' · '+esc(q)+'</legend>'+opts.map((x,j)=>'<label class="option"><input type="radio" name="q'+i+'" '+(j===0?'id="answer'+i+'"':'')+' value="'+j+'" onchange="pick('+i+','+j+')" '+(ans[i]===j?'checked':'')+'>'+((current.cat==='titel'||(current.cat==='dotlesen'&&current.part===1))&&opts.length===10?dpHeadline(j,esc(x)):'<span>'+esc(x==='X'&&current.cat==='anzeigen'?'X · Keine passende Anzeige':x)+'</span>')+'</label>').join('')+'</fieldset>'
 }
 function updateAnswered(){
  if(done)return
