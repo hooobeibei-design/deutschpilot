@@ -143,11 +143,19 @@ footer{color:var(--muted);padding:14px 18px 30px}
 }
 </style><style>
 .dpText,.dpNotice{display:block;color:#202b3b;white-space:pre-line;line-height:1.62;margin:12px 0;overflow-wrap:anywhere}
-.dp0{font:19px/1.53 Georgia,serif;border-top:3px double #526175;padding-top:10px}
-.dp1{font:16px/1.62 Arial,sans-serif;background:#f2f6fc;padding:15px}
-.dp2{font:18px/1.6 Palatino,"Book Antiqua",serif;border-left:3px solid #ba8834;padding-left:14px}
-.dp3{font:16px/1.65 Verdana,sans-serif;border-block:1px solid #c5d0dc;padding:12px 0}
-.dp4{font:19px/1.48 "Times New Roman",serif;background:#fcf8ed;padding:14px}
+.dpHeadline{display:grid;grid-template-columns:1.55em minmax(0,1fr);align-items:baseline;text-align:left;white-space:normal;overflow-wrap:anywhere;flex:1}
+.dpHeadline>b{font:700 15px/1.45 system-ui;color:#2547a0}
+.dpHeadline>span{line-height:1.32}
+.dpHeadline.h0>span{font:700 19px/1.3 Georgia,serif}
+.dpHeadline.h1>span{font:700 17px/1.35 Arial,sans-serif;letter-spacing:.025em}
+.dpHeadline.h2>span{font:italic 700 20px/1.3 "Times New Roman",serif}
+.dpHeadline.h3>span{font:800 17px/1.35 system-ui;letter-spacing:-.025em}
+.dpHeadline.h4>span{font:18px/1.4 Palatino,Georgia,serif}
+.dpHeadline.h5>span{font:italic 700 17px/1.35 Arial,sans-serif}
+.dpHeadline.h6>span{font:700 20px/1.28 "Times New Roman",serif;letter-spacing:.015em}
+.dpHeadline.h7>span{font:600 16px/1.4 Verdana,sans-serif;letter-spacing:.035em}
+.dpHeadline.h8>span{font:italic 19px/1.35 Georgia,serif}
+.dpHeadline.h9>span{font:900 17px/1.32 "Arial Black",Arial,sans-serif;letter-spacing:-.01em}
 .dpNotice{padding:18px;background:#fffcf3;border:1px solid #dbcfaf;border-top:4px solid #264474;font:18px/1.55 Georgia,serif}
 .dpNotice small{display:block;font:700 12px system-ui;letter-spacing:.11em;color:#3b5174;margin-bottom:8px}
 .dpBank{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:18px 0;font:600 14px/1.55 system-ui}
@@ -520,7 +528,7 @@ let source=x.body?x.body.replace(/\[(\d+)\]/g,(_,k)=>{let v=r.a[k-1],w=v==null?k
 screen('quiz',`<div class="row bar"><b>${x.name} · ${count}/${n}</b><b id=time>${r.end?'…':'Übung'}</b><button onclick="submitQuiz()">Abgeben</button><progress value="${count}" max="${n}"></progress></div>
 <details open><summary>Antwortbogen · Blau beantwortet · Gelb markiert</summary>${r.list.map((k,j)=>`<button class="num ${r.a[k]!=null?'selected':''} ${j===p?'active':''} ${r.flags.includes(k)?'marked':''}" onclick="go(${j})">${k+1}</button>`).join('')}</details>
 <div class=pair><article><small>${x.inst}</small><div class=source id=source>${source}</div></article><article><div class=row><b>Aufgabe ${i+1}</b><button onclick="toggle(r.flags,${i});persist();draw()">${r.flags.includes(i)?'★ Markiert':'☆ Markieren'}</button></div>${x.s===1?'<h3>'+x.q+'</h3>':''}
-${x.o.map((o,j)=>`<button aria-pressed="${r.a[i]===j}" class="pick ${r.a[i]===j?'selected':''}" onclick="pick(${j})"><b>${x.s===2&&j===12?"x":optionLetter(j)}</b> · ${o}</button>`).join('')}
+${x.o.map((o,j)=>`<button aria-pressed="${r.a[i]===j}" class="pick ${r.a[i]===j?'selected':''}" onclick="pick(${j})">${x.s===0?dpHeadline(j,escapeText(o)):`<b>${x.s===2&&j===12?"x":optionLetter(j)}</b> · ${o}`}</button>`).join('')}
 <div class=row><button ${p?'':'disabled'} onclick="go(${p-1})">← Zurück</button><button class=primary onclick="${p===n-1?'submitQuiz()':'go('+(p+1)+')'}">${p===n-1?'Abgeben':'Weiter →'}</button></div></article></div>`)
 let mark=$('source').querySelector('mark');if(mark)$('source').scrollTop=mark.offsetTop-$('source').offsetTop-50;tick()}
 function submitQuiz(){let d=$('dialog');$('promptText').textContent='Jetzt abgeben? Offen: '+(r.list.length-Object.keys(r.a).length)+' · Markiert: '+r.flags.length;d.returnValue='';d.onclose=()=>{if(d.returnValue==='yes'&&view==='quiz')finish(r)};d.showModal()}
@@ -579,12 +587,15 @@ popup.onclick=()=>{if(!vocab.some(v=>v.w.toLowerCase()===chosen.toLowerCase())){
 function words(){screen('words','<article><h2>Wortschatz · '+vocab.length+'</h2>Markiere Wörter oder nutze die rechte Maustaste. Deine Notizen bleiben auf diesem Gerät.</article>'+vocab.map((v,i)=>`<article><div class=row><bdi><b>${escapeText(v.w)}</b></bdi><button onclick="vocab.splice(${i},1);save('vocab',vocab);words()">Entfernen</button></div><textarea aria-label="Notiz" dir="auto" style="min-height:70px" placeholder="Bedeutung oder Beispielsatz" oninput="vocab[${i}].n=this.value;save('vocab',vocab)">${escapeText(v.n)}</textarea></article>`).join(''))}
 function styleFor(k){return (r.a[k]!=null?'selected ':'')+(r.flags.includes(k)?'marked':'')}
 function badge(k){$('badge'+k).className='num '+styleFor(k);let tab=$('tab'+Q[k].s);if(tab)tab.textContent=name(Q[k].s)+' · '+ids(Q[k].s).filter(i=>r.a[i]!=null).length+'/'+ids(Q[k].s).length}
+function dpHeadline(i,label){
+ return '<span class="dpHeadline h'+i+'"><b>'+String.fromCharCode(97+i)+'</b><span>'+label.replace(/^[a-j][.)]\s+/i,'')+'</span></span>'
+}
 function group(s){
  let list=ids(s),x=Q[list[0]],grammar=s>=3,opts=x.o
- let bank=[0,2,4].includes(s)?opts.map((o,j)=>`<p><b>${s===2&&j===12?"x":optionLetter(j)}</b> · ${examOption(s,o)}</p>`).join(''):''
+ let bank=[0,2,4].includes(s)?opts.map((o,j)=>s===0?`<p>${dpHeadline(j,escapeText(o))}</p>`:`<p><b>${s===2&&j===12?"x":optionLetter(j)}</b> · ${examOption(s,o)}</p>`).join(''):''
  if(s===4)bank='<div class="dpBank">'+opts.map((o,j)=>'<span><b>'+optionLetter(j)+'</b>'+examOption(s,o)+'</span>').join('')+'</div>'
- let body=x.body||((s===4)?'':bank)
- let choices=list.map(i=>{let q=Q[i];return `<div class="question" id="q${i}"><button class="flag" onclick="toggle(r.flags,${i});persist();badge(${i});this.textContent=r.flags.includes(${i})?'★':'☆'">${r.flags.includes(i)?'★':'☆'}</button><b>${i+1}.</b> ${s===0?`<div class="dpText dp${i%5}">${q.q}</div>`:grammar?"":q.q}
+ let body=s===0?bank:(x.body||(s===4?'':bank))
+ let choices=list.map(i=>{let q=Q[i];return `<div class="question" id="q${i}"><button class="flag" onclick="toggle(r.flags,${i});persist();badge(${i});this.textContent=r.flags.includes(${i})?'★':'☆'">${r.flags.includes(i)?'★':'☆'}</button><b>${i+1}.</b> ${s===0?`<div class="dpText">${q.q}</div>`:grammar?"":q.q}
 ${s===3?`<div class="dpOptions">${q.o.map((v,j)=>`<label><input type="radio" name="w${i}" value="${j}" onchange="choose(this,${i})" ${r.a[i]===j?"checked":""}>${optionLetter(j)} · ${examOption(s,v)}</label>`).join("")}<button onclick="this.parentNode.querySelectorAll(\u0027input\u0027).forEach(e=>e.checked=false);choose({value:\u0027\u0027},${i})" aria-label="Auswahl löschen">×</button></div>`:`<select aria-label="Aufgabe ${i+1}" onchange="choose(this,${i})"><option value="">–</option>${q.o.map((o,j)=>`<option value="${j}" ${r.a[i]===j?'selected':''}>${s===2&&j===12?"x":optionLetter(j)} · ${examOption(s,o)}</option>`).join('')}</select>`}</div>`}).join('')
  return `<div class=sheet><small>${x.inst}</small><div class=pair><article class="source dpKeep">${body.replace(/\[(\d+)\]/g,(_,n)=>'<mark id="gap'+n+'">'+gap(+n-1)+'</mark>')}${s===4?bank:''}</article><article class=answers>${choices}</article></div></div>`
 }
