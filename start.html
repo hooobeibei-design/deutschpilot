@@ -201,11 +201,19 @@ footer a{color:inherit}
 @media(max-width:360px){.levels a{padding:11px}nav.public .button,nav.public button{padding-inline:7px}.banner .row:last-child{display:none}}
 </style><style>
 .dpText,.dpNotice{display:block;color:#202b3b;white-space:pre-line;line-height:1.62;margin:12px 0;overflow-wrap:anywhere}
-.dp0{font:19px/1.53 Georgia,serif;border-top:3px double #526175;padding-top:10px}
-.dp1{font:16px/1.62 Arial,sans-serif;background:#f2f6fc;padding:15px}
-.dp2{font:18px/1.6 Palatino,"Book Antiqua",serif;border-left:3px solid #ba8834;padding-left:14px}
-.dp3{font:16px/1.65 Verdana,sans-serif;border-block:1px solid #c5d0dc;padding:12px 0}
-.dp4{font:19px/1.48 "Times New Roman",serif;background:#fcf8ed;padding:14px}
+.dpHeadline{display:grid;grid-template-columns:1.55em minmax(0,1fr);align-items:baseline;text-align:left;white-space:normal;overflow-wrap:anywhere;flex:1}
+.dpHeadline>b{font:700 15px/1.45 system-ui;color:#2547a0}
+.dpHeadline>span{line-height:1.32}
+.dpHeadline.h0>span{font:700 19px/1.3 Georgia,serif}
+.dpHeadline.h1>span{font:700 17px/1.35 Arial,sans-serif;letter-spacing:.025em}
+.dpHeadline.h2>span{font:italic 700 20px/1.3 "Times New Roman",serif}
+.dpHeadline.h3>span{font:800 17px/1.35 system-ui;letter-spacing:-.025em}
+.dpHeadline.h4>span{font:18px/1.4 Palatino,Georgia,serif}
+.dpHeadline.h5>span{font:italic 700 17px/1.35 Arial,sans-serif}
+.dpHeadline.h6>span{font:700 20px/1.28 "Times New Roman",serif;letter-spacing:.015em}
+.dpHeadline.h7>span{font:600 16px/1.4 Verdana,sans-serif;letter-spacing:.035em}
+.dpHeadline.h8>span{font:italic 19px/1.35 Georgia,serif}
+.dpHeadline.h9>span{font:900 17px/1.32 "Arial Black",Arial,sans-serif;letter-spacing:-.01em}
 .dpNotice{padding:18px;background:#fffcf3;border:1px solid #dbcfaf;border-top:4px solid #264474;font:18px/1.55 Georgia,serif}
 .dpNotice small{display:block;font:700 12px system-ui;letter-spacing:.11em;color:#3b5174;margin-bottom:8px}
 .dpBank{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:18px 0;font:600 14px/1.55 system-ui}
@@ -439,6 +447,9 @@ function listLevel(l){
  return '<article class="row"><div><span class="eyebrow">'+l+' · Modelltest 0'+(j+1)+'</span><h2>'+esc(t)+'</h2><small>'+(s?.done?'Abgegeben · Ergebnis ansehen':s?'In Arbeit':'Noch offen')+'</small></div><a class="button primary" href="/test/'+l+'/'+(j+1)+'">'+(s?.done?'Ergebnis':s?'Weiter':'Öffnen')+' →</a></article>'
  }).join('')
 }
+function dpHeadline(i,label){
+ return '<span class="dpHeadline h'+i+'"><b>'+String.fromCharCode(97+i)+'</b><span>'+label.replace(/^[a-j][.)]\s+/i,'')+'</span></span>'
+}
 function samplePage(){
  const answers=JSON.parse(sessionStorage.getItem('dp:probe')||'{}')
  const done=pos===15
@@ -452,7 +463,7 @@ function samplePage(){
  }
  if(!q)return
  view='quiz'
- A.innerHTML='<div style="max-width:780px;margin:auto">'+back()+'<article><div class="row"><b>Probetraining · B2</b><span>Aufgabe '+(pos+1)+' / 15</span></div><progress max="15" value="'+(pos+1)+'"></progress><p>'+esc(q.inst)+'</p>'+(q.body?'<details open><summary>Lesetext</summary><div class="stem">'+esc(q.body)+'</div></details>':'')+'<div class="stem '+(pos<5?'dpText dp'+pos:'')+'">'+esc(q.q)+'</div>'+q.o.map((t,i)=>'<label class="option"><input type="radio" name="probe" onchange="pickSample('+i+')" '+(answers[pos]===i?'checked':'')+'><span>'+esc(t)+'</span></label>').join('')+'<div class="row"><button '+(pos?'':'disabled')+' onclick="jump(pos-1)">← Zurück</button><button class="primary" onclick="jump(pos+1)">'+(pos===14?'Auswerten':'Weiter →')+'</button></div></article></div>'
+ A.innerHTML='<div style="max-width:780px;margin:auto">'+back()+'<article><div class="row"><b>Probetraining · B2</b><span>Aufgabe '+(pos+1)+' / 15</span></div><progress max="15" value="'+(pos+1)+'"></progress><p>'+esc(q.inst)+'</p>'+(q.body?'<details open><summary>Lesetext</summary><div class="stem">'+esc(q.body)+'</div></details>':'')+'<div class="stem">'+esc(q.q)+'</div>'+q.o.map((t,i)=>'<label class="option"><input type="radio" name="probe" onchange="pickSample('+i+')" '+(answers[pos]===i?'checked':'')+'>'+(pos<5?dpHeadline(i,esc(t)):'<span>'+esc(t)+'</span>')+'</label>').join('')+'<div class="row"><button '+(pos?'':'disabled')+' onclick="jump(pos-1)">← Zurück</button><button class="primary" onclick="jump(pos+1)">'+(pos===14?'Auswerten':'Weiter →')+'</button></div></article></div>'
 }
 function jump(i){pos=Math.min(15,Math.max(i,0));samplePage();scrollTo(0,0)}
 function pickSample(i){const a=JSON.parse(sessionStorage.getItem('dp:probe')||'{}');a[pos]=i;sessionStorage.setItem('dp:probe',JSON.stringify(a))}
@@ -615,7 +626,7 @@ function endspurt(){
  function draw(){
  const n=state.part, score=sprintKeys.filter((v,i)=>state.a[i]===v).length
  let body=''
- if(n===0)body='<h2>Leseverstehen · Teil 1</h2><p>Ordnen Sie jedem Text die passende Überschrift zu. Jede Überschrift darf nur einmal verwendet werden.</p><div class="dpSplit"><article class="dpKeep">'+sprintTitles.map((t,i)=>'<p><b class="dpIndex">'+letter(i)+'</b>'+t+'</p>').join('')+'</article><article>'+sprintTexts.map((t,i)=>'<div class="dpText dp'+i+'">'+t+'</div>'+field(i)).join('')+'</article></div>'
+ if(n===0)body='<h2>Leseverstehen · Teil 1</h2><p>Ordnen Sie jedem Text die passende Überschrift zu. Jede Überschrift darf nur einmal verwendet werden.</p><div class="dpSplit"><article class="dpKeep">'+sprintTitles.map((t,i)=>'<p>'+dpHeadline(i,esc(t))+'</p>').join('')+'</article><article>'+sprintTexts.map((t,i)=>'<div class="dpText">'+t+'</div>'+field(i)).join('')+'</article></div>'
  if(n===1)body='<h2>Sprachbausteine · Teil 2</h2><p>Ergänzen Sie die Lücken 31–40. Verwenden Sie jedes Wort höchstens einmal. Fünf Wörter bleiben übrig.</p><div class="dpSplit"><article class="dpKeep"><div class="dpText">'+sprintGap.replace(/\[(\d+)\]/g,(_,k)=>'<mark id="sp'+(k-26)+'"></mark>')+'</div><div class="dpBank">'+sprintBank.map((w,j)=>'<span><b>'+letter(j)+'</b>'+w+'</span>').join('')+'</div></article><article>'+sprintKeys.slice(5).map((_,i)=>field(i+5)).join('')+'</article></div>'
  if(n===2){
  const j=state.j||0,[type,title,ad,task,points]=sprintLetters[j]
