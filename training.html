@@ -141,6 +141,31 @@ footer{color:var(--muted);padding:14px 18px 30px}
 @media(min-width:370px) and (max-width:430px){
  nav .links button{font-size:clamp(11.5px,3.16vw,13.5px);padding-inline:3px}
 }
+</style><style>
+.dpText,.dpNotice{display:block;color:#202b3b;white-space:pre-line;line-height:1.62;margin:12px 0;overflow-wrap:anywhere}
+.dp0{font:19px/1.53 Georgia,serif;border-top:3px double #526175;padding-top:10px}
+.dp1{font:16px/1.62 Arial,sans-serif;background:#f2f6fc;padding:15px}
+.dp2{font:18px/1.6 Palatino,"Book Antiqua",serif;border-left:3px solid #ba8834;padding-left:14px}
+.dp3{font:16px/1.65 Verdana,sans-serif;border-block:1px solid #c5d0dc;padding:12px 0}
+.dp4{font:19px/1.48 "Times New Roman",serif;background:#fcf8ed;padding:14px}
+.dpNotice{padding:18px;background:#fffcf3;border:1px solid #dbcfaf;border-top:4px solid #264474;font:18px/1.55 Georgia,serif}
+.dpNotice small{display:block;font:700 12px system-ui;letter-spacing:.11em;color:#3b5174;margin-bottom:8px}
+.dpBank{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin:18px 0;font:600 14px/1.55 system-ui}
+.dpBank span{padding:6px;background:#edf2fc;border-radius:4px;overflow-wrap:anywhere}
+.dpBank b,.dpIndex{color:#2045bc;margin-right:6px}
+.dpSplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.dpSplit>*{min-width:0}
+.dpOptions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dpOptions label{display:flex;align-items:center;gap:5px;border:1px solid #ccd7e8;border-radius:8px;padding:8px;cursor:pointer;font-size:14px}
+.dpOptions label:has(:checked){background:#ebf1ff;border-color:#2649c6}
+.dpOptions input{width:auto;margin:0}
+.dpFlow{font:600 14px/1.6 system-ui;color:#294383;margin:12px 0}
+.dpFlow strong{border-bottom:3px solid #ffbd36}
+.dpSplit textarea{width:100%;min-height:44vh;font:17px/1.65 system-ui;padding:14px}
+.dpSplit li{margin:8px 0}
+.dpSplit select,.dpSplit button{max-width:100%}
+@media(min-width:861px){.dpKeep{position:sticky;top:82px;max-height:calc(100vh - 105px);overflow:auto}}
+@media(max-width:860px){.dpSplit{display:block}.dpSplit>*{margin-bottom:16px}}
 </style>
 <header>
 <nav aria-label="Hauptmenü">
@@ -171,6 +196,20 @@ footer{color:var(--muted);padding:14px 18px 30px}
 <main id="app"></main><footer>DeutschPilot · Deutsch B2 · Unabhängige Übungen, keine offizielle telc-Prüfung.<br>Fortschritt und Entwürfe bleiben in diesem Browser.</footer>
 <dialog id="dialog"><form method="dialog"><p id="promptText"></p><div class=row><button value="cancel">Zurück</button><button value="yes" class=primary>Abgeben</button></div></form></dialog>
 <script>
+function quiet(){return !readingOnly&&read('full',false)&&!paper?.done}
+function stage(n){return '<div class="dpFlow">'+['01 Lesen','02 Sprachbausteine','03 Hören','04 Schreiben'].map((v,i)=>i===n?'<strong>'+v+'</strong>':v).join(' &nbsp; / &nbsp; ')+(quiet()?'<br>Ergebnisse erst nach der Schreibaufgabe.':'')+'</div>'}
+function writingTask(j){
+ return '<div class="dpNotice"><small>AUFGABE '+(j?'B · BITTE UM INFORMATIONEN':'A · BESCHWERDE')+'</small>'+prompts[j]+'</div><p>Verfassen Sie eine halbformelle E-Mail. Gehen Sie auf drei der folgenden Punkte ein oder wählen Sie zwei und ergänzen Sie einen eigenen Aspekt.</p><ul>'+tasks[j].map(t=>'<li>'+t+'</li>').join('')+'</ul><b>Mindestens 150 Wörter</b> · Achten Sie auf Betreff, Anrede, Einleitung und Schluss.'
+}
+function resumeFull(){
+ if(paper?.running)return writingExam()
+ if(hearing?.running)return listenScreen()
+ if(exam)return start(-1)
+ if(hearing?.done)return letter()
+ if(last)return hear()
+ save('full',false);return home()
+}
+function examOption(s,v){return s>=3?String(v).toLocaleUpperCase('de-DE'):v}
 const readingNames=['Basistraining',...Array.from({length:20},(_,i)=>'Modelltest '+String(i+1).padStart(2,'0'))]
 const profile=/*PROFILE*/null,pack=/*PACK*/null
 const readingBank=pack.reading
@@ -204,19 +243,19 @@ function switchBook(n){
  stopAudio();history.scrollRestoration='manual';scrollTo(0,0);db.setItem('dp3book',String(n));location.reload()
 }
 function oralPage(){stopAudio();screen('oral',`<article><small>${readingNames[book]} · SPRECHEN</small><h2>Vorbereitung 20 Min · Partnerprüfung ca. 15 Min</h2>${edition.oral.split(/^Teil /m).slice(1).map(x=>'<h3>Teil '+x.split('\n')[0]+'</h3><p>'+x.split('\n').slice(1).join(' ')+'</p>').join('')}<button onclick="home()">Zurück</button></article>`)}
-function fullStart(){
+function fullStart(fresh=false){
  if(readingOnly){if(exam)return start(-1);if(last&&!confirm('Neue Leseübung starten? Das bisherige Ergebnis wird nach Abgabe ersetzt.'))return;return start(-1)}
  if(exam)return start(-1)
  if(hearing?.running)return listenScreen()
  if(paper?.running)return writingExam()
  const state=totals()
- if(state.started&&state.pending){
+ if(!fresh&&state.started&&state.pending){
  if(!state.readDone)return state.reading.some(Number.isFinite)?start(state.reading.findIndex(x=>x==null)):start(-1)
  if(!state.hearDone)return state.audio.some(Number.isFinite)?practiceAudio(state.audio.findIndex(x=>x==null)):hear()
  return letter()
  }
  if(state.started){
- if(!confirm('Neue Prüfung starten? Die letzten Punktzahlen bleiben im Verlauf. Die bisherigen Antworten und der Prüfungsbrief werden ersetzt.'))return
+ if(!confirm('Neue Prüfung starten? Der Punktestand bleibt im Verlauf. Bisherige Teilübungen zählen nicht mehr zur neuen Prüfung. Die bisherigen Antworten und der Prüfungsbrief werden ersetzt.'))return
  save('history',[new Date().toLocaleDateString('de-DE')+' · '+state.total+'/225 · '+state.detail,...read('history',[])])
  }
  last=hearing=paper=null;for(let k of ['last','hearing','paper','partScores'])save(k,null)
@@ -237,8 +276,8 @@ function readerMenu(){
  <div class="lead">
   <small>DEUTSCH B2 &nbsp; / &nbsp; PRÜFUNGSTRAINING</small>
   <h1 id="current">${escapeText(title)}</h1>
-  <p>${readingOnly?'Originales Lesetraining · 20 Aufgaben · 75 Punkte. Andere Prüfungsteile fehlen in dieser Ausgabe.':'Schriftliche Prüfung · 140 Min. · 225 Punkte'}</p><strong data-total>${totals().total} / ${readingOnly?75:225} · ${totals().msg}</strong>
-  <div class="startButtons"><button class="primary" onclick="fullStart()">${fullLabel} →</button><button onclick="chooseTest()" ${lock}>Test wechseln ↓</button></div>
+  <p>${readingOnly?'Originales Lesetraining · 20 Aufgaben · 75 Punkte. Andere Prüfungsteile fehlen in dieser Ausgabe.':'Schriftliche Prüfung · 140 Min. · 225 Punkte · Ergebnisse erst nach der letzten Abgabe'}</p><strong data-total>${totals().total} / ${readingOnly?75:225} · ${totals().msg}</strong>
+  <div class="startButtons"><button class="primary" onclick="fullStart()">${fullLabel} →</button>${!readingOnly&&!lock&&ongoing?'<button onclick="fullStart(true)">Neue Gesamtsimulation</button>':""}<button onclick="chooseTest()" ${lock}>Test wechseln ↓</button></div>
   ${exam&&!readingOnly?'<p>Verbleibende Lesezeit <b id="time"></b></p>':''}
  </div>
  <div class="blocks">
@@ -450,9 +489,9 @@ function hearingReview(){
  if(!m.length)return ''
  return `<article><small>WIEDERHOLUNG</small><h2>Hörfehler · ${m.length}</h2><p>Höre den ganzen Teil. Korrigiere die markierten Aufgaben und wähle „Auswerten“. Dein Prüfungsergebnis bleibt erhalten.</p>${[0,1,2].map(j=>{let ids=m.filter(i=>(i<46?0:i<56?1:2)===j);return ids.length?'<button onclick="practiceAudio('+j+')">Teil '+(j+1)+' · '+ids.join(', ')+'</button> ':''}).join('')}</article>`
 }
-function home(){
+function home(){if(quiet())return resumeFull()
  if(readingOnly){for(const btn of document.querySelectorAll('nav [data-page="hear"],nav [data-page="write"],nav [data-page="plan"]'))btn.disabled=true;screen('home',readerMenu()+report()+`<article><small>LESEVERSTEHEN · EINZELÜBUNGEN</small><h2>Gezielt üben</h2>${sections.map((s,j)=>`<button class=pick onclick="start(${j})">${s[0]} · ${ids(j)[0]+1}–${ids(j).at(-1)+1} →</button>`).join('')}<p>Teil 2: Lies zuerst die Frage, suche einen Beleg im Text und wähle anschließend die Antwort.</p><p><a class="quickTrain" href="/kurz?teil=dotlesen">Dot · Einzelaufgaben mit sofortiger Auswertung →</a></p><button class=pick onclick="start(-2)" ${wrong.length?'':'disabled'}>Fehler · ${wrong.length}</button><button class=pick onclick="start(-3)" ${stars.length?'':'disabled'}>★ Merkliste · ${stars.length}</button>${last?`<button class=pick onclick="review(last)">Letzte Leseübung · ${score(last)} / 75</button>`:''}</article>`);return}
- screen('home','<article style="margin:5px 0 18px;padding:15px 18px"><div class="row"><div><small>B2 · 2–4 MINUTEN</small><h2 style="margin:3px 0">Kurztraining</h2></div><div style="display:flex;flex-wrap:wrap;gap:7px"><a class="quickTrain" href="/kurz?teil=gram">Grammatik</a><a class="quickTrain" href="/kurz?teil=wort">Wortschatz</a><a class="quickTrain" href="/kurz?teil=lesen">Lesen</a><a class="quickTrain moreQuick" href="/kurz">Alle 8 Bereiche →</a></div></div></article>'+readerMenu()+`<div class="overview">${learningStep()}${report()}</div>
+ screen('home','<article style="margin:5px 0 18px;padding:15px 18px"><div class="row"><div><small>B2 · 2–4 MINUTEN</small><h2 style="margin:3px 0">Kurztraining</h2></div><div style="display:flex;flex-wrap:wrap;gap:7px"><a class="quickTrain" href="/#endspurt">B2 · Endspurt</a><a class="quickTrain" href="/kurz?teil=gram">Grammatik</a><a class="quickTrain" href="/kurz?teil=wort">Wortschatz</a><a class="quickTrain" href="/kurz?teil=lesen">Lesen</a><a class="quickTrain moreQuick" href="/kurz">Alle 8 Bereiche →</a></div></div></article>'+readerMenu()+`<div class="overview">${learningStep()}${report()}</div>
  <div class="grid training">
  <article><small>01 / EINZELÜBUNGEN</small><h2>Gezielt üben</h2>${sections.map((s,j)=>`<button class=pick onclick="start(${j})">${s[0]} · ${ids(j)[0]+1}–${ids(j).at(-1)+1} →</button>`).join('')}</article>
  <article><small>02 / WIEDERHOLUNG</small><h2>Deine Aufgaben</h2><button class=pick onclick="start(-2)" ${wrong.length?'':'disabled'}>Fehler · ${wrong.length}</button><button class=pick onclick="start(-3)" ${stars.length?'':'disabled'}>★ Merkliste · ${stars.length}</button>${last?`<button class=pick onclick="review(last)">Letzte Prüfung · ${score(last)} / 105</button>`:''}<p>Nach der Abgabe siehst du die Lösungen.</p><button onclick="plan()">Zum Lernplan →</button></article>
@@ -491,12 +530,12 @@ function finish(t){if(t.end||t.readingBlock){last=t;save('last',last);exam=null;
 if(readingOnly&&t.partIndex>=0){const drafts=read('readingDrafts',{});delete drafts[t.partIndex];save('readingDrafts',drafts)}
 if(!last&&t.partIndex>=0&&t.list.every(i=>t.a[i]!=null))savePart('r'+t.partIndex,score(t))
 for(let i of t.list){perf[i]=right(t,i);if(wrong.includes(i)===perf[i])toggle(wrong,i);if(t.flags.includes(i)&&!stars.includes(i))stars.push(i)}
-save('perf',perf);save('wrong',wrong);save('stars',stars);review(t)}
+save('perf',perf);save('wrong',wrong);save('stars',stars);if(t.end&&quiet())return hear();review(t)}
 function review(t){if(exam&&t!==exam)return alert('Bitte gib zuerst die laufende Prüfung ab.');screen('review',`${t.end&&!readingOnly?'<button class=primary onclick="hear()">Weiter zum Hören →</button>':''} <button onclick="home()">Zur Testauswahl</button>${report()}<article><small>${t.readingBlock?'LESEVERSTEHEN':t.end?'PRÜFUNG · LESEN & SPRACHBAUSTEINE':'ÜBUNG'}</small><h1>${score(t)} / ${sum(t.list)} Punkte</h1>${sections.map((s,j)=>{let l=t.list.filter(i=>Q[i].s===j);return l.length?'<p>'+name(j)+' · '+score(t,l)+' / '+sum(l)+'</p>':''}).join('')}<p>${(t.end||t.readingBlock)?'Teilergebnis · Im Gesamtstand oben enthalten.':t.partIndex>=0&&!last?'Je Abschnitt zählt der erste vollständig beantwortete Versuch.':'Wiederholung · Gesamtstand unverändert.'}</p>${readingOnly?'':'<button onclick="plan()">Lernplan →</button>'}</article>`+t.list.map(i=>{let x=Q[i];return `<article><div class=row><b class=${right(t,i)?'ok':'bad'}>${i+1} · ${right(t,i)?'Richtig':'Noch üben'}</b><button onclick="toggle(stars,${i});save('stars',stars);this.textContent=stars.includes(${i})?'★ Gespeichert':'☆ Speichern'">${stars.includes(i)?'★ Gespeichert':'☆ Speichern'}</button></div><p>${x.q}</p>${x.body?'<details><summary>Text</summary><div class=source>'+x.body+'</div></details>':''}Deine Antwort · ${x.o[t.a[i]]??'—'}<p class=ok>Lösung · ${x.o[x.c]}</p>${x.de?'<p class="tip">'+escapeText(x.de)+'</p>':''}</article>`}).join(''))}
 const prompts=edition?.w.map(a=>a[0])??pack.base.prompts
 const tasks=edition?.w.map(a=>a.slice(1))??pack.base.tasks
 function box(kind){return `<article><small>PRO · KI</small><h2>${kind==='plan'?'Persönlicher KI-Lernplan':'Brief korrigieren lassen'}</h2><p>${kind==='plan'?'Nur Lernstand und Zeitbudget werden':'Aufgabe und Brief werden'} nach Freischaltung zur Verarbeitung an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten eingeben. KI-Hinweise können Fehler enthalten.</p>${feedbackChoice()}${profile.pro?'<span class="ok">Pro aktiv · </span>':''}<input ${profile.pro?'hidden':''} aria-label="Persönlicher Pro-Code" id=key type=password autocomplete=off placeholder="Persönlicher Pro-Code"><button id=send class=primary onclick="ask('${kind}')">${profile.pro?(kind==='plan'?'Lernplan erstellen':'Brief korrigieren'):'Mit Pro freischalten'}</button><pre id=answer role=status></pre></article>`}
-function writePage(j=topic){topic=j;screen('write',`<article><small>BRIEF · 30 MINUTEN EMPFOHLEN</small><h2>Schriftlicher Ausdruck</h2><select aria-label="Art des Briefs" onchange="writePage(+this.value)"><option value=0>Beschwerde</option><option value=1>Anfrage</option></select><p>${prompts[j]}</p>Bearbeite drei Punkte oder zwei und einen passenden eigenen Aspekt. Schreibe mindestens 150 Wörter mit Betreff, Anrede und Gruß.<ul>${tasks[j].map(x=>'<li>'+x+'</li>').join('')}</ul><textarea id=draft aria-label="Brief" oninput="storeDraft()"></textarea><div id=count></div></article>`+box('letter'));A.querySelector('select').value=j;$('draft').value=db.getItem(draftKey(j))||'';storeDraft()}
+function writePage(j=topic){topic=j;screen('write',`<article><small>BRIEF · 30 MINUTEN EMPFOHLEN</small><h2>Schriftlicher Ausdruck</h2><select aria-label="Art des Briefs" onchange="writePage(+this.value)"><option value=0>Beschwerde</option><option value=1>Anfrage</option></select><div class="dpSplit"><div>${writingTask(j)}</div><div><textarea id=draft aria-label="Brief" oninput="storeDraft()"></textarea><div id=count></div></div></div></article>`+box('letter'));A.querySelector('select').value=j;$('draft').value=db.getItem(draftKey(j))||'';storeDraft()}
 function draftKey(j){return (book?'set'+book+':':'')+(j?'dp-request':'dp-draft')}
 function storeDraft(){let v=$('draft').value;db.setItem(draftKey(topic),v);$('count').textContent=(v.trim()?v.trim().split(/\s+/).length:0)+' / 150 Wörter · lokal gespeichert'}
 function day(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -542,13 +581,14 @@ function styleFor(k){return (r.a[k]!=null?'selected ':'')+(r.flags.includes(k)?'
 function badge(k){$('badge'+k).className='num '+styleFor(k);let tab=$('tab'+Q[k].s);if(tab)tab.textContent=name(Q[k].s)+' · '+ids(Q[k].s).filter(i=>r.a[i]!=null).length+'/'+ids(Q[k].s).length}
 function group(s){
  let list=ids(s),x=Q[list[0]],grammar=s>=3,opts=x.o
- let bank=[0,2,4].includes(s)?opts.map((o,j)=>`<p><b>${s===2&&j===12?"x":optionLetter(j)}</b> · ${o}</p>`).join(''):''
- let body=x.body||bank
- let choices=list.map(i=>{let q=Q[i];return `<div class="question" id="q${i}"><button class="flag" onclick="toggle(r.flags,${i});persist();badge(${i});this.textContent=r.flags.includes(${i})?'★':'☆'">${r.flags.includes(i)?'★':'☆'}</button><b>${i+1}.</b> ${grammar?'':q.q}
-<select aria-label="Aufgabe ${i+1}" onchange="choose(this,${i})"><option value="">–</option>${q.o.map((o,j)=>`<option value="${j}" ${r.a[i]===j?'selected':''}>${s===2&&j===12?"x":optionLetter(j)} · ${o}</option>`).join('')}</select></div>`}).join('')
- return `<div class=sheet><small>${x.inst}</small><div class=pair><article class=source>${body.replace(/\[(\d+)\]/g,(_,n)=>'<mark id="gap'+n+'">'+gap(+n-1)+'</mark>')}${s===4?bank:''}</article><article class=answers>${choices}</article></div></div>`
+ let bank=[0,2,4].includes(s)?opts.map((o,j)=>`<p><b>${s===2&&j===12?"x":optionLetter(j)}</b> · ${examOption(s,o)}</p>`).join(''):''
+ if(s===4)bank='<div class="dpBank">'+opts.map((o,j)=>'<span><b>'+optionLetter(j)+'</b>'+examOption(s,o)+'</span>').join('')+'</div>'
+ let body=x.body||((s===4)?'':bank)
+ let choices=list.map(i=>{let q=Q[i];return `<div class="question" id="q${i}"><button class="flag" onclick="toggle(r.flags,${i});persist();badge(${i});this.textContent=r.flags.includes(${i})?'★':'☆'">${r.flags.includes(i)?'★':'☆'}</button><b>${i+1}.</b> ${s===0?`<div class="dpText dp${i%5}">${q.q}</div>`:grammar?"":q.q}
+${s===3?`<div class="dpOptions">${q.o.map((v,j)=>`<label><input type="radio" name="w${i}" value="${j}" onchange="choose(this,${i})" ${r.a[i]===j?"checked":""}>${optionLetter(j)} · ${examOption(s,v)}</label>`).join("")}<button onclick="this.parentNode.querySelectorAll(\u0027input\u0027).forEach(e=>e.checked=false);choose({value:\u0027\u0027},${i})" aria-label="Auswahl löschen">×</button></div>`:`<select aria-label="Aufgabe ${i+1}" onchange="choose(this,${i})"><option value="">–</option>${q.o.map((o,j)=>`<option value="${j}" ${r.a[i]===j?'selected':''}>${s===2&&j===12?"x":optionLetter(j)} · ${examOption(s,o)}</option>`).join('')}</select>`}</div>`}).join('')
+ return `<div class=sheet><small>${x.inst}</small><div class=pair><article class="source dpKeep">${body.replace(/\[(\d+)\]/g,(_,n)=>'<mark id="gap'+n+'">'+gap(+n-1)+'</mark>')}${s===4?bank:''}</article><article class=answers>${choices}</article></div></div>`
 }
-function gap(i){return '['+(i+1)+(r.a[i]!=null?' '+Q[i].o[r.a[i]]:'')+']'}
+function gap(i){return '['+(i+1)+(r.a[i]!=null?' '+examOption(Q[i].s,Q[i].o[r.a[i]]):'')+']'}
 function choose(el,i){
  let j=el.value===''?null:+el.value,s=Q[i].s
  let other=ids(s).find(k=>k!==i&&r.a[k]===j)
@@ -560,7 +600,7 @@ function choose(el,i){
 function showSection(s){
  r.pos=r.list.indexOf(ids(s)[0]);persist()
  let options=(r.end||r.carry||r.readingBlock)?sectionIndexes:[s]
- screen('quiz',`<div class="row bar"><b id=progress>${Object.keys(r.a).length} / ${r.list.length}</b><b id=time>${r.end?'90:00':'Übung'}</b><button onclick="submitQuiz()">Block abgeben</button></div>
+ screen('quiz',`${stage(s<3?0:1)}<div class="row bar"><b id=progress>${Object.keys(r.a).length} / ${r.list.length}</b><b id=time>${r.end?'90:00':'Übung'}</b><button onclick="submitQuiz()">Block abgeben</button></div>
  <div class=tabs>${options.map(k=>`<button id="tab${k}" class="${s===k?'primary':''}" onclick="showSection(${k})">${name(k)} · ${ids(k).filter(i=>r.a[i]!=null).length}/${ids(k).length}</button>`).join('')}</div>
  <details><summary>Antwortbogen · ${s<3?'Lesen':'Sprachbausteine'}</summary>${r.list.filter(k=>(Q[k].s<3)===(s<3)).map(k=>`<button id="badge${k}" class="num ${styleFor(k)}" onclick="showSection(${Q[k].s});$('q${k}').scrollIntoView({block:'center'})">${k+1}</button>`).join('')}</details>
  <h2>${s<3?'Leseverstehen':'Sprachbausteine'} · Teil ${s<3?s+1:s-2}</h2>${group(s)}
@@ -589,7 +629,7 @@ function totals(){
  const detail='Lesen '+label(reading.slice(0,3))+'/75 · Sprachbausteine '+label(reading.slice(3))+'/30 · Hören '+label(audio)+'/75 · Schreiben '+(w??'–')+'/45'
  return {total,detail,msg,started,pending,readDone,hearDone,audio,reading}
 }
-function report(){
+function report(){if(quiet())return ''
  if(readingOnly){const {total,reading,msg}=totals();return `<article data-report aria-live="polite"><small>SIMULATIONSTRAINING 26 · LESEVERSTEHEN</small><h2>${total} / 75 · ${msg}</h2><progress aria-label="Erreichte Lesepunkte" max=75 value="${total}"></progress><p>${reading.map((v,j)=>'Teil '+(j+1)+' '+(v??'–')+'/25').join(' · ')}</p><p>Schriftlicher Gesamtstand: ${total} / 225 · Nur Lesen verfügbar. Sprachbausteine, Hören und Schreiben: nicht bewertet. Kein Bestehensurteil.</p><small>Fortschritt im aktuellen Browser gespeichert. Die erste vollständig abgegebene Einzelübung zählt, bis die gesamte Leseübung abgegeben wird.</small></article>`}
  const {total,detail,msg,audio,reading}=totals()
  return `<article data-report aria-live="polite"><small>${escapeText(readingNames[book])} · SCHRIFTLICH · SIMULATION</small><h2>${total} / 225 · ${msg}</h2><progress aria-label="Erreichte Punkte" max=225 value="${total}"></progress><p>${detail}</p>
@@ -600,9 +640,9 @@ function report(){
 function hear(){stopAudio();
  if(exam)return alert('Bitte zuerst Lesen und Sprachbausteine abgeben.')
  if(hearing?.running)return listenScreen()
- screen('hear',`${report()}${hearingReview()}<article><small>${readingNames[book]} · HÖRVERSTEHEN ${book>5?"· Systemstimme":book?"· MP3":""}</small><h2>Nachrichten · Interview · Durchsagen</h2><p>Du hast 5 Minuten für Teil 1, 8 für Teil 2 und 7 für Teil 3. Die Aufnahme startet erst mit ▶ Abspielen. Pause hält auch die Uhr an. Am Zeitlimit wechselt der Teil automatisch.</p>${book>5?'<p>Dein Gerät liest die Texte vor. Aktiviere dafür eine deutsche Stimme in den Spracheinstellungen.</p>':book?'<p>Alle drei Teile sind als MP3 verfügbar. Interview mit zwei KI-Stimmen.</p>':''}${book>0&&book<=5?'':'<details><summary>Deutsche Stimme wählen</summary><select aria-label="Deutsche Stimme" id=voiceList style="max-width:100%" onchange="save(&quot;germanVoice&quot;,this.value)"></select><button onclick="voiceDemo()">Anhören</button></details>'}
+ screen('hear',`${stage(2)}${report()}${quiet()?"":hearingReview()}<article><small>${readingNames[book]} · HÖRVERSTEHEN ${book>5?"· Systemstimme":book?"· MP3":""}</small><h2>Nachrichten · Interview · Durchsagen</h2><p>Du hast 5 Minuten für Teil 1, 8 für Teil 2 und 7 für Teil 3. Die Aufnahme startet erst mit ▶ Abspielen. Pause hält auch die Uhr an. Am Zeitlimit wechselt der Teil automatisch.</p>${book>5?'<p>Dein Gerät liest die Texte vor. Aktiviere dafür eine deutsche Stimme in den Spracheinstellungen.</p>':book?'<p>Alle drei Teile sind als MP3 verfügbar. Interview mit zwei KI-Stimmen.</p>':''}${book>0&&book<=5?'':'<details><summary>Deutsche Stimme wählen</summary><select aria-label="Deutsche Stimme" id=voiceList style="max-width:100%" onchange="save(&quot;germanVoice&quot;,this.value)"></select><button onclick="voiceDemo()">Anhören</button></details>'}
  <button onclick="sample()">Ton testen</button> <span role="status" id=previewStatus></span> <button class=primary onclick="beginAudio()">Hörtest starten</button><details><summary>Eigene Aufnahme pro Teil (optional)</summary>Passende MP3-Datei ohne Vorlesepause lokal auswählen. Kein Upload. Die Aufgaben bleiben unverändert.${[0,1,2].map(j=>`<p>Teil ${j+1} <input type=file accept="audio/*" onchange="files[${j}]=this.files[0]"></p>`).join('')}</details></article>
- ${[0,1,2].map(j=>`<button onclick="practiceAudio(${j})">Teil ${j+1} üben</button>`).join(' ')}${book?'':`<article><small>VERTIEFUNG 02</small><h2>20 neue Fragen</h2><p>Gleiche Aufnahmen · andere Details. Ohne Zeitlimit und getrennt vom Prüfungsergebnis.</p>${[0,1,2].map(j=>`<button onclick="practiceAudio(${j},1)">Teil ${j+1} →</button>`).join('')}</article>`}${hearing?.done?audioResult():''}`);fillVoices()
+ ${quiet()?"":`${[0,1,2].map(j=>`<button onclick="practiceAudio(${j})">Teil ${j+1} üben</button>`).join(' ')}${book?'':`<article><small>VERTIEFUNG 02</small><h2>20 neue Fragen</h2><p>Gleiche Aufnahmen · andere Details. Ohne Zeitlimit und getrennt vom Prüfungsergebnis.</p>${[0,1,2].map(j=>`<button onclick="practiceAudio(${j},1)">Teil ${j+1} →</button>`).join('')}</article>`}${hearing?.done?audioResult():''}`}`);fillVoices()
 }
 let phase='ready',waiting=null,practiceSet=0
 function voicesDE(){
@@ -773,7 +813,7 @@ function gradePractice(j){
 }
 function feedback(j,a){const more=a===trial&&practiceSet;return (more?extra:listen)[j].map((q,k)=>{let i=[41,46,56][j]+k,c=+(more?extraKeys:keys)[j][k];if(a===trial&&a[i]==null)return '<p>'+i+' · Offen</p>';return '<p>'+i+' · '+(audioCorrect(i,a[i],c)?'✓':'✗')+' '+(audioCorrect(i,1-c,c)?'Beides akzeptiert':c?'Richtig':'Falsch')+' · '+(more?extraWhy:reasons)[i-41]+'</p>'}).join('')+'<details><summary>Transkript</summary>'+tracks[j].map(x=>'<p>'+x+'</p>').join('')+'</details>'}
 function audioResult(){return '<article><h2>'+hearing.score+' / 75 Punkte</h2>'+(book?'':'<button class=primary onclick="practiceAudio(0,1)">Vertiefung 02 · 20 neue Fragen zum selben Audio →</button>')+[0,1,2].map(j=>feedback(j,hearing.a)).join('')+'</article>'}
-function endAudio(){recordAudio(null,hearing.a,true);stopAudio();hearing.running=false;hearing.done=true;hearing.score=keys.join('').split('').reduce((n,c,k)=>n+(audioCorrect(41+k,hearing.a[41+k],c)?(k>=5&&k<15?2.5:5):0),0);save('hearing',hearing);screen('result','<button class=primary onclick="letter()">Weiter zum Schreiben →</button>'+report()+audioResult())}
+function endAudio(){recordAudio(null,hearing.a,true);stopAudio();hearing.running=false;hearing.done=true;hearing.score=keys.join('').split('').reduce((n,c,k)=>n+(audioCorrect(41+k,hearing.a[41+k],c)?(k>=5&&k<15?2.5:5):0),0);save('hearing',hearing);if(quiet())return letter();screen('result','<button class=primary onclick="letter()">Weiter zum Schreiben →</button>'+report()+audioResult())}
 function clock(ms){let n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function timers(){
  if(hearing?.running){
@@ -788,10 +828,10 @@ function timers(){
 function letter(){
  if(exam)return alert('Bitte zuerst Lesen und Sprachbausteine abgeben.')
  if(paper?.running)return writingExam()
- screen('letter',report()+(paper?.done?letterResult():'')+`<article><small>${readingNames[book]}</small><h2>Schreiben · 30 Minuten</h2>Wähle eine Aufgabe. Die Zeit läuft ab der Auswahl.${prompts.map((p,j)=>`<p>${p}</p><button class=primary onclick="beginLetter(${j})">${j?'Anfrage':'Beschwerde'} starten</button>`).join('')}</article>`)
+ screen('letter',stage(3)+report()+(paper?.done?letterResult():'')+`<article>${paper?.done&&last?'<button onclick="review(last)">Lesen &amp; Sprachbausteine prüfen</button> <button onclick="hear()">Hörlösungen ansehen</button>':''}<small>${readingNames[book]}</small><h2>Schreiben · 30 Minuten</h2>Wähle eine Aufgabe. Die Zeit läuft ab der Auswahl.<div class="dpSplit">${prompts.map((p,j)=>`<div>${writingTask(j)}<p><button class=primary onclick="beginLetter(${j})">${j?'Anfrage':'Beschwerde'} starten</button></p></div>`).join('')}</div></article>`)
 }
 function beginLetter(j){if(paper?.done&&!confirm('Letzten Prüfungsbrief ersetzen?'))return;paper={j,text:'',running:true,end:Date.now()+1800000};save('paper',paper);writingExam()}
-function writingExam(){screen('writingExam',`<article><div class="row bar"><b>Schreiben</b><b id=wc></b><button onclick="if(confirm('Brief endgültig abgeben?'))finishLetter()">Abgeben</button></div><p>${prompts[paper.j]}</p><ul>${tasks[paper.j].map(t=>'<li>'+t+'</li>').join('')}</ul>Mindestens 150 Wörter. Bearbeite drei Punkte oder zwei und einen passenden eigenen Aspekt. Denke an Betreff, Anrede und Gruß.<textarea aria-label="Prüfungsbrief" id=brief oninput="paper.text=this.value;save('paper',paper);wordCount()"></textarea><span id=words></span>${feedbackChoice()}${profile.pro?'<label><input id="autoCoach" type="checkbox"> Bei Abgabe mit Pro korrigieren lassen</label><p>Wenn du diese Option wählst, werden Aufgabe und Text an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten verwenden.</p>':'<p>Optional · Mit einem Pro-Code werden Brief und Aufgabe bei der Abgabe an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten eingeben.</p><input type=password id=autoKey aria-label="Pro-Code für KI-Schätzung" autocomplete="off" placeholder="Pro-Code">'}</article>`);$('brief').value=paper.text;wordCount();timers()}
+function writingExam(){screen('writingExam',`${stage(3)}<article><div class="row bar"><b>Schreiben</b><b id=wc></b><button onclick="if(confirm('Brief endgültig abgeben?'))finishLetter()">Abgeben</button></div><div class="dpSplit"><div>${writingTask(paper.j)}</div><div><textarea spellcheck="false" aria-label="Prüfungsbrief" id=brief oninput="paper.text=this.value;save('paper',paper);wordCount()"></textarea><span id=words></span></div></div>${feedbackChoice()}${profile.pro?'<label><input id="autoCoach" type="checkbox"> Bei Abgabe mit Pro korrigieren lassen</label><p>Wenn du diese Option wählst, werden Aufgabe und Text an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten verwenden.</p>':'<p>Optional · Mit einem Pro-Code werden Brief und Aufgabe bei der Abgabe an Cloudflare Workers AI gesendet. Bitte keine persönlichen Daten eingeben.</p><input type=password id=autoKey aria-label="Pro-Code für KI-Schätzung" autocomplete="off" placeholder="Pro-Code">'}</article>`);$('brief').value=paper.text;wordCount();timers()}
 function wordCount(){$('words').textContent=(paper.text.match(/\S+/g)||[]).length+' Wörter'}
 function savedFeedback(){
  if(!paper.feedback)return ''
@@ -802,7 +842,7 @@ function savedFeedback(){
 function letterResult(){return `<article><h2>Prüfungsbrief · ${paper.score??'offen'} / 45</h2><pre>${escapeText(paper.text)}</pre>${savedFeedback()}<label>Eigene Bewertung (ersetzt die KI-Punktzahl im Gesamtstand) <input type=number min=0 max=45 step=3 id=manual></label><button onclick="manualGrade()">Übernehmen</button></article>`+box('paper')}
 function manualGrade(){let v=$('manual');if(!v.value||!v.checkValidity())return alert('0–45 in Dreierschritten');paper.score=+v.value;paper.ai=false;save('paper',paper);letter()}
 function finishLetter(){save("full",false);let code=$('autoKey')?.value?.trim();let auto=$('autoCoach')?.checked;paper.running=false;paper.done=true;save('paper',paper);letter();if(code||auto){$('key').value=code||'';ask('paper')}}
-function route(f){if(readingOnly&&[hear,writePage,plan,letter].includes(f))return alert('Diese Ausgabe enthält nur Leseverstehen. Wähle einen vollständigen Test für weitere Prüfungsteile.');if(hearing?.running||paper?.running)return alert('Bitte zuerst den laufenden Block abgeben.');stopAudio();f()}
+function route(f){if(quiet()){if(hearing?.running||paper?.running)return alert("Bitte zuerst den laufenden Block abgeben.");if(!confirm("Gesamtsimulation verlassen und bisherige Ergebnisse freigeben? Die Zeit eines laufenden Blocks läuft weiter."))return;save("full",false);return home()}if(readingOnly&&[hear,writePage,plan,letter].includes(f))return alert('Diese Ausgabe enthält nur Leseverstehen. Wähle einen vollständigen Test für weitere Prüfungsteile.');if(hearing?.running||paper?.running)return alert('Bitte zuerst den laufenden Block abgeben.');stopAudio();f()}
 setInterval(timers,500)
 home();if(readingOnly&&exam)start(-1);else if(hearing?.running)listenScreen();else if(paper?.running)writingExam()
 if(carry){
